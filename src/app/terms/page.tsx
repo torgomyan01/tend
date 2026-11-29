@@ -7,13 +7,14 @@ import { SupportContactLinks } from "@/components/support-contact-links";
 import { SITE_PUBLIC_ORIGIN } from "@/lib/absolute-app-url";
 import { EXPIRED_UNAWARDED_MIN_BIDS } from "@/lib/expired-unawarded";
 import { ROUTES } from "@/lib/routes";
+import { SeoBreadcrumbs } from "@/components/seo-breadcrumbs";
 import { breadcrumbList, webPage } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { PAGE_SEO } from "@/lib/seo/site";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Օգտագործման պայմաններ",
-  description:
-    "Tend.am հարթակի բիզնես մոդելը, մրցույթների կանոնները, վճարները, մոդերացիան և պատասխանատվությունը։",
+  title: PAGE_SEO.terms.title,
+  description: PAGE_SEO.terms.description,
   path: ROUTES.terms,
 });
 
@@ -44,9 +45,8 @@ export default function TermsPage() {
       <JsonLd
         data={[
           webPage({
-            name: "Օգտագործման պայմաններ",
-            description:
-              "Tend.am հարթակի կանոնները, վճարները և պատասխանատվությունը։",
+            name: PAGE_SEO.terms.title,
+            description: PAGE_SEO.terms.description,
             path: ROUTES.terms,
           }),
           breadcrumbList([
@@ -57,7 +57,14 @@ export default function TermsPage() {
       />
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12 lg:px-8">
+      <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12 lg:px-8">
+        <SeoBreadcrumbs
+          className="mb-5"
+          items={[
+            { name: "Գլխավոր", path: ROUTES.home },
+            { name: "Պայմաններ", path: ROUTES.terms },
+          ]}
+        />
         <div className="rounded-[2rem] bg-white p-7 shadow-sm ring-1 ring-slate-200 sm:p-10">
           <p className="text-sm font-black uppercase tracking-[0.2em] text-amber-700">
             Կանոնակարգ
@@ -196,20 +203,30 @@ export default function TermsPage() {
                 </li>
               </ul>
 
-              <p className="pt-3 font-black text-slate-900">Ինչ չի անում հարթակը</p>
+                            <p className="pt-3 font-black text-slate-900">Պաշտպանված գործարք (escrow)</p>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
-                  Tend.am-ը <strong className="text-slate-900">չի պահում</strong> ամբողջ
-                  աշխատանքի գումարը էսքրոու/պահումի հաշվին, եթե առանձին չի
-                  ներդրվել այդ գործառույթը։
+                  Tend.am-ը <strong className="text-slate-900">պահում է</strong> պայմանավորված
+                  գումարը վստահության համար (escrow) և
+                  այնուհետև փոխանցում է Կատարողին
+                  կամ վերադարձնում Պատվիրատուին՝
+                  Հարթակը <strong className="text-slate-900">չի դառնում</strong> աշխատանքի
+                  գնորդ, գործատու կամ Կողմերի ներկայացուցիչ՝
                 </li>
                 <li>
-                  Հարթակի հիմնական եկամուտը մասնագետի մասնակցության վճարներն
-                  ու բաժանորդագրություններն են, ոչ թե աշխատանքի գնի տոկոսը։
+                  Պաշտպանված գործարքի դեպքում Կատարողից
+                  հանվում է հարթակի միջնորդավճար
+                  (սովորաբար մոտ 1%)՝
+                </li>
+                <li>
+                  Հարթակը շարունակում է ստանալ այլ
+                  եկամուտներ ինչ մասնագետի մասնակցության
+                  վճարերից և բաժանորդագրություններից՝
                 </li>
                 <li>
                   Վճարային ինտեգրացիաները (օր. Idram, Telcell, vPOS) կարող են
-                  ավելացվել կամ փոխվել՝ ըստ տեխնիկական իրականացման։
+                  ավելացվել կամ փոխվել՝ ըստ տեխնիկական
+                  իրականացման՝
                 </li>
               </ul>
             </Section>
@@ -403,20 +420,33 @@ export default function TermsPage() {
               </ul>
             </Section>
 
-            <Section title="14) Պատասխանատվության սահմանափակում">
+                        <Section title="14) Պատասխանատվության սահմանափակում">
               <p>
-                Tend.am-ը միջնորդային հարթակ է. պայմանագրային հարաբերությունները
-                պատվիրատուի և մասնագետի միջև են, եթե կողմերը այլ բան չեն
-                պայմանավորվել։
+                Tend.am-ը միջնորդային հարթակ է. պայմանագրային
+                հարաբերությունները պատվիրատուի և
+                մասնագետի միջև են՝ Հարթակը սույն
+                պայմանագրերի Կողմ չէ՝
               </p>
               <p>
-                Մենք չենք երաշխավորում մրցույթի 100% արդյունք կամ աշխատանքի
-                որակը, սակայն ձգտում ենք պահպանել կանոններ, մոդերացիա և
-                վստահելի գործիքներ։
+                Escrow ծառայության շրջանակում Հարթակը
+                պահում է գումարը վստահության համար և
+                փոխանցում/վերադարձնում է այն՝ Հարթակը
+                <strong className="text-slate-900">չի երաշխավորում</strong> աշխատանքի
+                որակը, ժամկետները, վնասները կամ
+                Կողմերի միջև այլ պարտավորությունները՝
               </p>
               <p>
-                Մանրամասն իրավաբանական փաստաթուղթ (պատասխանատվության սահմանափակում,
-                փոխհաշվարկումներ) կարող է հաստատվել առանձին։
+                Վեճի դեպքում ադմինը կարող է որոշում
+                կայացնել միայն պահված գումարի
+                ուղղորդման վերաբերյալ՝ Այլ վեճերը
+                լուծվում են ՀՀ օրենսդրությամբ և
+                դատարաններով՝
+              </p>
+              <p>
+                Օրենքով թույլատրելի առավելագույն չափով
+                Հարթակի պատասխանատվությունը սույն
+                գործարքի կապակցությամբ սահմանափակվում է
+                տվյալ գործարքի համար ստացած միջնորդավճարով՝
               </p>
             </Section>
 

@@ -499,6 +499,26 @@ export interface PrismaClient<
   get tenderConversation(): Prisma.TenderConversationDelegate<ExtArgs, { omit: OmitOpts }>;
 
   /**
+   * `prisma.callSession`: Exposes CRUD operations for the **CallSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CallSessions
+    * const callSessions = await prisma.callSession.findMany()
+    * ```
+    */
+  get callSession(): Prisma.CallSessionDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.callSignal`: Exposes CRUD operations for the **CallSignal** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CallSignals
+    * const callSignals = await prisma.callSignal.findMany()
+    * ```
+    */
+  get callSignal(): Prisma.CallSignalDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
    * `prisma.tenderMessage`: Exposes CRUD operations for the **TenderMessage** model.
     * Example usage:
     * ```ts

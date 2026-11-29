@@ -1436,6 +1436,34 @@ export type UserUpdateOneRequiredWithoutTenderConversationsAsProviderNestedInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTenderConversationsAsProviderInput, Prisma.UserUpdateWithoutTenderConversationsAsProviderInput>, Prisma.UserUncheckedUpdateWithoutTenderConversationsAsProviderInput>
 }
 
+export type UserCreateNestedOneWithoutCallsStartedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCallsStartedInput, Prisma.UserUncheckedCreateWithoutCallsStartedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCallsStartedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCallsReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCallsReceivedInput, Prisma.UserUncheckedCreateWithoutCallsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCallsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCallsStartedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCallsStartedInput, Prisma.UserUncheckedCreateWithoutCallsStartedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCallsStartedInput
+  upsert?: Prisma.UserUpsertWithoutCallsStartedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCallsStartedInput, Prisma.UserUpdateWithoutCallsStartedInput>, Prisma.UserUncheckedUpdateWithoutCallsStartedInput>
+}
+
+export type UserUpdateOneRequiredWithoutCallsReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCallsReceivedInput, Prisma.UserUncheckedCreateWithoutCallsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCallsReceivedInput
+  upsert?: Prisma.UserUpsertWithoutCallsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCallsReceivedInput, Prisma.UserUpdateWithoutCallsReceivedInput>, Prisma.UserUncheckedUpdateWithoutCallsReceivedInput>
+}
+
 export type UserCreateNestedOneWithoutTenderMessagesSentInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutTenderMessagesSentInput, Prisma.UserUncheckedCreateWithoutTenderMessagesSentInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutTenderMessagesSentInput

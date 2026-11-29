@@ -1,7 +1,17 @@
 import { ArrowLeft, LockKeyhole } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ResetPasswordForm } from "@/components/reset-password-form";
 import { ROUTES } from "@/lib/routes";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { NOINDEX_NOFOLLOW } from "@/lib/seo/site";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Նոր գաղտնաբառ",
+  description: "Սահմանեք նոր գաղտնաբառ Tend.am հաշվի համար։",
+  path: "/reset-password",
+  robots: NOINDEX_NOFOLLOW,
+});
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -13,7 +23,7 @@ export default async function ResetPasswordPage({ searchParams }: Props) {
 
   return (
     <main className="min-h-screen bg-[#f7f4ee] px-4 py-4 text-slate-950 sm:px-6 sm:py-8 lg:px-8">
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 sm:gap-8">
+      <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 sm:gap-8">
         <div className="flex items-center justify-between gap-3">
           <Link
             href={ROUTES.login}
@@ -57,4 +67,3 @@ export default async function ResetPasswordPage({ searchParams }: Props) {
     </main>
   );
 }
-
