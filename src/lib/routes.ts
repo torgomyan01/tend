@@ -23,6 +23,7 @@ export const ROUTES = {
   likedTenders: "/tenders?scope=liked",
   tenders: "/tenders",
   tenderDetail: (id: string) => `/tenders/${id}`,
+  tenderApplicants: (id: string) => `/tenders/${id}/applicants`,
   tenderApply: (id: string) => `/tenders/${id}/apply`,
   editTender: (id: string) => `/tenders/${id}/edit`,
   /** Միայն COMPLETED AWARDED զույգ՝ փոխադարձ գնահատական։ */
@@ -45,7 +46,6 @@ export const ROUTES = {
     services: "/admin/services",
     support: "/admin/support",
     expiredUnawarded: "/admin/expired-unawarded",
-    escrows: "/admin/escrows",
   },
   sections: {
     howItWorks: "/how-it-works",

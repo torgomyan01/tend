@@ -5,7 +5,6 @@ import {
   Loader2,
   Mail,
   Phone,
-  ShieldCheck,
   Trophy,
   UserCircle2,
   UserMinus,
@@ -15,8 +14,6 @@ import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { AccountTypeBadge } from "@/components/account-type-badge";
 import type { AccountTypeValue } from "@/lib/account-type";
-import { EscrowStepsGuide } from "@/components/escrow-steps-guide";
-import { DEFAULT_ESCROW_FEE_PERCENT } from "@/lib/escrow";
 import { formatAmd, formatDateTime } from "@/lib/format";
 import { ROUTES } from "@/lib/routes";
 import { BID_STATUS_BADGE, BID_STATUS_LABEL } from "@/lib/tender-status";
@@ -154,11 +151,6 @@ export function TenderOwnerApplicantsModal({
             "Չի հաջողվել",
             "Կատարողը այլևս ընտրված չէ։ Թարմացրեք էջը։",
           );
-        } else if (data?.error === "ESCROW_ACTIVE") {
-          toastError(
-            "Պաշտպանված գործարք",
-            "Գումարը արդեն շրջանառության մեջ է։ Նախ լուծեք escrow-ը։",
-          );
         } else {
           toastError("Սխալ", "Չհաջողվեց հանել կատարողին։");
         }
@@ -221,7 +213,7 @@ export function TenderOwnerApplicantsModal({
       setOpen(false);
       toastSuccess(
         "Պայմանագիրը պատրաստ է",
-        "Պաշտպանված գործարք։ Հաստատեք պայմանագիրը զրույցում, ապա կատարեք բանկային փոխանցումը։",
+        "Հաստատեք էլեկտրոնային պայմանագիրը զրույցում՝ կատարողի ընտրությունը ավարտելու համար։",
       );
       if (data?.conversationId) {
         router.push(ROUTES.messageThread(data.conversationId));
@@ -577,10 +569,8 @@ export function TenderOwnerApplicantsModal({
                             awardConfirmForId === bid.id ? (
                               <div className="flex w-full flex-col gap-3">
                                 <p className="text-xs font-bold text-slate-700">
-                                  Կգեներացվի էլեկտրոնային պայմանագիր և պաշտպանված escrow։
-                                  Միջնորդավճար՝ {DEFAULT_ESCROW_FEE_PERCENT}% կատարողից։
+                                  Կգեներացվի երկկողմանի էլեկտրոնային պայմանագիր։ Երկու կողմի հաստատումից հետո կատարողը պաշտոնապես ընտրված է։
                                 </p>
-                                <EscrowStepsGuide role="client" compact />
                                 <div className="flex flex-wrap gap-2">
                                   <button
                                     type="button"
@@ -591,9 +581,9 @@ export function TenderOwnerApplicantsModal({
                                     {awardingId === bid.id ? (
                                       <Loader2 className="size-4 animate-spin" />
                                     ) : (
-                                      <ShieldCheck className="size-4" />
+                                      <Trophy className="size-4" />
                                     )}
-                                    Սկսել պաշտպանված գործարքը
+                                    Հաստատել և ստեղծել պայմանագիր
                                   </button>
                                   <button
                                     type="button"

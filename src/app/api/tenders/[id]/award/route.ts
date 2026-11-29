@@ -10,11 +10,6 @@ import {
 import { createTenderConversationWithContractMessage } from "@/lib/tender-conversation";
 import { CONTRACT_PARTY_SELECT, toContractParty } from "@/lib/tender-contract-party";
 import { generateTenderContractText } from "@/lib/tender-contract-text";
-import { calcEscrowPricing } from "@/lib/escrow";
-import { createTenderEscrow } from "@/lib/escrow-service";
-import { postEscrowSystemMessage } from "@/lib/escrow-messages";
-import { formatEscrowStepsMessage } from "@/lib/escrow-steps";
-import { formatAmd } from "@/lib/format";
 import { ROUTES } from "@/lib/routes";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +19,7 @@ const bodySchema = z.object({
 });
 
 /**
- * Պատվիրատուն առաջարկում է կատարող · ստեղծվում է պայմանագիր + պաշտպանված escrow։
+ * Պատվիրատուն առաջարկում է կատարող · ստեղծվում է էլեկտրոնային պայմանագիր։
  */
 export async function POST(
   request: Request,
@@ -108,7 +103,6 @@ export async function POST(
   }
 
   const bidPrice = Number(bid.price);
-  const pricing = calcEscrowPricing(bidPrice);
   const generatedAt = new Date();
   const contractRef = `${tenderId.slice(0, 8).toUpperCase()}-${bid.id.slice(0, 6).toUpperCase()}`;
 
@@ -136,58 +130,10 @@ export async function POST(
         },
         client: toContractParty(tender.client, "Պատվիրատու"),
         provider: toContractParty(bid.provider, "Կատարող"),
-        protectedDeal: true,
-        escrow: {
-          paymentCode: "TEND-ESC-PENDING",
-          platformFeePercent: pricing.platformFeePercent,
-          platformFeeAmount: pricing.platformFeeAmount,
-          providerReceives: pricing.providerReceives,
-        },
       }),
-      templateVersion: "1-escrow",
+      templateVersion: "1",
     },
     select: { id: true, status: true },
-  });
-
-  const escrow = await createTenderEscrow({
-    tenderId,
-    contractId: contract.id,
-    clientId: session.user.id,
-    providerId: bid.providerId,
-    contractAmount: bidPrice,
-  });
-
-  await prisma.tenderContract.update({
-    where: { id: contract.id },
-    data: {
-      bodyText: generateTenderContractText({
-        contractRef,
-        generatedAt,
-        tender: {
-          id: tender.id,
-          title: tender.title,
-          description: tender.description,
-          category: tender.category,
-          service: tender.service,
-          city: tender.city,
-          address: tender.address,
-        },
-        bid: {
-          price: bidPrice,
-          timelineDays: bid.timelineDays,
-          coverLetter: bid.coverLetter,
-        },
-        client: toContractParty(tender.client, "Պատվիրատու"),
-        provider: toContractParty(bid.provider, "Կատարող"),
-        protectedDeal: true,
-        escrow: {
-          paymentCode: escrow.paymentCode,
-          platformFeePercent: Number(escrow.platformFeePercent),
-          platformFeeAmount: Number(escrow.platformFeeAmount),
-          providerReceives: Number(escrow.providerReceives),
-        },
-      }),
-    },
   });
 
   let conversationId: string | null = null;
@@ -200,22 +146,6 @@ export async function POST(
       tenderTitle: tender.title,
     });
     conversationId = conversation.id;
-
-    await postEscrowSystemMessage({
-      contractId: contract.id,
-      body: [
-        "Պաշտպանված գործարք",
-        ``,
-        `Գումար՝ ${formatAmd(pricing.clientPays)}`,
-        `Կատարողը կստանա՝ ${formatAmd(pricing.providerReceives)} (միջնորդավճար ${pricing.platformFeePercent}%)`,
-        ``,
-        formatEscrowStepsMessage("client", pricing.platformFeePercent),
-        ``,
-        "—",
-        ``,
-        formatEscrowStepsMessage("provider", pricing.platformFeePercent),
-      ].join("\n"),
-    });
   } catch {
     /* conversation failure should not block contract */
   }
@@ -244,7 +174,5 @@ export async function POST(
     ok: true,
     contract,
     conversationId,
-    escrowId: escrow.id,
-    protectedDeal: true,
   });
 }

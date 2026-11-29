@@ -9,6 +9,7 @@ import {
   Phone,
   Send,
   Trophy,
+  Users,
 } from "lucide-react";
 import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
@@ -18,7 +19,6 @@ import { TenderApplicantTeasers } from "@/components/tender-applicant-teasers";
 import { TenderAwardLifecyclePanel } from "@/components/tender-award-lifecycle-panel";
 import { TenderComplaintModal } from "@/components/tender-complaint-modal";
 import { TenderDetailImageGallery } from "@/components/tender-detail-image-gallery";
-import { TenderOwnerApplicantsModal } from "@/components/tender-owner-applicants-modal";
 import { TenderEndsCountdown } from "@/components/tender-ends-countdown";
 import { TenderLiveStats } from "@/components/tender-live-stats";
 import { TenderLikeButton } from "@/components/tender-like-button";
@@ -530,15 +530,18 @@ export default async function TenderDetailPage({ params }: Props) {
                       )
                     ) : null}
                     {isOwner ? (
-                      <TenderOwnerApplicantsModal
-                        tenderId={tender.id}
-                        tenderTitle={tender.title}
-                        totalBids={tender._count.bids}
-                        tenderStatus={tender.status}
-                        awardedBidId={tender.awardedBidId}
-                        hasPendingContract={Boolean(pendingContract)}
-                        pendingContractBidId={pendingContract?.bidId ?? null}
-                      />
+                      <Link
+                        href={ROUTES.tenderApplicants(tender.id)}
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-black text-white shadow-sm transition hover:bg-slate-800"
+                      >
+                        <Users className="size-4 shrink-0" />
+                        Դիմողներ
+                        {tender._count.bids > 0 ? (
+                          <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs tabular-nums">
+                            {tender._count.bids}
+                          </span>
+                        ) : null}
+                      </Link>
                     ) : null}
                     <TenderLikeButton
                       tenderId={tender.id}

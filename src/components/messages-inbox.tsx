@@ -407,41 +407,24 @@ export function MessagesInbox() {
             >
               {messages.map((m) => {
                 if (m.kind === "SYSTEM_CONTRACT" || m.kind === "SYSTEM_ESCROW") {
-                  const escrow = m.kind === "SYSTEM_ESCROW";
                   return (
                     <div
                       key={m.id}
-                      className={`mx-auto max-w-md rounded-2xl px-4 py-3 text-center ring-1 ${
-                        escrow
-                          ? "bg-emerald-50 ring-emerald-200"
-                          : "bg-amber-50 ring-amber-200"
-                      }`}
+                      className="mx-auto max-w-md rounded-2xl bg-amber-50 px-4 py-3 text-center ring-1 ring-amber-200"
                     >
-                      <p
-                        className={`whitespace-pre-wrap text-xs font-semibold leading-relaxed ${
-                          escrow ? "text-emerald-950" : "text-amber-950"
-                        }`}
-                      >
+                      <p className="whitespace-pre-wrap text-xs font-semibold leading-relaxed text-amber-950">
                         {m.body}
                       </p>
                       {m.contractHref ? (
                         <Link
                           href={m.contractHref}
-                          className={`mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-black text-white ${
-                            escrow ? "bg-emerald-800" : "bg-amber-800"
-                          }`}
+                          className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-800 px-3 py-2 text-xs font-black text-white"
                         >
                           <FileText className="size-3.5" />
-                          {escrow ? "Բացել մանրամասները" : "Բացել պայմանագիրը"}
+                          Բացել պայմանագիրը
                         </Link>
                       ) : null}
-                      <p
-                        className={`mt-2 text-[10px] font-semibold ${
-                          escrow
-                            ? "text-emerald-700/70"
-                            : "text-amber-700/70"
-                        }`}
-                      >
+                      <p className="mt-2 text-[10px] font-semibold text-amber-700/70">
                         {formatTime(m.createdAt)}
                       </p>
                     </div>

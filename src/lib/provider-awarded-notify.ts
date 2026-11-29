@@ -8,7 +8,7 @@ export async function notifyProviderAwarded(params: {
   userId: string;
   tenderTitle: string;
   tenderId: string;
-  /** Contract page for escrow details */
+  /** Contract page */
   contractId?: string | null;
 }) {
   const title = escapeTelegramHtml(params.tenderTitle);
@@ -19,9 +19,8 @@ export async function notifyProviderAwarded(params: {
 
   let text = `<b>Tend.am</b>\n<b>Շնորհավորում ենք՝ ընտրվել եք որպես կատարող։</b>\n\n`;
   text += `<b>${title}</b>\n\n`;
-  text += `Երկու կողմն էլ հաստատել են էլեկտրոնային պայմանագիրը։\n\n`;
-  text += `<b>Խնդրում ենք սպասել</b>՝ մինչև պատվիրատուն վճարի գումարը, և Tend.am-ը հաստատի մուտքը (գումարը կպահվի պաշտպանված գործարքով)։\n`;
-  text += `Միայն դրանից հետո կարող եք սկսել աշխատանքը։`;
+  text += `Երկու կողմն էլ հաստատել են էլեկտրոնային պայմանագիրը։\n`;
+  text += `Դուք պաշտոնապես ընտրված եք և կարող եք կապվել պատվիրատուի հետ ու սկսել աշխատանքը։`;
 
   if (url) {
     text += `\n\n<a href="${escapeTelegramHtml(url)}">Բացել պայմանագիրը / մանրամասները</a>`;
@@ -39,7 +38,7 @@ export async function notifyProviderAwarded(params: {
       category: "APPROVED",
       kind: NOTIFICATION_KINDS.PROVIDER_AWARDED,
       title: "Ընտրվել եք որպես կատարող",
-      body: `«${params.tenderTitle}» · սպասեք մինչև պատվիրատուն վճարի և գումարը պահվի։ Դրանից հետո կարող եք սկսել աշխատանքը։`,
+      body: `«${params.tenderTitle}» · պայմանագիրը կնքված է, կարող եք սկսել աշխատանքը։`,
       href: hrefPath,
       tenderId: params.tenderId,
     },

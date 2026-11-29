@@ -8,7 +8,7 @@ function resolveHref(tenderId: string, href?: string) {
   return href?.trim() || ROUTES.tenderDetail(tenderId);
 }
 
-/** Պատվիրատուն առաջարկել է կատարողին · պայմանագիր գեներացված է */
+/** Պատվիրատուն առաջարկել է կատարողին · նոր աշխատանքի առաջարկ + զրույց և պայմանագիր */
 export async function notifyContractProposedToProvider(params: {
   providerUserId: string;
   tenderTitle: string;
@@ -19,27 +19,27 @@ export async function notifyContractProposedToProvider(params: {
   const path = resolveHref(params.tenderId, params.href);
   const url = absoluteAppUrl(path);
 
-  let text = `<b>Tend.am</b>\n<b>Ձեզ առաջարկել են որպես կատարող</b>\n\n`;
-  text += `Պատվիրատուն ձեզ ընտրել է «<b>${title}</b>» մրցույթի համար և գեներացրել է էլեկտրոնային պայմանագիր։\n\n`;
-  text += `Հաջորդ քայլեր՝\n`;
-  text += `1) Պատվիրատուն հաստատում է պայմանագիրը\n`;
-  text += `2) Դուք կստանաք ծանուցում և պետք է հաստատեք նույն տեքստը\n`;
-  text += `3) Երկու հաստատումից հետո դուք կհամարվեք ընտրված կատարող`;
+  let text = `<b>Tend.am · Նոր աշխատանքի առաջարկ</b>\n\n`;
+  text += `Պատվիրատուն ձեզ ընտրել է որպես կատարող «<b>${title}</b>» մրցույթի համար։\n\n`;
+  text += `<b>Ի՞նչ անել հիմա՝</b>\n`;
+  text += `1) Բացեք զրույցը և քննարկեք աշխատանքի բոլոր մանրամասները պատվիրատուի հետ\n`;
+  text += `2) Քննարկումից հետո երկու կողմն էլ հաստատում (ստորագրում) է էլեկտրոնային պայմանագիրը\n`;
+  text += `3) Երկու հաստատումից հետո դուք պաշտոնապես ընտրված եք և կարող եք սկսել աշխատանքը`;
   if (url) {
-    text += `\n\n<a href="${escapeTelegramHtml(url)}">Բացել զրույցը / պայմանագիրը</a>`;
+    text += `\n\n<a href="${escapeTelegramHtml(url)}">Բացել զրույցը և պայմանագիրը</a>`;
   }
 
   await notifyUserById(params.providerUserId, {
     telegramText: text,
-    emailSubject: `Ձեզ առաջարկել են որպես կատարող՝ ${params.tenderTitle}`,
-    emailTitle: "Պայմանագրի առաջարկ",
-    ctaLabel: "Բացել զրույցը",
+    emailSubject: `Նոր աշխատանքի առաջարկ՝ ${params.tenderTitle}`,
+    emailTitle: "Ձեզ ընտրել են որպես կատարող",
+    ctaLabel: "Բացել զրույցը և պայմանագիրը",
     ctaUrl: url || undefined,
     inApp: {
-      category: "PENDING",
+      category: "APPROVED",
       kind: NOTIFICATION_KINDS.CONTRACT_PROPOSED_TO_PROVIDER,
-      title: "Ձեզ առաջարկել են որպես կատարող",
-      body: `«${params.tenderTitle}» · սպասեք պատվիրատուի հաստատմանը, ապա հաստատեք պայմանագիրը։`,
+      title: "Նոր աշխատանքի առաջարկ · Ձեզ ընտրել են",
+      body: `«${params.tenderTitle}» · բացեք զրույցը՝ մանրամասները քննարկելու և էլեկտրոնային պայմանագիրը ստորագրելու համար։`,
       href: path,
       tenderId: params.tenderId,
     },
@@ -162,23 +162,23 @@ export async function notifyContractProposedToPatron(params: {
   const path = resolveHref(params.tenderId, params.href);
   const url = absoluteAppUrl(path);
 
-  let text = `<b>Tend.am</b>\n<b>Պայմանագիրը պատրաստ է</b>\n\n`;
-  text += `Գեներացվել է պայմանագիր «<b>${title}</b>» մրցույթի համար։ Կարդացեք և հաստատեք՝ ապա կատարողը կստանա հաստատման հրավեր։`;
+  let text = `<b>Tend.am</b>\n<b>Զրույցն ու պայմանագիրը պատրաստ են</b>\n\n`;
+  text += `Դուք ընտրել եք կատարող «<b>${title}</b>» մրցույթի համար։ Կարող եք զրույցում քննարկել մանրամասները, ապա հաստատել (ստորագրել) էլեկտրոնային պայմանագիրը։`;
   if (url) {
-    text += `\n\n<a href="${escapeTelegramHtml(url)}">Բացել պայմանագիրը</a>`;
+    text += `\n\n<a href="${escapeTelegramHtml(url)}">Բացել զրույցը և պայմանագիրը</a>`;
   }
 
   await notifyUserById(params.clientUserId, {
     telegramText: text,
-    emailSubject: `Հաստատեք պայմանագիրը՝ ${params.tenderTitle}`,
+    emailSubject: `Զրույցն ու պայմանագիրը պատրաստ են՝ ${params.tenderTitle}`,
     emailTitle: "Պայմանագիրը պատրաստ է",
     ctaLabel: "Բացել զրույցը",
     ctaUrl: url || undefined,
     inApp: {
       category: "PENDING",
       kind: NOTIFICATION_KINDS.CONTRACT_AWAITING_CLIENT,
-      title: "Հաստատեք պայմանագիրը",
-      body: `Պայմանագիրը պատրաստ է «${params.tenderTitle}» մրցույթի համար։`,
+      title: "Քննարկեք և հաստատեք պայմանագիրը",
+      body: `«${params.tenderTitle}» · զրույցում կարող եք քննարկել մանրամասները կատարողի հետ, ապա ստորագրել պայմանագիրը։`,
       href: path,
       tenderId: params.tenderId,
     },

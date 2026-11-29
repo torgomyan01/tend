@@ -14,8 +14,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const recoverySteps = [
-  "Մուտքագրեք գրանցված էլ․ փոստը",
-  "Ստացեք վերականգնման հղումը",
+  "Մուտքագրեք գրանցված հեռախոսահամարը",
+  "Ստացեք 6-նիշ կոդը Telegram-ով կամ SMS-ով",
   "Սահմանեք նոր անվտանգ գաղտնաբառ",
 ];
 
@@ -60,8 +60,8 @@ export default function ForgotPasswordPage() {
                 Վերականգնեք մուտքը ձեր հաշվին անվտանգ ձևով։
               </h1>
               <p className="mt-5 max-w-lg text-base leading-8 text-slate-300 sm:text-lg">
-                Մենք կուղարկենք հղում, որով կարող եք ստեղծել նոր գաղտնաբառ և
-                շարունակել օգտագործել Tend.am-ը։
+                Եթե ձեր հաշիվը կապված է Telegram-ին, կոդը կստանաք Telegram-ում,
+                հակառակ դեպքում՝ SMS հաղորդագրությամբ։
               </p>
 
               <div className="mt-8 space-y-3 sm:mt-10 sm:space-y-4">
@@ -90,7 +90,8 @@ export default function ForgotPasswordPage() {
                 Մոռացե՞լ եք գաղտնաբառը
               </h2>
               <p className="mt-2 leading-7 text-slate-600">
-                Մուտքագրեք ձեր էլ․ փոստը, և վերականգնման հղումը կստանաք Telegram-ում։
+                Մուտքագրեք ձեր գրանցված հեռախոսահամարը՝ 6-նիշ վերիֆիկացման կոդ
+                ստանալու համար (Telegram կամ SMS)։
               </p>
             </div>
 
