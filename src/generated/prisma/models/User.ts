@@ -445,6 +445,8 @@ export type UserWhereInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockListRelationFilter
   tenderConversationsAsClient?: Prisma.TenderConversationListRelationFilter
   tenderConversationsAsProvider?: Prisma.TenderConversationListRelationFilter
+  callsStarted?: Prisma.CallSessionListRelationFilter
+  callsReceived?: Prisma.CallSessionListRelationFilter
   tenderMessagesSent?: Prisma.TenderMessageListRelationFilter
 }
 
@@ -501,6 +503,8 @@ export type UserOrderByWithRelationInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockOrderByRelationAggregateInput
   tenderConversationsAsClient?: Prisma.TenderConversationOrderByRelationAggregateInput
   tenderConversationsAsProvider?: Prisma.TenderConversationOrderByRelationAggregateInput
+  callsStarted?: Prisma.CallSessionOrderByRelationAggregateInput
+  callsReceived?: Prisma.CallSessionOrderByRelationAggregateInput
   tenderMessagesSent?: Prisma.TenderMessageOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
@@ -561,6 +565,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockListRelationFilter
   tenderConversationsAsClient?: Prisma.TenderConversationListRelationFilter
   tenderConversationsAsProvider?: Prisma.TenderConversationListRelationFilter
+  callsStarted?: Prisma.CallSessionListRelationFilter
+  callsReceived?: Prisma.CallSessionListRelationFilter
   tenderMessagesSent?: Prisma.TenderMessageListRelationFilter
 }, "id" | "email" | "emailVerifyToken" | "phone" | "telegramChatId" | "telegramLinkToken" | "passwordResetToken">
 
@@ -693,6 +699,8 @@ export type UserCreateInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -749,6 +757,8 @@ export type UserUncheckedCreateInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -805,6 +815,8 @@ export type UserUpdateInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -861,6 +873,8 @@ export type UserUncheckedUpdateInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -1532,6 +1546,8 @@ export type UserCreateWithoutCredentialsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -1587,6 +1603,8 @@ export type UserUncheckedCreateWithoutCredentialsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -1658,6 +1676,8 @@ export type UserUpdateWithoutCredentialsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -1713,6 +1733,8 @@ export type UserUncheckedUpdateWithoutCredentialsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -1768,6 +1790,8 @@ export type UserCreateWithoutProfileContactUnlocksMadeInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -1823,6 +1847,8 @@ export type UserUncheckedCreateWithoutProfileContactUnlocksMadeInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -1883,6 +1909,8 @@ export type UserCreateWithoutProfileContactUnlocksReceivedInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockCreateNestedManyWithoutViewerInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -1938,6 +1966,8 @@ export type UserUncheckedCreateWithoutProfileContactUnlocksReceivedInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutViewerInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -2009,6 +2039,8 @@ export type UserUpdateWithoutProfileContactUnlocksMadeInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -2064,6 +2096,8 @@ export type UserUncheckedUpdateWithoutProfileContactUnlocksMadeInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -2130,6 +2164,8 @@ export type UserUpdateWithoutProfileContactUnlocksReceivedInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockUpdateManyWithoutViewerNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -2185,6 +2221,8 @@ export type UserUncheckedUpdateWithoutProfileContactUnlocksReceivedInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutViewerNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -2240,6 +2278,8 @@ export type UserCreateWithoutPortfolioItemsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -2295,6 +2335,8 @@ export type UserUncheckedCreateWithoutPortfolioItemsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -2366,6 +2408,8 @@ export type UserUpdateWithoutPortfolioItemsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -2421,6 +2465,8 @@ export type UserUncheckedUpdateWithoutPortfolioItemsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -2476,6 +2522,8 @@ export type UserCreateWithoutInterestsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -2531,6 +2579,8 @@ export type UserUncheckedCreateWithoutInterestsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -2602,6 +2652,8 @@ export type UserUpdateWithoutInterestsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -2657,6 +2709,8 @@ export type UserUncheckedUpdateWithoutInterestsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -2712,6 +2766,8 @@ export type UserCreateWithoutVerificationRequestsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -2767,6 +2823,8 @@ export type UserUncheckedCreateWithoutVerificationRequestsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -2838,6 +2896,8 @@ export type UserUpdateWithoutVerificationRequestsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -2893,6 +2953,8 @@ export type UserUncheckedUpdateWithoutVerificationRequestsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -2948,6 +3010,8 @@ export type UserCreateWithoutAccountsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -3003,6 +3067,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -3074,6 +3140,8 @@ export type UserUpdateWithoutAccountsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -3129,6 +3197,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -3184,6 +3254,8 @@ export type UserCreateWithoutSessionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -3239,6 +3311,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -3310,6 +3384,8 @@ export type UserUpdateWithoutSessionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -3365,6 +3441,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -3420,6 +3498,8 @@ export type UserCreateWithoutTendersInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -3475,6 +3555,8 @@ export type UserUncheckedCreateWithoutTendersInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -3546,6 +3628,8 @@ export type UserUpdateWithoutTendersInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -3601,6 +3685,8 @@ export type UserUncheckedUpdateWithoutTendersInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -3656,6 +3742,8 @@ export type UserCreateWithoutTenderLikesInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -3711,6 +3799,8 @@ export type UserUncheckedCreateWithoutTenderLikesInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -3782,6 +3872,8 @@ export type UserUpdateWithoutTenderLikesInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -3837,6 +3929,8 @@ export type UserUncheckedUpdateWithoutTenderLikesInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -3892,6 +3986,8 @@ export type UserCreateWithoutTenderComplaintsFiledInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -3947,6 +4043,8 @@ export type UserUncheckedCreateWithoutTenderComplaintsFiledInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -4018,6 +4116,8 @@ export type UserUpdateWithoutTenderComplaintsFiledInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -4073,6 +4173,8 @@ export type UserUncheckedUpdateWithoutTenderComplaintsFiledInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -4128,6 +4230,8 @@ export type UserCreateWithoutBidsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -4183,6 +4287,8 @@ export type UserUncheckedCreateWithoutBidsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -4254,6 +4360,8 @@ export type UserUpdateWithoutBidsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -4309,6 +4417,8 @@ export type UserUncheckedUpdateWithoutBidsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -4364,6 +4474,8 @@ export type UserCreateWithoutTransactionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -4419,6 +4531,8 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -4490,6 +4604,8 @@ export type UserUpdateWithoutTransactionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -4545,6 +4661,8 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -4600,6 +4718,8 @@ export type UserCreateWithoutSubscriptionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -4655,6 +4775,8 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -4726,6 +4848,8 @@ export type UserUpdateWithoutSubscriptionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -4781,6 +4905,8 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -4836,6 +4962,8 @@ export type UserCreateWithoutReviewsGivenInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -4891,6 +5019,8 @@ export type UserUncheckedCreateWithoutReviewsGivenInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -4951,6 +5081,8 @@ export type UserCreateWithoutReviewsReceivedInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -5006,6 +5138,8 @@ export type UserUncheckedCreateWithoutReviewsReceivedInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -5077,6 +5211,8 @@ export type UserUpdateWithoutReviewsGivenInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -5132,6 +5268,8 @@ export type UserUncheckedUpdateWithoutReviewsGivenInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -5198,6 +5336,8 @@ export type UserUpdateWithoutReviewsReceivedInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -5253,6 +5393,8 @@ export type UserUncheckedUpdateWithoutReviewsReceivedInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -5308,6 +5450,8 @@ export type UserCreateWithoutNotificationsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -5363,6 +5507,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -5434,6 +5580,8 @@ export type UserUpdateWithoutNotificationsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -5489,6 +5637,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -5544,6 +5694,8 @@ export type UserCreateWithoutSupportConversationInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -5599,6 +5751,8 @@ export type UserUncheckedCreateWithoutSupportConversationInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -5670,6 +5824,8 @@ export type UserUpdateWithoutSupportConversationInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -5725,6 +5881,8 @@ export type UserUncheckedUpdateWithoutSupportConversationInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -5780,6 +5938,8 @@ export type UserCreateWithoutSupportMessagesSentInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -5835,6 +5995,8 @@ export type UserUncheckedCreateWithoutSupportMessagesSentInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -5906,6 +6068,8 @@ export type UserUpdateWithoutSupportMessagesSentInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -5961,6 +6125,8 @@ export type UserUncheckedUpdateWithoutSupportMessagesSentInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -6016,6 +6182,8 @@ export type UserCreateWithoutTenderConversationsAsClientInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockCreateNestedManyWithoutViewerInput
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -6071,6 +6239,8 @@ export type UserUncheckedCreateWithoutTenderConversationsAsClientInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutViewerInput
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -6131,6 +6301,8 @@ export type UserCreateWithoutTenderConversationsAsProviderInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockCreateNestedManyWithoutViewerInput
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
 }
 
@@ -6186,6 +6358,8 @@ export type UserUncheckedCreateWithoutTenderConversationsAsProviderInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutViewerInput
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
 }
 
@@ -6257,6 +6431,8 @@ export type UserUpdateWithoutTenderConversationsAsClientInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockUpdateManyWithoutViewerNestedInput
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -6312,6 +6488,8 @@ export type UserUncheckedUpdateWithoutTenderConversationsAsClientInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutViewerNestedInput
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -6378,6 +6556,8 @@ export type UserUpdateWithoutTenderConversationsAsProviderInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockUpdateManyWithoutViewerNestedInput
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -6433,6 +6613,496 @@ export type UserUncheckedUpdateWithoutTenderConversationsAsProviderInput = {
   profileContactUnlocksMade?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutViewerNestedInput
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
+  tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+}
+
+export type UserCreateWithoutCallsStartedInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  emailVerifyToken?: string | null
+  emailVerifyTokenExpiresAt?: Date | string | null
+  verificationChannel?: $Enums.VerificationChannel | null
+  notificationChannel?: $Enums.NotificationChannel
+  phone?: string | null
+  passwordHash?: string | null
+  image?: string | null
+  role?: $Enums.UserRole
+  telegramChatId?: string | null
+  telegramVerifiedAt?: Date | string | null
+  telegramLinkToken?: string | null
+  telegramLinkTokenExpiresAt?: Date | string | null
+  passwordResetToken?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  walletBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isVerified?: boolean
+  isBlocked?: boolean
+  bio?: string | null
+  accountType?: $Enums.AccountType
+  companyName?: string | null
+  legalForm?: $Enums.LegalForm | null
+  taxId?: string | null
+  legalAddress?: string | null
+  directorName?: string | null
+  companyPhone?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  tenders?: Prisma.TenderCreateNestedManyWithoutClientInput
+  bids?: Prisma.BidCreateNestedManyWithoutProviderInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  verificationRequests?: Prisma.VerificationRequestCreateNestedManyWithoutUserInput
+  interests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
+  tenderComplaintsFiled?: Prisma.TenderComplaintCreateNestedManyWithoutReporterInput
+  credentials?: Prisma.UserCredentialCreateNestedManyWithoutUserInput
+  portfolioItems?: Prisma.UserPortfolioItemCreateNestedManyWithoutUserInput
+  tenderLikes?: Prisma.TenderLikeCreateNestedManyWithoutUserInput
+  notifications?: Prisma.UserNotificationCreateNestedManyWithoutUserInput
+  supportConversation?: Prisma.SupportConversationCreateNestedOneWithoutUserInput
+  supportMessagesSent?: Prisma.SupportMessageCreateNestedManyWithoutSenderUserInput
+  profileContactUnlocksMade?: Prisma.ProfileContactUnlockCreateNestedManyWithoutViewerInput
+  profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
+  tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
+  tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
+  tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
+}
+
+export type UserUncheckedCreateWithoutCallsStartedInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  emailVerifyToken?: string | null
+  emailVerifyTokenExpiresAt?: Date | string | null
+  verificationChannel?: $Enums.VerificationChannel | null
+  notificationChannel?: $Enums.NotificationChannel
+  phone?: string | null
+  passwordHash?: string | null
+  image?: string | null
+  role?: $Enums.UserRole
+  telegramChatId?: string | null
+  telegramVerifiedAt?: Date | string | null
+  telegramLinkToken?: string | null
+  telegramLinkTokenExpiresAt?: Date | string | null
+  passwordResetToken?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  walletBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isVerified?: boolean
+  isBlocked?: boolean
+  bio?: string | null
+  accountType?: $Enums.AccountType
+  companyName?: string | null
+  legalForm?: $Enums.LegalForm | null
+  taxId?: string | null
+  legalAddress?: string | null
+  directorName?: string | null
+  companyPhone?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  tenders?: Prisma.TenderUncheckedCreateNestedManyWithoutClientInput
+  bids?: Prisma.BidUncheckedCreateNestedManyWithoutProviderInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  verificationRequests?: Prisma.VerificationRequestUncheckedCreateNestedManyWithoutUserInput
+  interests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
+  tenderComplaintsFiled?: Prisma.TenderComplaintUncheckedCreateNestedManyWithoutReporterInput
+  credentials?: Prisma.UserCredentialUncheckedCreateNestedManyWithoutUserInput
+  portfolioItems?: Prisma.UserPortfolioItemUncheckedCreateNestedManyWithoutUserInput
+  tenderLikes?: Prisma.TenderLikeUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.UserNotificationUncheckedCreateNestedManyWithoutUserInput
+  supportConversation?: Prisma.SupportConversationUncheckedCreateNestedOneWithoutUserInput
+  supportMessagesSent?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderUserInput
+  profileContactUnlocksMade?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutViewerInput
+  profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
+  tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
+  tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
+  tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
+}
+
+export type UserCreateOrConnectWithoutCallsStartedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCallsStartedInput, Prisma.UserUncheckedCreateWithoutCallsStartedInput>
+}
+
+export type UserCreateWithoutCallsReceivedInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  emailVerifyToken?: string | null
+  emailVerifyTokenExpiresAt?: Date | string | null
+  verificationChannel?: $Enums.VerificationChannel | null
+  notificationChannel?: $Enums.NotificationChannel
+  phone?: string | null
+  passwordHash?: string | null
+  image?: string | null
+  role?: $Enums.UserRole
+  telegramChatId?: string | null
+  telegramVerifiedAt?: Date | string | null
+  telegramLinkToken?: string | null
+  telegramLinkTokenExpiresAt?: Date | string | null
+  passwordResetToken?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  walletBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isVerified?: boolean
+  isBlocked?: boolean
+  bio?: string | null
+  accountType?: $Enums.AccountType
+  companyName?: string | null
+  legalForm?: $Enums.LegalForm | null
+  taxId?: string | null
+  legalAddress?: string | null
+  directorName?: string | null
+  companyPhone?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  tenders?: Prisma.TenderCreateNestedManyWithoutClientInput
+  bids?: Prisma.BidCreateNestedManyWithoutProviderInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  verificationRequests?: Prisma.VerificationRequestCreateNestedManyWithoutUserInput
+  interests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
+  tenderComplaintsFiled?: Prisma.TenderComplaintCreateNestedManyWithoutReporterInput
+  credentials?: Prisma.UserCredentialCreateNestedManyWithoutUserInput
+  portfolioItems?: Prisma.UserPortfolioItemCreateNestedManyWithoutUserInput
+  tenderLikes?: Prisma.TenderLikeCreateNestedManyWithoutUserInput
+  notifications?: Prisma.UserNotificationCreateNestedManyWithoutUserInput
+  supportConversation?: Prisma.SupportConversationCreateNestedOneWithoutUserInput
+  supportMessagesSent?: Prisma.SupportMessageCreateNestedManyWithoutSenderUserInput
+  profileContactUnlocksMade?: Prisma.ProfileContactUnlockCreateNestedManyWithoutViewerInput
+  profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
+  tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
+  tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  tenderMessagesSent?: Prisma.TenderMessageCreateNestedManyWithoutSenderUserInput
+}
+
+export type UserUncheckedCreateWithoutCallsReceivedInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  emailVerifyToken?: string | null
+  emailVerifyTokenExpiresAt?: Date | string | null
+  verificationChannel?: $Enums.VerificationChannel | null
+  notificationChannel?: $Enums.NotificationChannel
+  phone?: string | null
+  passwordHash?: string | null
+  image?: string | null
+  role?: $Enums.UserRole
+  telegramChatId?: string | null
+  telegramVerifiedAt?: Date | string | null
+  telegramLinkToken?: string | null
+  telegramLinkTokenExpiresAt?: Date | string | null
+  passwordResetToken?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  walletBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isVerified?: boolean
+  isBlocked?: boolean
+  bio?: string | null
+  accountType?: $Enums.AccountType
+  companyName?: string | null
+  legalForm?: $Enums.LegalForm | null
+  taxId?: string | null
+  legalAddress?: string | null
+  directorName?: string | null
+  companyPhone?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  tenders?: Prisma.TenderUncheckedCreateNestedManyWithoutClientInput
+  bids?: Prisma.BidUncheckedCreateNestedManyWithoutProviderInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  verificationRequests?: Prisma.VerificationRequestUncheckedCreateNestedManyWithoutUserInput
+  interests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
+  tenderComplaintsFiled?: Prisma.TenderComplaintUncheckedCreateNestedManyWithoutReporterInput
+  credentials?: Prisma.UserCredentialUncheckedCreateNestedManyWithoutUserInput
+  portfolioItems?: Prisma.UserPortfolioItemUncheckedCreateNestedManyWithoutUserInput
+  tenderLikes?: Prisma.TenderLikeUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.UserNotificationUncheckedCreateNestedManyWithoutUserInput
+  supportConversation?: Prisma.SupportConversationUncheckedCreateNestedOneWithoutUserInput
+  supportMessagesSent?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutSenderUserInput
+  profileContactUnlocksMade?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutViewerInput
+  profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
+  tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
+  tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  tenderMessagesSent?: Prisma.TenderMessageUncheckedCreateNestedManyWithoutSenderUserInput
+}
+
+export type UserCreateOrConnectWithoutCallsReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCallsReceivedInput, Prisma.UserUncheckedCreateWithoutCallsReceivedInput>
+}
+
+export type UserUpsertWithoutCallsStartedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCallsStartedInput, Prisma.UserUncheckedUpdateWithoutCallsStartedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCallsStartedInput, Prisma.UserUncheckedCreateWithoutCallsStartedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCallsStartedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCallsStartedInput, Prisma.UserUncheckedUpdateWithoutCallsStartedInput>
+}
+
+export type UserUpdateWithoutCallsStartedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifyToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifyTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationChannel?: Prisma.NullableEnumVerificationChannelFieldUpdateOperationsInput | $Enums.VerificationChannel | null
+  notificationChannel?: Prisma.EnumNotificationChannelFieldUpdateOperationsInput | $Enums.NotificationChannel
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramLinkToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramLinkTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  walletBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalForm?: Prisma.NullableEnumLegalFormFieldUpdateOperationsInput | $Enums.LegalForm | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  directorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  tenders?: Prisma.TenderUpdateManyWithoutClientNestedInput
+  bids?: Prisma.BidUpdateManyWithoutProviderNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  verificationRequests?: Prisma.VerificationRequestUpdateManyWithoutUserNestedInput
+  interests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
+  tenderComplaintsFiled?: Prisma.TenderComplaintUpdateManyWithoutReporterNestedInput
+  credentials?: Prisma.UserCredentialUpdateManyWithoutUserNestedInput
+  portfolioItems?: Prisma.UserPortfolioItemUpdateManyWithoutUserNestedInput
+  tenderLikes?: Prisma.TenderLikeUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.UserNotificationUpdateManyWithoutUserNestedInput
+  supportConversation?: Prisma.SupportConversationUpdateOneWithoutUserNestedInput
+  supportMessagesSent?: Prisma.SupportMessageUpdateManyWithoutSenderUserNestedInput
+  profileContactUnlocksMade?: Prisma.ProfileContactUnlockUpdateManyWithoutViewerNestedInput
+  profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
+  tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
+  tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
+  tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCallsStartedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifyToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifyTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationChannel?: Prisma.NullableEnumVerificationChannelFieldUpdateOperationsInput | $Enums.VerificationChannel | null
+  notificationChannel?: Prisma.EnumNotificationChannelFieldUpdateOperationsInput | $Enums.NotificationChannel
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramLinkToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramLinkTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  walletBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalForm?: Prisma.NullableEnumLegalFormFieldUpdateOperationsInput | $Enums.LegalForm | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  directorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  tenders?: Prisma.TenderUncheckedUpdateManyWithoutClientNestedInput
+  bids?: Prisma.BidUncheckedUpdateManyWithoutProviderNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  verificationRequests?: Prisma.VerificationRequestUncheckedUpdateManyWithoutUserNestedInput
+  interests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
+  tenderComplaintsFiled?: Prisma.TenderComplaintUncheckedUpdateManyWithoutReporterNestedInput
+  credentials?: Prisma.UserCredentialUncheckedUpdateManyWithoutUserNestedInput
+  portfolioItems?: Prisma.UserPortfolioItemUncheckedUpdateManyWithoutUserNestedInput
+  tenderLikes?: Prisma.TenderLikeUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.UserNotificationUncheckedUpdateManyWithoutUserNestedInput
+  supportConversation?: Prisma.SupportConversationUncheckedUpdateOneWithoutUserNestedInput
+  supportMessagesSent?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+  profileContactUnlocksMade?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutViewerNestedInput
+  profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
+  tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
+  tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
+  tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+}
+
+export type UserUpsertWithoutCallsReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCallsReceivedInput, Prisma.UserUncheckedUpdateWithoutCallsReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCallsReceivedInput, Prisma.UserUncheckedCreateWithoutCallsReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCallsReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCallsReceivedInput, Prisma.UserUncheckedUpdateWithoutCallsReceivedInput>
+}
+
+export type UserUpdateWithoutCallsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifyToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifyTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationChannel?: Prisma.NullableEnumVerificationChannelFieldUpdateOperationsInput | $Enums.VerificationChannel | null
+  notificationChannel?: Prisma.EnumNotificationChannelFieldUpdateOperationsInput | $Enums.NotificationChannel
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramLinkToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramLinkTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  walletBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalForm?: Prisma.NullableEnumLegalFormFieldUpdateOperationsInput | $Enums.LegalForm | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  directorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  tenders?: Prisma.TenderUpdateManyWithoutClientNestedInput
+  bids?: Prisma.BidUpdateManyWithoutProviderNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  verificationRequests?: Prisma.VerificationRequestUpdateManyWithoutUserNestedInput
+  interests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
+  tenderComplaintsFiled?: Prisma.TenderComplaintUpdateManyWithoutReporterNestedInput
+  credentials?: Prisma.UserCredentialUpdateManyWithoutUserNestedInput
+  portfolioItems?: Prisma.UserPortfolioItemUpdateManyWithoutUserNestedInput
+  tenderLikes?: Prisma.TenderLikeUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.UserNotificationUpdateManyWithoutUserNestedInput
+  supportConversation?: Prisma.SupportConversationUpdateOneWithoutUserNestedInput
+  supportMessagesSent?: Prisma.SupportMessageUpdateManyWithoutSenderUserNestedInput
+  profileContactUnlocksMade?: Prisma.ProfileContactUnlockUpdateManyWithoutViewerNestedInput
+  profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
+  tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
+  tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  tenderMessagesSent?: Prisma.TenderMessageUpdateManyWithoutSenderUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCallsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifyToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifyTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationChannel?: Prisma.NullableEnumVerificationChannelFieldUpdateOperationsInput | $Enums.VerificationChannel | null
+  notificationChannel?: Prisma.EnumNotificationChannelFieldUpdateOperationsInput | $Enums.NotificationChannel
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramLinkToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramLinkTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  walletBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalForm?: Prisma.NullableEnumLegalFormFieldUpdateOperationsInput | $Enums.LegalForm | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  directorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  tenders?: Prisma.TenderUncheckedUpdateManyWithoutClientNestedInput
+  bids?: Prisma.BidUncheckedUpdateManyWithoutProviderNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  verificationRequests?: Prisma.VerificationRequestUncheckedUpdateManyWithoutUserNestedInput
+  interests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
+  tenderComplaintsFiled?: Prisma.TenderComplaintUncheckedUpdateManyWithoutReporterNestedInput
+  credentials?: Prisma.UserCredentialUncheckedUpdateManyWithoutUserNestedInput
+  portfolioItems?: Prisma.UserPortfolioItemUncheckedUpdateManyWithoutUserNestedInput
+  tenderLikes?: Prisma.TenderLikeUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.UserNotificationUncheckedUpdateManyWithoutUserNestedInput
+  supportConversation?: Prisma.SupportConversationUncheckedUpdateOneWithoutUserNestedInput
+  supportMessagesSent?: Prisma.SupportMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+  profileContactUnlocksMade?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutViewerNestedInput
+  profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
+  tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
+  tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
   tenderMessagesSent?: Prisma.TenderMessageUncheckedUpdateManyWithoutSenderUserNestedInput
 }
 
@@ -6489,6 +7159,8 @@ export type UserCreateWithoutTenderMessagesSentInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
 }
 
 export type UserUncheckedCreateWithoutTenderMessagesSentInput = {
@@ -6544,6 +7216,8 @@ export type UserUncheckedCreateWithoutTenderMessagesSentInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedCreateNestedManyWithoutProfileUserInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutClientInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedCreateNestedManyWithoutProviderInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
 }
 
 export type UserCreateOrConnectWithoutTenderMessagesSentInput = {
@@ -6615,6 +7289,8 @@ export type UserUpdateWithoutTenderMessagesSentInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTenderMessagesSentInput = {
@@ -6670,6 +7346,8 @@ export type UserUncheckedUpdateWithoutTenderMessagesSentInput = {
   profileContactUnlocksReceived?: Prisma.ProfileContactUnlockUncheckedUpdateManyWithoutProfileUserNestedInput
   tenderConversationsAsClient?: Prisma.TenderConversationUncheckedUpdateManyWithoutClientNestedInput
   tenderConversationsAsProvider?: Prisma.TenderConversationUncheckedUpdateManyWithoutProviderNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
 }
 
 
@@ -6698,6 +7376,8 @@ export type UserCountOutputType = {
   profileContactUnlocksReceived: number
   tenderConversationsAsClient: number
   tenderConversationsAsProvider: number
+  callsStarted: number
+  callsReceived: number
   tenderMessagesSent: number
 }
 
@@ -6722,6 +7402,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   profileContactUnlocksReceived?: boolean | UserCountOutputTypeCountProfileContactUnlocksReceivedArgs
   tenderConversationsAsClient?: boolean | UserCountOutputTypeCountTenderConversationsAsClientArgs
   tenderConversationsAsProvider?: boolean | UserCountOutputTypeCountTenderConversationsAsProviderArgs
+  callsStarted?: boolean | UserCountOutputTypeCountCallsStartedArgs
+  callsReceived?: boolean | UserCountOutputTypeCountCallsReceivedArgs
   tenderMessagesSent?: boolean | UserCountOutputTypeCountTenderMessagesSentArgs
 }
 
@@ -6878,6 +7560,20 @@ export type UserCountOutputTypeCountTenderConversationsAsProviderArgs<ExtArgs ex
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountCallsStartedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CallSessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCallsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CallSessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountTenderMessagesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TenderMessageWhereInput
 }
@@ -6936,6 +7632,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   profileContactUnlocksReceived?: boolean | Prisma.User$profileContactUnlocksReceivedArgs<ExtArgs>
   tenderConversationsAsClient?: boolean | Prisma.User$tenderConversationsAsClientArgs<ExtArgs>
   tenderConversationsAsProvider?: boolean | Prisma.User$tenderConversationsAsProviderArgs<ExtArgs>
+  callsStarted?: boolean | Prisma.User$callsStartedArgs<ExtArgs>
+  callsReceived?: boolean | Prisma.User$callsReceivedArgs<ExtArgs>
   tenderMessagesSent?: boolean | Prisma.User$tenderMessagesSentArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -6999,6 +7697,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   profileContactUnlocksReceived?: boolean | Prisma.User$profileContactUnlocksReceivedArgs<ExtArgs>
   tenderConversationsAsClient?: boolean | Prisma.User$tenderConversationsAsClientArgs<ExtArgs>
   tenderConversationsAsProvider?: boolean | Prisma.User$tenderConversationsAsProviderArgs<ExtArgs>
+  callsStarted?: boolean | Prisma.User$callsStartedArgs<ExtArgs>
+  callsReceived?: boolean | Prisma.User$callsReceivedArgs<ExtArgs>
   tenderMessagesSent?: boolean | Prisma.User$tenderMessagesSentArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -7027,6 +7727,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     profileContactUnlocksReceived: Prisma.$ProfileContactUnlockPayload<ExtArgs>[]
     tenderConversationsAsClient: Prisma.$TenderConversationPayload<ExtArgs>[]
     tenderConversationsAsProvider: Prisma.$TenderConversationPayload<ExtArgs>[]
+    callsStarted: Prisma.$CallSessionPayload<ExtArgs>[]
+    callsReceived: Prisma.$CallSessionPayload<ExtArgs>[]
     tenderMessagesSent: Prisma.$TenderMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -7422,6 +8124,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   profileContactUnlocksReceived<T extends Prisma.User$profileContactUnlocksReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$profileContactUnlocksReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfileContactUnlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tenderConversationsAsClient<T extends Prisma.User$tenderConversationsAsClientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tenderConversationsAsClientArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenderConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tenderConversationsAsProvider<T extends Prisma.User$tenderConversationsAsProviderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tenderConversationsAsProviderArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenderConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  callsStarted<T extends Prisma.User$callsStartedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$callsStartedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CallSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  callsReceived<T extends Prisma.User$callsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$callsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CallSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tenderMessagesSent<T extends Prisma.User$tenderMessagesSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tenderMessagesSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenderMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -8327,6 +9031,54 @@ export type User$tenderConversationsAsProviderArgs<ExtArgs extends runtime.Types
   take?: number
   skip?: number
   distinct?: Prisma.TenderConversationScalarFieldEnum | Prisma.TenderConversationScalarFieldEnum[]
+}
+
+/**
+ * User.callsStarted
+ */
+export type User$callsStartedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CallSession
+   */
+  select?: Prisma.CallSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CallSession
+   */
+  omit?: Prisma.CallSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallSessionInclude<ExtArgs> | null
+  where?: Prisma.CallSessionWhereInput
+  orderBy?: Prisma.CallSessionOrderByWithRelationInput | Prisma.CallSessionOrderByWithRelationInput[]
+  cursor?: Prisma.CallSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CallSessionScalarFieldEnum | Prisma.CallSessionScalarFieldEnum[]
+}
+
+/**
+ * User.callsReceived
+ */
+export type User$callsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CallSession
+   */
+  select?: Prisma.CallSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CallSession
+   */
+  omit?: Prisma.CallSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallSessionInclude<ExtArgs> | null
+  where?: Prisma.CallSessionWhereInput
+  orderBy?: Prisma.CallSessionOrderByWithRelationInput | Prisma.CallSessionOrderByWithRelationInput[]
+  cursor?: Prisma.CallSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CallSessionScalarFieldEnum | Prisma.CallSessionScalarFieldEnum[]
 }
 
 /**

@@ -190,3 +190,33 @@ export const UserCredentialKind = {
 } as const
 
 export type UserCredentialKind = (typeof UserCredentialKind)[keyof typeof UserCredentialKind]
+
+
+export const CallMediaType = {
+  AUDIO: 'AUDIO',
+  VIDEO: 'VIDEO'
+} as const
+
+export type CallMediaType = (typeof CallMediaType)[keyof typeof CallMediaType]
+
+
+export const CallStatus = {
+  RINGING: 'RINGING',
+  ACTIVE: 'ACTIVE',
+  ENDED: 'ENDED',
+  REJECTED: 'REJECTED',
+  MISSED: 'MISSED',
+  CANCELLED: 'CANCELLED',
+  FAILED: 'FAILED'
+} as const
+
+export type CallStatus = (typeof CallStatus)[keyof typeof CallStatus]
+
+
+export const CallSignalType = {
+  OFFER: 'OFFER',
+  ANSWER: 'ANSWER',
+  ICE: 'ICE'
+} as const
+
+export type CallSignalType = (typeof CallSignalType)[keyof typeof CallSignalType]

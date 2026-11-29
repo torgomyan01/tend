@@ -1,7 +1,7 @@
 import { ArrowLeft, KeyRound, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ForgotPasswordForm } from "@/components/forgot-password-form";
+import { TelegramForgotPasswordForm } from "@/components/telegram-forgot-password-form";
 import { ROUTES } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { NOINDEX_FOLLOW } from "@/lib/seo/site";
@@ -95,7 +95,7 @@ export default function ForgotPasswordPage() {
               </p>
             </div>
 
-            <ForgotPasswordForm />
+            <TelegramForgotPasswordForm />
           </div>
         </section>
       </div>

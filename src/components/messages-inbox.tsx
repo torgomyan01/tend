@@ -802,18 +802,10 @@ export function MessagesInbox() {
                 </Link>
                 {thread.role === "admin" ? (
                   <p className="mt-0.5 text-[10px] font-black uppercase tracking-wide text-rose-700">
-                    Ադմին մոդերացիա · վեճի զրույց
+                    Ադմին մոդերացիա
                   </p>
                 ) : null}
               </div>
-              {thread.role === "admin" ? (
-                <Link
-                  href={ROUTES.admin.disputes}
-                  className="inline-flex items-center gap-1 rounded-xl bg-rose-50 px-2.5 py-1.5 text-[11px] font-black text-rose-900 ring-1 ring-rose-200"
-                >
-                  Վեճեր
-                </Link>
-              ) : null}
               {!archived && thread.role !== "admin" ? (
                 <div className="flex items-center gap-1">
                   <button

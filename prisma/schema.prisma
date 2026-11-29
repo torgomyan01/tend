@@ -188,6 +188,8 @@ model User {
   profileContactUnlocksReceived ProfileContactUnlock[] @relation("ProfileContactUnlockTarget")
   tenderConversationsAsClient   TenderConversation[] @relation("TenderConversationClient")
   tenderConversationsAsProvider TenderConversation[] @relation("TenderConversationProvider")
+  callsStarted                  CallSession[]        @relation("CallCaller")
+  callsReceived                 CallSession[]        @relation("CallCallee")
   tenderMessagesSent            TenderMessage[]      @relation("TenderMessagesSent")
 
   @@index([email])
@@ -735,6 +737,27 @@ model TenderConversation {
   @@index([providerId, lastMessageAt])
   @@index([tenderId, status])
   @@map("tenderconversation")
+}
+
+enum CallMediaType {
+  AUDIO
+  VIDEO
+}
+
+enum CallStatus {
+  RINGING
+  ACTIVE
+  ENDED
+  REJECTED
+  MISSED
+  CANCELLED
+  FAILED
+}
+
+enum CallSignalType {
+  OFFER
+  ANSWER
+  ICE
 }
 
 /** 1:1 WebRTC զանգ (ձայնային / տեսազանգ) */

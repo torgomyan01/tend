@@ -18,23 +18,10 @@ export async function GET() {
   }
 
   const userId = session.user.id;
-  const staff = isAdminRole(session.user.role);
 
   const conversations = await prisma.tenderConversation.findMany({
     where: {
-      OR: [
-        { clientId: userId },
-        { providerId: userId },
-        ...(staff
-          ? [
-              {
-                contract: {
-                  escrow: { status: "DISPUTED" as const },
-                },
-              },
-            ]
-          : []),
-      ],
+      OR: [{ clientId: userId }, { providerId: userId }],
     },
     orderBy: [{ status: "asc" }, { lastMessageAt: "desc" }],
     take: 100,

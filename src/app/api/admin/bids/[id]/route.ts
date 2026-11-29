@@ -11,7 +11,6 @@ import {
   notifyProviderBidFeeRefunded,
   REFUND_REASON_LABELS,
 } from "@/lib/bid-fee-refund-notify";
-import { ESCROW_BLOCK_UNAWARD_STATUSES } from "@/lib/escrow-service";
 
 export const dynamic = "force-dynamic";
 
@@ -156,7 +155,6 @@ export async function DELETE(
         select: {
           id: true,
           status: true,
-          escrow: { select: { id: true, status: true } },
         },
       },
     },
@@ -164,21 +162,6 @@ export async function DELETE(
 
   if (!bid) {
     return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
-  }
-
-  const blockingEscrow = bid.contracts.find(
-    (c) =>
-      c.escrow &&
-      ESCROW_BLOCK_UNAWARD_STATUSES.includes(c.escrow.status),
-  );
-  if (blockingEscrow?.escrow) {
-    return NextResponse.json(
-      {
-        error: "ESCROW_ACTIVE",
-        status: blockingEscrow.escrow.status,
-      },
-      { status: 409 },
-    );
   }
 
   const refunded = await prisma.$transaction(async (tx) => {
@@ -206,17 +189,6 @@ export async function DELETE(
       .map((c) => c.id);
 
     if (openContractIds.length > 0) {
-      await tx.tenderEscrow.updateMany({
-        where: {
-          contractId: { in: openContractIds },
-          status: { in: ["AWAITING_CONTRACT", "PENDING_FUNDING"] },
-        },
-        data: {
-          status: "CANCELLED",
-          cancelledAt: new Date(),
-        },
-      });
-
       await tx.tenderContract.updateMany({
         where: { id: { in: openContractIds } },
         data: {
