@@ -32,7 +32,7 @@ export function TelegramConnectBanner() {
 
   return (
     <div className="border-b border-amber-200/80 bg-amber-50/90">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="site-container flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm font-semibold leading-6 text-amber-950">
           <span className="font-black">Արագ ծանուցումներ.</span> Միացեք Telegram-ին՝
           նոր մրցույթների մասին ավելի արագ տեղեկանալու համար։

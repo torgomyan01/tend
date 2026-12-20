@@ -280,8 +280,8 @@ export default async function AccountPage() {
 
       <SiteHeader />
 
-      <main className="px-4 pb-16 pt-4 sm:px-6 sm:pb-20 lg:px-8">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+      <main className="pb-16 pt-4 sm:pb-20">
+        <div className="site-container flex flex-col gap-6">
           {/* HERO */}
           <section className="relative overflow-hidden rounded-4xl bg-white shadow-[0_8px_40px_-12px_rgba(15,23,42,0.18)] ring-1 ring-slate-200/80">
             <div className="relative h-32 overflow-hidden sm:h-40" aria-hidden>

@@ -39,6 +39,22 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Shared page width: header, main content, and footer stay aligned. */
+@utility site-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 85rem;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
 @keyframes tender-slide-in {
   from {
     opacity: 0;

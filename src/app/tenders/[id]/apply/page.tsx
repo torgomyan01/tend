@@ -166,8 +166,8 @@ export default async function TenderApplyPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-[#f7f4ee] text-slate-950">
       <SiteHeader />
-      <main className="px-4 pb-16 pt-4 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-6xl">
+      <main className="pb-16 pt-4">
+        <div className="site-container">
           <Link
             href={ROUTES.tenderDetail(tender.id)}
             className="mb-6 inline-flex items-center gap-2 text-sm font-black text-slate-600 transition hover:text-slate-950"

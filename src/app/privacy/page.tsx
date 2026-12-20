@@ -56,7 +56,7 @@ export default function PrivacyPage() {
       />
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12 lg:px-8">
+      <main className="site-container pb-16 pt-8 sm:pb-24 sm:pt-12">
         <SeoBreadcrumbs
           className="mb-5"
           items={[
@@ -343,7 +343,7 @@ export default function PrivacyPage() {
         </div>
       </main>
 
-      <footer className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-10 text-sm font-semibold text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <footer className="site-container flex flex-col gap-4 py-10 text-sm font-semibold text-slate-500 sm:flex-row sm:items-center sm:justify-between">
         <p>
           © 2026{" "}
           <Link href={ROUTES.home} className="hover:text-slate-950">

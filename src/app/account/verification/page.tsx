@@ -52,8 +52,8 @@ export default async function AccountVerificationPage() {
     <div className="min-h-screen bg-[#f7f4ee] text-slate-950">
       <SiteHeader />
 
-      <main className="px-4 pb-10 sm:px-6 lg:px-8">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+      <main className="pb-10">
+        <div className="site-container flex flex-col gap-6">
           <Link
             href={ROUTES.account}
             className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:text-slate-950 hover:shadow-lg"

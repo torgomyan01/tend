@@ -83,8 +83,8 @@ export default async function ContractPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-[#f7f4ee] text-slate-950">
       <SiteHeader />
-      <main className="px-4 pb-16 pt-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-6 w-full max-w-5xl">
+      <main className="pb-16 pt-4">
+        <div className="site-container mb-6">
           <Link
             href={
               contract.conversation
@@ -97,6 +97,7 @@ export default async function ContractPage({ params }: Props) {
             Հետ
           </Link>
         </div>
+        <div className="site-container">
         <ContractSignClient
           tenderId={contract.tenderId}
           contractId={contract.id}
@@ -112,6 +113,7 @@ export default async function ContractPage({ params }: Props) {
           isOwner={isOwner}
           isProposedProvider={isProposedProvider}
         />
+        </div>
       </main>
     </div>
   );

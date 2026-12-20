@@ -451,8 +451,8 @@ export default async function TenderDetailPage({ params }: Props) {
       ) : null}
       <SiteHeader />
 
-      <main className="px-4 pb-12 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-4xl">
+      <main className="pb-12">
+        <div className="site-container">
           {tender.status === "ACTIVE" ? (
             <SeoBreadcrumbs
               className="mb-4"

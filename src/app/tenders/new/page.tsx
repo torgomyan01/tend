@@ -116,7 +116,7 @@ export default async function CreateTenderPage({
     return (
       <div className="min-h-screen bg-[#f7f4ee] text-slate-950">
         <SiteHeader />
-        <main className="px-4 pb-10 sm:px-6 lg:px-8">
+        <main className="site-container pb-10">
           <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 rounded-4xl bg-white p-7 shadow-sm ring-1 ring-slate-200">
             <span className="grid size-12 place-items-center rounded-2xl bg-red-100 text-red-700">
               <AlertTriangle className="size-6" />
@@ -137,7 +137,7 @@ export default async function CreateTenderPage({
     return (
       <div className="min-h-screen bg-[#f7f4ee] text-slate-950">
         <SiteHeader />
-        <main className="px-4 pb-10 sm:px-6 lg:px-8">
+        <main className="site-container pb-10">
           <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 rounded-4xl bg-white p-7 shadow-sm ring-1 ring-slate-200">
             <span className="grid size-12 place-items-center rounded-2xl bg-amber-100 text-amber-800">
               <AlertTriangle className="size-6" />
@@ -168,8 +168,8 @@ export default async function CreateTenderPage({
 
       <SiteHeader />
 
-      <main className="relative px-4 pb-16 pt-6 sm:px-6 lg:px-10 lg:pb-24 lg:pt-10">
-        <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-6 sm:gap-8">
+      <main className="relative pb-16 pt-6 lg:pb-24 lg:pt-10">
+        <div className="site-container flex flex-col gap-6 sm:gap-8">
           <section className="relative overflow-hidden rounded-3xl border border-white/70 bg-white/85 p-6 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-xl sm:rounded-4xl sm:p-8 lg:p-10">
             <div
               className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-amber-300/20 blur-3xl sm:size-96"

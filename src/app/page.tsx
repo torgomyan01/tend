@@ -185,11 +185,11 @@ export default async function Home() {
             style={{ animation: "tend-float 12s ease-in-out infinite" }}
           />
 
-          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="site-container">
             <ServiceSearch categories={categories} />
           </div>
 
-          <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-4 pb-14 pt-8 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pb-28 lg:pt-16">
+          <div className="site-container relative grid gap-10 pb-14 pt-8 lg:grid-cols-[1.05fr_0.95fr] lg:pb-28 lg:pt-16">
             <div className="flex flex-col justify-center">
               <div className="mb-7 inline-flex w-fit items-center gap-2 rounded-full border border-amber-200 bg-white/80 px-4 py-2 text-sm font-bold text-amber-800 shadow-sm backdrop-blur">
                 <span className="relative flex size-2">
@@ -294,7 +294,7 @@ export default async function Home() {
 
         {/* LIVE PLATFORM STATS -------------------------------------------- */}
         {hasStats ? (
-          <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <section className="site-container py-12 sm:py-16">
             <div className="relative overflow-hidden rounded-[2.5rem] bg-white p-6 shadow-xl shadow-slate-950/5 ring-1 ring-slate-200 sm:p-10">
               <div
                 aria-hidden
@@ -340,7 +340,7 @@ export default async function Home() {
         {/* HOW IT WORKS ---------------------------------------------------- */}
         <section
           id="how-it-works"
-          className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
+          className="site-container py-14 sm:py-20"
         >
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
@@ -405,7 +405,7 @@ export default async function Home() {
         <section
           id="trust"
           aria-labelledby="trust-heading"
-          className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-24"
+          className="site-container relative py-14 sm:py-18 lg:py-24"
         >
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_20%,rgba(251,191,36,0.18),transparent_55%)]" />
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
@@ -480,7 +480,7 @@ export default async function Home() {
         {/* FEATURES (dark) ------------------------------------------------- */}
         <section
           id="features"
-          className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
+          className="site-container py-14 sm:py-20"
         >
           <div className="relative overflow-hidden rounded-[2.5rem] bg-slate-950 p-6 text-white shadow-2xl shadow-slate-950/15 lg:p-10">
             <div
@@ -540,7 +540,7 @@ export default async function Home() {
         </section>
 
         {/* COMPARISON ------------------------------------------------------ */}
-        <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <section className="site-container py-14 sm:py-20">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-black uppercase tracking-[0.2em] text-amber-700">
               Հին vs Նոր
@@ -624,7 +624,7 @@ export default async function Home() {
         {/* CUSTOMERS vs PROVIDERS ----------------------------------------- */}
         <section
           id="providers"
-          className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8"
+          className="site-container grid gap-6 py-14 sm:py-20 lg:grid-cols-2"
         >
           <div className="group relative overflow-hidden rounded-[2.5rem] bg-white p-8 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-2xl lg:p-10">
             <div
@@ -721,7 +721,7 @@ export default async function Home() {
         <HomeFaq />
 
         {/* FINAL CTA ------------------------------------------------------- */}
-        <section className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
+        <section className="site-container pb-16 sm:pb-24">
           <div className="relative overflow-hidden rounded-[2.5rem] bg-linear-to-br from-amber-300 via-amber-200 to-amber-300 p-8 shadow-2xl shadow-amber-500/20 sm:p-14 lg:p-20">
             <div
               aria-hidden
@@ -829,7 +829,7 @@ export default async function Home() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white/60 backdrop-blur">
-        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="site-container py-12">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             <div>
               <Link
@@ -841,7 +841,7 @@ export default async function Home() {
                   T
                 </span> */}
 
-                <Image src="/icons/logo.svg" alt="Tend.am" width={100} height={100} />
+                <Image src="/icons/logo.png?v=2" alt="Tend.am" width={41} height={44} className="h-11 w-auto" />
                 <span className="text-xl font-black tracking-tight">
                   Tend.am
                 </span>

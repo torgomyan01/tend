@@ -626,7 +626,7 @@ export function MessagesInbox() {
         }}
       />
     ) : null}
-    <div className="mx-auto flex h-full min-h-0 w-full max-w-6xl flex-1 overflow-hidden bg-white md:h-[min(78vh,820px)] md:rounded-[1.75rem] md:shadow-sm md:ring-1 md:ring-slate-200/80">
+    <div className="mx-auto flex h-full min-h-0 w-full flex-1 overflow-hidden bg-white md:h-[min(78vh,820px)] md:rounded-[1.75rem] md:shadow-sm md:ring-1 md:ring-slate-200/80">
       <aside
         className={`flex h-full min-h-0 w-full flex-col border-r border-slate-200/80 md:w-[340px] md:shrink-0 ${
           activeId ? "hidden md:flex" : "flex"

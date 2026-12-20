@@ -34,7 +34,7 @@ export function HomeFaq() {
   return (
     <section
       id="faq"
-      className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
+      className="site-container py-14 sm:py-20"
     >
       <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         <div>

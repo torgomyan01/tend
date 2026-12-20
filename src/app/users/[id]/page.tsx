@@ -312,7 +312,7 @@ export default async function PublicUserProfilePage({ params }: Props) {
 
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-6 lg:px-8">
+      <main className="site-container pb-16 pt-4 sm:pb-24 sm:pt-6">
         <SeoBreadcrumbs
           className="mb-4"
           items={[

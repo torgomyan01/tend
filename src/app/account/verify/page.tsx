@@ -55,7 +55,8 @@ export default async function AccountVerifyPage({ searchParams }: Props) {
     <div className="min-h-screen bg-[#f7f4ee] text-slate-950">
       <SiteHeader />
 
-      <main className="px-4 pb-10 sm:px-6 lg:px-8">
+      <main className="pb-10">
+        <div className="site-container">
         <div className="mx-auto w-full max-w-2xl pt-6 sm:pt-10">
           <Link
             href={ROUTES.login}
@@ -98,6 +99,7 @@ export default async function AccountVerifyPage({ searchParams }: Props) {
               <TelegramVerificationPanel successHref={callbackUrl} showLoginLink={false} />
             )}
           </div>
+        </div>
         </div>
       </main>
     </div>

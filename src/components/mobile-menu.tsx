@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MobileProfileDropdown } from "@/components/mobile-profile-dropdown";
+import { CreateTenderNavLink } from "@/components/create-tender-nav-link";
 import { NotificationsDropdown } from "@/components/notifications-dropdown";
 import { MessagesNavLink } from "@/components/messages-unread-badge";
 import { TelegramNavbarNudge } from "@/components/telegram-navbar-nudge";
@@ -67,10 +68,11 @@ export function MobileMenu({ isLoggedIn, isAdmin, label = "Հաշիվ" }: Props)
   const close = () => setIsOpen(false);
 
   return (
-    <div className="relative flex items-center gap-2 md:hidden">
+    <div className="relative flex items-center gap-1.5 md:hidden">
       {isLoggedIn ? (
         <>
-          <TelegramNavbarNudge />
+          <TelegramNavbarNudge className="hidden min-[430px]:inline-flex" />
+          <CreateTenderNavLink isLoggedIn={isLoggedIn} />
           <WalletDropdown isLoggedIn={isLoggedIn} />
           <MessagesNavLink isLoggedIn={isLoggedIn} />
           <NotificationsDropdown isLoggedIn={isLoggedIn} />

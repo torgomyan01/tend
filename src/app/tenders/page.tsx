@@ -640,8 +640,8 @@ export default async function TendersPage({
       ) : null}
       <SiteHeader />
 
-      <main className="px-4 pb-12 sm:px-6 lg:px-8">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
+      <main className="pb-12">
+        <div className="site-container flex flex-col gap-8">
           {view.type === "public" ? (
             <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(280px,340px)_minmax(0,1fr)] lg:items-start lg:gap-8">
               <aside className="hidden lg:sticky lg:top-24 lg:z-10 lg:block lg:self-start">

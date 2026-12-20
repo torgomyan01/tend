@@ -12,7 +12,15 @@ export async function PATCH() {
     return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   }
 
-  const conversation = await getOrCreateSupportConversation(session.user.id);
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { id: true },
+  });
+  if (!user) {
+    return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  }
+
+  const conversation = await getOrCreateSupportConversation(user.id);
   await prisma.supportConversation.update({
     where: { id: conversation.id },
     data: { userLastReadAt: new Date() },

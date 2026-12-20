@@ -92,7 +92,7 @@ export default async function CategoryDetailPage({ params }: Props) {
       />
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-5xl px-4 pb-12 pt-4 sm:px-6 sm:pb-16 sm:pt-6 lg:px-8">
+      <main className="site-container pb-12 pt-4 sm:pb-16 sm:pt-6">
         <SeoBreadcrumbs
           className="mb-4"
           items={[

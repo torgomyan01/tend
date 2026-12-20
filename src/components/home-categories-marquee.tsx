@@ -51,7 +51,7 @@ export function HomeCategoriesMarquee({ categories }: Props) {
       <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-linear-to-r from-[#f7f4ee] to-transparent sm:w-40" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-linear-to-l from-[#f7f4ee] to-transparent sm:w-40" />
 
-      <div className="mx-auto mb-5 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container mb-5">
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.22em] text-amber-700">

@@ -24,10 +24,18 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   }
 
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { id: true },
+  });
+  if (!user) {
+    return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  }
+
   const { searchParams } = new URL(request.url);
   const after = searchParams.get("after");
 
-  const conversation = await getOrCreateSupportConversation(session.user.id);
+  const conversation = await getOrCreateSupportConversation(user.id);
 
   const messages = await prisma.supportMessage.findMany({
     where: {

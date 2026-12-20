@@ -14,7 +14,7 @@ import {
 export type JsonLd = Record<string, unknown>;
 
 export function organizationGraph(): JsonLd {
-  const logoUrl = absoluteAppUrl("/icons/logo.svg");
+  const logoUrl = absoluteAppUrl("/icons/logo.png");
   const telephone = siteSupportTelephone();
   const sameAs = siteSameAsProfiles();
 

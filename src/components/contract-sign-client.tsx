@@ -122,7 +122,7 @@ export function ContractSignClient({
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6">
+    <div className="w-full space-y-6">
       <header className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-700">
           Պայմանագիր · {contractId.slice(0, 8)}

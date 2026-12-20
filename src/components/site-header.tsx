@@ -7,6 +7,7 @@ import { MobileMenu } from "@/components/mobile-menu";
 import { SiteNav } from "@/components/site-nav";
 import { NotificationsDropdown } from "@/components/notifications-dropdown";
 import { MessagesNavLink } from "@/components/messages-unread-badge";
+import { CreateTenderNavLink } from "@/components/create-tender-nav-link";
 import { WalletDropdown } from "@/components/wallet-dropdown";
 import { authOptions } from "@/lib/auth";
 import { ROUTES } from "@/lib/routes";
@@ -25,25 +26,29 @@ export async function SiteHeader() {
   return (
     <>
     <TelegramConnectBanner />
-    <header className="relative mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+    <header className="site-container relative flex items-center justify-between py-4 sm:py-6">
       <Link
         href={ROUTES.home}
-        className="flex items-center gap-3"
+        className="flex shrink-0 items-center gap-3"
         aria-label="Tend.am"
       >
         {/* <span className="flex size-11 items-center justify-center rounded-2xl bg-slate-950 text-lg font-black text-white shadow-xl shadow-slate-950/20">
           T
         </span> */}
-        <Image src="/icons/logo.svg" alt="Tend.am" width={100} height={100} className="size-11" />
+        <Image src="/icons/logo.png?v=2" alt="Tend.am" width={41} height={44} className="h-11 w-auto" />
         <span className="text-xl font-black tracking-tight hidden md:block">Tend.am</span>
       </Link>
       <SiteNav />
-      <div className="flex items-center gap-3">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         {isLoggedIn ? (
           <>
             <div className="hidden md:contents">
               <TelegramNavbarNudge />
             </div>
+            <CreateTenderNavLink
+              isLoggedIn={isLoggedIn}
+              className="hidden md:grid"
+            />
             <NotificationsDropdown
               isLoggedIn={isLoggedIn}
               className="hidden md:block"

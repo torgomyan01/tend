@@ -106,7 +106,7 @@ export default function HowItWorksPage() {
       />
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12 lg:px-8">
+      <main className="site-container pb-14 pt-8 sm:pb-20 sm:pt-12">
         <SeoBreadcrumbs
           className="mb-5"
           items={[

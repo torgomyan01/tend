@@ -25,7 +25,7 @@ export default async function MessagesPage() {
       <div className="shrink-0">
         <SiteHeader />
       </div>
-      <main className="flex min-h-0 flex-1 flex-col overflow-hidden px-0 pb-0 pt-0 md:px-6 md:pb-8 md:pt-2 lg:px-8">
+      <main className="flex min-h-0 flex-1 flex-col overflow-hidden px-0 pb-0 pt-0 md:site-container md:pb-8 md:pt-2">
         <MessagesInbox />
       </main>
     </div>

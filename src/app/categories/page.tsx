@@ -44,8 +44,8 @@ export default async function CategoriesPage() {
       />
       <SiteHeader />
 
-      <main className="px-4 pb-8 sm:px-6 lg:px-8">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8">
+      <main className="pb-8">
+        <div className="site-container flex flex-col gap-8">
           <SeoBreadcrumbs
             items={[
               { name: "Գլխավոր", path: ROUTES.home },
