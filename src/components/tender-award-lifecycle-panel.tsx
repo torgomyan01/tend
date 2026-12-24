@@ -30,6 +30,8 @@ type Props = {
   revealPatronIdentity?: boolean;
   winnerDisplayName: string;
   viewerId: string | null;
+  providerReadyAt: string | null;
+  canForceComplete?: boolean;
   reviews: TenderLifecycleReview[];
 };
 
@@ -44,6 +46,8 @@ export function TenderAwardLifecyclePanel({
   revealPatronIdentity = true,
   winnerDisplayName,
   viewerId,
+  providerReadyAt,
+  canForceComplete = false,
   reviews,
 }: Props) {
   const router = useRouter();
@@ -53,6 +57,7 @@ export function TenderAwardLifecyclePanel({
   const [reviewComment, setReviewComment] = useState("");
   const [reviewLoading, setReviewLoading] = useState(false);
   const [reviewError, setReviewError] = useState<string | null>(null);
+  const [readyLoading, setReadyLoading] = useState(false);
 
   const ownerReview = reviews.find(
     (r) => r.reviewerId === clientId && r.revieweeId === winnerProviderId,
@@ -91,7 +96,12 @@ export function TenderAwardLifecyclePanel({
         const data = (await res.json().catch(() => null)) as
           | { error?: string; minWaitDays?: number; hoursLeft?: number }
           | null;
-        if (data?.error === "TOO_EARLY_TO_COMPLETE") {
+        if (data?.error === "PROVIDER_NOT_READY") {
+          const msg =
+            "Կատարողը դեռ չի նշել, որ աշխատանքը պատրաստ է։ Կարող եք փակել միայն կատարման ժամկետը լրանալուց հետո։";
+          setCompleteError(msg);
+          toastError("Սպասում ենք կատարողին", msg);
+        } else if (data?.error === "TOO_EARLY_TO_COMPLETE") {
           const hours = typeof data.hoursLeft === "number" ? data.hoursLeft : null;
           const days = typeof data.minWaitDays === "number" ? data.minWaitDays : null;
           const msg = hours
@@ -199,31 +209,81 @@ export function TenderAwardLifecyclePanel({
       </div>
 
       {status === "AWARDED" && isWinner ? (
-        <p className="rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-indigo-900 ring-1 ring-indigo-200">
-          Պատվիրատուն կփակի մրցույթը աշխատանքի լիարժեք ավարտից հետո՝ փոխադարձ
-          գնահատականների համար։
-        </p>
+        <div className="rounded-2xl bg-white px-4 py-3 ring-1 ring-indigo-200">
+          {providerReadyAt ? (
+            <p className="text-sm font-semibold text-indigo-900">
+              Դուք նշել եք, որ աշխատանքը պատրաստ է։ Սպասում ենք պատվիրատուի
+              հաստատմանը։
+            </p>
+          ) : (
+            <>
+              <p className="text-sm font-semibold text-indigo-900">
+                Երբ աշխատանքն ավարտեք, նշեք, որ այն պատրաստ է։
+              </p>
+              <button
+                type="button"
+                disabled={readyLoading}
+                onClick={() => {
+                  void (async () => {
+                    setReadyLoading(true);
+                    try {
+                      const res = await fetch(`/api/tenders/${tenderId}/ready`, {
+                        method: "POST",
+                      });
+                      if (!res.ok) {
+                        toastError("Չհաջողվեց", "Փորձեք նորից։");
+                        return;
+                      }
+                      toastSuccess(
+                        "Նշված է",
+                        "Պատվիրատուն կհաստատի աշխատանքի ավարտը։",
+                      );
+                      router.refresh();
+                    } catch {
+                      toastError("Ցանցի խնդիր", "Փորձեք նորից։");
+                    } finally {
+                      setReadyLoading(false);
+                    }
+                  })();
+                }}
+                className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-indigo-700 px-4 py-2.5 text-xs font-black text-white transition hover:bg-indigo-600 disabled:opacity-50"
+              >
+                {readyLoading ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <CheckCircle2 className="size-4" />
+                )}
+                Աշխատանքը պատրաստ է
+              </button>
+            </>
+          )}
+        </div>
       ) : null}
 
       {status === "AWARDED" && isOwner ? (
         <div className="rounded-2xl bg-indigo-50 px-4 py-4 ring-1 ring-indigo-200">
           <p className="text-sm font-bold text-indigo-950">
-            Երբ աշխատանքը ամբողջովին ավարտված լինի, փակեք մրցույթը՝ փոխադարձ
-            գնահատականների համար։
+            {providerReadyAt
+              ? "Կատարողը նշել է, որ աշխատանքը պատրաստ է։ Հաստատեք ավարտը։"
+              : canForceComplete
+                ? "Կատարման ժամկետը լրացել է։ Կարող եք փակել մրցույթը, նույնիսկ եթե կատարողը դեռ չի նշել պատրաստ լինելը։"
+                : "Սպասում ենք, որ կատարողը նշի՝ աշխատանքը պատրաստ է։"}
           </p>
-          <button
-            type="button"
-            disabled={completeLoading}
-            onClick={() => void submitComplete()}
-            className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-indigo-700 px-4 py-2.5 text-xs font-black text-white transition hover:bg-indigo-600 disabled:opacity-50"
-          >
-            {completeLoading ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <CheckCircle2 className="size-4" />
-            )}
-            Ավարտված է աշխատանքը · փակել մրցույթը
-          </button>
+          {providerReadyAt || canForceComplete ? (
+            <button
+              type="button"
+              disabled={completeLoading}
+              onClick={() => void submitComplete()}
+              className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-indigo-700 px-4 py-2.5 text-xs font-black text-white transition hover:bg-indigo-600 disabled:opacity-50"
+            >
+              {completeLoading ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <CheckCircle2 className="size-4" />
+              )}
+              Հաստատել ավարտը
+            </button>
+          ) : null}
           {completeError ? (
             <p className="mt-2 text-xs font-bold text-rose-700">{completeError}</p>
           ) : null}

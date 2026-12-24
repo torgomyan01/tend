@@ -99,7 +99,7 @@ export function rootDefaultMetadata(): Metadata {
       "Tend.am",
       "վերանորոգում",
       "շինարարություն",
-      "փակ առաջարկ",
+      "կենդանի մրցույթ",
       "կատարող",
     ],
     creator: SITE_NAME,

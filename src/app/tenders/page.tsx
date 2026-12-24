@@ -15,10 +15,13 @@ import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
+import { TenderThumb } from "@/components/tender-thumb";
 import {
   TendersBrowseMobileFilters,
   TendersBrowseSidebar,
 } from "@/components/tenders-browse-sidebar";
+import { tenderAwaitsPerformerChoice } from "@/lib/auction";
+import { ensureAuctionEndedNotifications } from "@/lib/auction-ended-notify";
 import { authOptions } from "@/lib/auth";
 import { formatAmd, formatDateTime, formatNumber } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
@@ -128,8 +131,12 @@ export async function generateMetadata({
   });
 }
 
-const MY_FILTERS: { value: "ALL" | TenderStatus; label: string }[] = [
+const MY_FILTERS: {
+  value: "ALL" | "AWAITING_CHOICE" | TenderStatus;
+  label: string;
+}[] = [
   { value: "ALL", label: "Բոլորը" },
+  { value: "AWAITING_CHOICE", label: "Ընտրության սպասող" },
   { value: "DRAFT", label: TENDER_STATUS_LABEL.DRAFT },
   { value: "ACTIVE", label: TENDER_STATUS_LABEL.ACTIVE },
   { value: "REVIEW", label: TENDER_STATUS_LABEL.REVIEW },
@@ -358,20 +365,28 @@ export default async function TendersPage({
   const session = await getServerSession(authOptions);
   const userId = session?.user?.id;
 
-  if (scope === "my" || scope === "bids" || scope === "liked") {
+  if (params.scope === "bids") {
+    redirect(ROUTES.registeredTenders);
+  }
+
+  if (scope === "my" || scope === "liked") {
     if (!userId) {
-      const path =
-        scope === "my"
-          ? ROUTES.myTenders
-          : scope === "liked"
-            ? ROUTES.likedTenders
-          : `${ROUTES.tenders}?scope=bids`;
+      const path = scope === "my" ? ROUTES.myTenders : ROUTES.likedTenders;
       redirect(loginRedirectUrl(path));
     }
   }
 
+  if (scope === "my" && userId) {
+    await ensureAuctionEndedNotifications(userId);
+  }
+
+  const awaitingChoiceFilter =
+    scope === "my" && params.status === "AWAITING_CHOICE";
   const statusFilter =
-    scope === "my" && params.status && params.status !== "ALL"
+    scope === "my" &&
+    params.status &&
+    params.status !== "ALL" &&
+    params.status !== "AWAITING_CHOICE"
       ? MY_FILTERS.some((f) => f.value === params.status)
         ? (params.status as TenderStatus)
         : undefined
@@ -379,10 +394,17 @@ export default async function TendersPage({
 
   const myWhere: Prisma.TenderWhereInput =
     scope === "my" && userId
-      ? {
-          clientId: userId,
-          ...(statusFilter ? { status: statusFilter } : {}),
-        }
+      ? awaitingChoiceFilter
+        ? {
+            clientId: userId,
+            status: "ACTIVE",
+            awardedBidId: null,
+            endsAt: { lte: new Date() },
+          }
+        : {
+            clientId: userId,
+            ...(statusFilter ? { status: statusFilter } : {}),
+          }
       : { id: "__none__" };
 
   let browseState = {
@@ -831,14 +853,18 @@ export default async function TendersPage({
                   <p className="text-xs font-semibold text-slate-500">
                     Ընդհանուր՝ {formatNumber(myCount)} մրցույթ ձեր հաշվում։
                   </p>
-                  <div className="flex flex-wrap gap-2">
+                  <nav
+                    aria-label="Իմ մրցույթների բաժիններ"
+                    className="flex flex-wrap gap-2"
+                  >
                     {MY_FILTERS.map((filter) => {
                       const isActive = view.statusParam === filter.value;
                       return (
                         <Link
                           key={filter.value}
                           href={buildMyTendersHref(filter.value)}
-                          className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-black transition ${
+                          aria-current={isActive ? "page" : undefined}
+                          className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-black transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                             isActive
                               ? "bg-amber-100 text-amber-900 ring-1 ring-amber-200"
                               : "bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100"
@@ -848,7 +874,7 @@ export default async function TendersPage({
                         </Link>
                       );
                     })}
-                  </div>
+                  </nav>
                 </div>
                 <Link
                   href={ROUTES.createTender}
@@ -861,8 +887,16 @@ export default async function TendersPage({
               {myTenders.length === 0 ? (
                 <EmptyState
                   icon={<BriefcaseBusiness className="mx-auto size-10 text-slate-300" />}
-                  title="Դեռ մրցույթ չունեք"
-                  subtitle="Սկսեք առաջին հայտարարությունից՝ նկարագրեք աշխատանքը և ստացեք առաջարկներ։"
+                  title={
+                    awaitingChoiceFilter
+                      ? "Ընտրության սպասող մրցույթ չկա"
+                      : "Դեռ մրցույթ չունեք"
+                  }
+                  subtitle={
+                    awaitingChoiceFilter
+                      ? "Երբ մրցույթն ավարտվի, այն կհայտնվի այստեղ, որպեսզի ընտրեք կատարողին։"
+                      : "Սկսեք առաջին հայտարարությունից՝ նկարագրեք աշխատանքը և ստացեք առաջարկներ։"
+                  }
                   action={
                     <Link
                       href={ROUTES.createTender}
@@ -874,33 +908,48 @@ export default async function TendersPage({
                   }
                 />
               ) : (
-                myTenders.map((tender) => (
-                  <TenderCard
-                    key={tender.id}
-                    href={ROUTES.tenderDetail(tender.id)}
-                    status={tender.status}
-                    category={tender.category}
-                    service={tender.service}
-                    title={tender.title}
-                    description={tender.description}
-                    city={tender.city}
-                    budgetMin={tender.budgetMin}
-                    budgetMax={tender.budgetMax}
-                    bidCount={tender._count.bids}
-                    createdAt={tender.updatedAt}
-                    metaLabel="Թարմացվել է"
-                    thumbUrl={tender.images[0]?.url ?? null}
-                    endsAt={tender.endsAt}
-                    isBlindBidding={tender.isBlindBidding}
-                    clientAccountType={tender.client.accountType}
-                    like={{
-                      tenderId: tender.id,
-                      initialLiked: myTenderLikedIds.has(tender.id),
-                      isAuthenticated,
-                      loginHref: loginRedirectUrl(ROUTES.tenderDetail(tender.id)),
-                    }}
-                  />
-                ))
+                myTenders.map((tender) => {
+                  const awaitingChoice = tenderAwaitsPerformerChoice({
+                    status: tender.status,
+                    awardedBidId: tender.awardedBidId,
+                    startsAt: tender.startsAt,
+                    endsAt: tender.endsAt,
+                  });
+                  return (
+                    <TenderCard
+                      key={tender.id}
+                      href={
+                        awaitingChoice
+                          ? ROUTES.tenderApplicants(tender.id)
+                          : ROUTES.tenderDetail(tender.id)
+                      }
+                      status={tender.status}
+                      category={tender.category}
+                      service={tender.service}
+                      title={tender.title}
+                      description={tender.description}
+                      city={tender.city}
+                      budgetMin={tender.budgetMin}
+                      budgetMax={tender.budgetMax}
+                      bidCount={tender._count.bids}
+                      createdAt={tender.updatedAt}
+                      metaLabel="Թարմացվել է"
+                      thumbUrl={tender.images[0]?.url ?? null}
+                      endsAt={tender.endsAt}
+                      isBlindBidding={tender.isBlindBidding}
+                      clientAccountType={tender.client.accountType}
+                      awaitingChoice={awaitingChoice}
+                      like={{
+                        tenderId: tender.id,
+                        initialLiked: myTenderLikedIds.has(tender.id),
+                        isAuthenticated,
+                        loginHref: loginRedirectUrl(
+                          ROUTES.tenderDetail(tender.id),
+                        ),
+                      }}
+                    />
+                  );
+                })
               )}
             </section>
           ) : null}
@@ -1007,26 +1056,46 @@ export default async function TendersPage({
           ) : null}
 
           {view.type === "liked" ? (
-            <section className="space-y-3">
-              <div>
-                <h1 className="text-2xl font-black tracking-tight text-slate-950">
-                  Իմ հավանածները
-                </h1>
-                <p className="mt-1 text-xs font-semibold text-slate-500">
-                  Ընդհանուր՝ {formatNumber(likedCount)} հավանում։
-                </p>
+            <section className="space-y-5">
+              <div className="overflow-hidden rounded-4xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-7">
+                <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                  <div className="max-w-2xl">
+                    <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-700">
+                      Պահպանված
+                    </p>
+                    <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
+                      Իմ հավանածները
+                    </h1>
+                    <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-600">
+                      Այստեղ են այն մրցույթները, որոնք պահպանել եք սրտիկով։
+                      Կարող եք բացել մրցույթը կամ վերադառնալ «Հերթագրված
+                      մրցույթներ» ցանկին։
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="rounded-full bg-slate-50 px-4 py-2 text-sm font-black text-slate-700 ring-1 ring-slate-200">
+                      Ընդհանուր՝ {formatNumber(likedCount)} մրցույթ
+                    </p>
+                    <Link
+                      href={ROUTES.registeredTenders}
+                      className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-black text-slate-700 ring-1 ring-slate-200 transition hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    >
+                      Հերթագրված մրցույթներ
+                    </Link>
+                  </div>
+                </div>
               </div>
               {likedRows.length === 0 ? (
                 <EmptyState
                   icon={<BriefcaseBusiness className="mx-auto size-10 text-slate-300" />}
                   title="Դեռ հավանած մրցույթներ չկան"
-                  subtitle="Բացեք որևէ մրցույթի էջ և սեղմեք սրտիկը՝ պահպանելու համար։"
+                  subtitle="Բացեք մրցույթի էջը կամ մրցույթի սենյակը և սեղմեք սրտիկը՝ պահպանելու համար։"
                   action={
                     <Link
                       href={ROUTES.tenders}
                       className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800"
                     >
-                      Դեպի մրցույթներ
+                      Դիտել մրցույթները
                       <ChevronRight className="size-4" />
                     </Link>
                   }
@@ -1148,6 +1217,7 @@ function TenderCard({
   isBlindBidding,
   clientAccountType,
   like,
+  awaitingChoice = false,
 }: {
   href: string;
   status: TenderStatus;
@@ -1165,6 +1235,7 @@ function TenderCard({
   endsAt: Date | null;
   isBlindBidding?: boolean;
   clientAccountType?: AccountType | null;
+  awaitingChoice?: boolean;
   like?: {
     tenderId: string;
     initialLiked: boolean;
@@ -1177,7 +1248,7 @@ function TenderCard({
       ? `${formatAmd(Number(budgetMin ?? 0))} – ${formatAmd(
           Number(budgetMax ?? budgetMin ?? 0),
         )}`
-      : "Չի նշված";
+      : "Նշված չէ";
 
   const countdown = endsAt ? formatDeadlineCountdown(endsAt) : null;
 
@@ -1191,26 +1262,18 @@ function TenderCard({
             isAuthenticated={like.isAuthenticated}
             loginHref={like.loginHref}
             size="sm"
+            tenderTitle={title}
           />
         </div>
       ) : null}
       <Link href={href} className="flex flex-col" aria-label={title}>
         <div className="flex flex-col gap-5 p-5 sm:flex-row sm:gap-6 sm:p-6">
           <div className="relative shrink-0 overflow-hidden rounded-2xl bg-linear-to-br from-slate-100 to-slate-200 ring-1 ring-slate-200 sm:w-44 sm:self-start md:w-48">
-            {thumbUrl ? (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={thumbUrl}
-                  alt={title}
-                  className="aspect-4/3 w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                />
-              </>
-            ) : (
-              <div className="grid aspect-4/3 w-full place-items-center text-slate-400">
-                <BriefcaseBusiness className="size-10" />
-              </div>
-            )}
+            <TenderThumb
+              src={thumbUrl}
+              alt=""
+              className="aspect-4/3 w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+            />
             {countdown ? (
               <span
                 className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-black backdrop-blur-sm ${countdown.className}`}
@@ -1221,12 +1284,18 @@ function TenderCard({
             ) : null}
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <div className={`flex min-w-0 flex-1 flex-col gap-3 ${like ? "pr-12" : ""}`}>
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${TENDER_STATUS_BADGE[status]}`}
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${
+                  awaitingChoice
+                    ? "bg-amber-100 text-amber-950"
+                    : TENDER_STATUS_BADGE[status]
+                }`}
               >
-                {TENDER_STATUS_LABEL[status]}
+                {awaitingChoice
+                  ? "Ավարտվել է · ընտրեք կատարողին"
+                  : TENDER_STATUS_LABEL[status]}
               </span>
               {isBlindBidding ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-slate-950 px-2.5 py-0.5 text-[11px] font-black text-amber-300">
@@ -1303,7 +1372,7 @@ function TenderCard({
           </div>
 
           <span className="inline-flex items-center justify-center gap-2 self-center rounded-full bg-slate-950 px-5 py-2.5 text-xs font-black text-white shadow-sm transition group-hover:bg-amber-500 group-hover:text-slate-950 sm:px-6 sm:py-3 sm:text-sm">
-            Բացել մրցույթը
+            {awaitingChoice ? "Ընտրել կատարողին" : "Բացել մրցույթը"}
             <ChevronRight className="size-4" />
           </span>
         </div>

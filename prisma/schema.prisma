@@ -398,11 +398,15 @@ model Tender {
   status         TenderStatus @default(DRAFT)
   draftWizardStep    Int?       @map("draft_wizard_step")
   draftDurationDays  Int?       @map("draft_duration_days")
+  /** Մրցույթի տևողությունը րոպեներով՝ պատվիրատուի նշած ժամանակացույց */
+  auctionDurationMinutes Int?   @map("auction_duration_minutes")
   isBlindBidding Boolean      @default(true)
   startsAt       DateTime?
   endsAt         DateTime?
   awardedBidId   String?      @unique
   awardedAt      DateTime?
+  /** Կատարողը նշել է, որ աշխատանքը պատրաստ է փակման համար */
+  providerReadyAt DateTime?
   completedAt    DateTime?
   cancelledAt    DateTime?
   createdAt      DateTime     @default(now())
@@ -438,6 +442,8 @@ model TenderContract {
   templateVersion    String               @default("1") @db.VarChar(16)
   clientAcceptedAt   DateTime?
   providerAcceptedAt DateTime?
+  /** Կատարողի պատասխանի վերջնաժամկետ */
+  expiresAt          DateTime?
   cancelledAt        DateTime?
   cancelledById      String?
   createdAt          DateTime             @default(now())
@@ -550,11 +556,23 @@ model Bid {
   transactions   Transaction[]
   attachments    BidAttachment[]
   contracts      TenderContract[]
+  priceEvents    BidPriceEvent[]
 
   @@unique([tenderId, providerId])
   @@index([providerId])
   @@index([tenderId, status])
   @@map("bid")
+}
+
+model BidPriceEvent {
+  id        String   @id @default(cuid())
+  bidId     String
+  price     Decimal  @db.Decimal(12, 2)
+  createdAt DateTime @default(now())
+  bid       Bid      @relation(fields: [bidId], references: [id], onDelete: Cascade)
+
+  @@index([bidId, createdAt])
+  @@map("bid_price_event")
 }
 
 model BidAttachment {

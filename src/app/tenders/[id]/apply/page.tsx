@@ -15,9 +15,11 @@ import { prisma } from "@/lib/prisma";
 import { ROUTES } from "@/lib/routes";
 import { NOINDEX_NOFOLLOW } from "@/lib/seo/site";
 import {
-  isTenderOpenForBids,
+  isTenderOpenForRegistration,
   TENDER_BLOCKING_CONTRACT_STATUSES,
 } from "@/lib/tender-open-for-bids";
+import { getAuctionPhase } from "@/lib/auction-schedule";
+import { getAuctionLowestPrice } from "@/lib/auction";
 import { coverLetterSnippet } from "@/lib/bid-teaser";
 
 export const dynamic = "force-dynamic";
@@ -84,7 +86,7 @@ export default async function TenderApplyPage({ params }: Props) {
     select: { id: true },
   });
   if (
-    !isTenderOpenForBids({
+    !isTenderOpenForRegistration({
       status: tender.status,
       awardedBidId: tender.awardedBidId,
       startsAt: tender.startsAt,
@@ -104,7 +106,7 @@ export default async function TenderApplyPage({ params }: Props) {
   });
 
   if (existingBid) {
-    redirect(ROUTES.tenderDetail(tender.id));
+    redirect(ROUTES.tenderAuction(tender.id));
   }
 
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -152,6 +154,13 @@ export default async function TenderApplyPage({ params }: Props) {
     endsAt: tender.endsAt,
   });
   const fee = freeRemaining > 0 ? 0 : computedFee;
+  const phase = getAuctionPhase({
+    startsAt: tender.startsAt,
+    endsAt: tender.endsAt,
+    now,
+  });
+  const lowestPrice =
+    phase === "live" ? await getAuctionLowestPrice(tender.id) : null;
 
   const peerMessages: ApplyPeerMessage[] = peerRows.map((row) => ({
     id: row.id,
@@ -170,23 +179,23 @@ export default async function TenderApplyPage({ params }: Props) {
         <div className="site-container">
           <Link
             href={ROUTES.tenderDetail(tender.id)}
-            className="mb-6 inline-flex items-center gap-2 text-sm font-black text-slate-600 transition hover:text-slate-950"
+            className="mb-6 inline-flex items-center gap-2 text-sm font-black text-slate-600 transition hover:text-slate-950 focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             <ArrowLeft className="size-4" />
-            Վերադառնալ մրցույթ
+            Վերադառնալ մրցույթին
           </Link>
 
-          <div className="mb-8">
-            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-700">
+          <div className="mb-8 overflow-hidden rounded-4xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-7">
+            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-700">
               Մասնակցություն
             </p>
             <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
               {tender.title}
             </h1>
-            <p className="mt-2 max-w-4xl text-base font-semibold leading-relaxed text-slate-600 sm:text-lg">
-              {tender.isBlindBidding
-                ? "Փակ մրցույթ է՝ մյուսների առաջարկները չեն երևում։ Գրեք ձեր գինը, ժամկետը և նամակը, կցեք ֆայլեր և հաստատեք։"
-                : "Կարդացեք մյուս մասնակիցների հաղորդագրությունները, գրեք ձերը, կցեք ֆայլեր և հաստատեք։"}
+            <p className="mt-2 max-w-4xl text-sm font-semibold leading-relaxed text-slate-600 sm:text-base">
+              Հերթագրվեք, վճարեք մուտքի վճարը մեկ անգամ, գրեք պատասխանը, նշեք
+              ժամկետը և կցեք ֆայլերը։ Մրցույթի ընթացքում կարող եք մի քանի անգամ
+              իջեցնել գինը՝ առանց նոր վճարի։
             </p>
           </div>
 
@@ -204,6 +213,8 @@ export default async function TenderApplyPage({ params }: Props) {
             freeRemaining={freeRemaining}
             peerMessages={peerMessages}
             peerTotalCount={peerTotalCount}
+            phase={phase}
+            lowestPrice={lowestPrice}
           />
         </div>
       </main>

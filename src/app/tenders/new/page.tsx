@@ -14,6 +14,7 @@ import { prisma } from "@/lib/prisma";
 import { getLocationPickerOptions } from "@/lib/locations-data";
 import { ROUTES } from "@/lib/routes";
 import { getServiceCategories } from "@/lib/services-data";
+import { scheduleFromStored } from "@/lib/auction-schedule";
 import { NOINDEX_NOFOLLOW } from "@/lib/seo/site";
 import type { Metadata } from "next";
 
@@ -95,9 +96,20 @@ export default async function CreateTenderPage({
         locationId: draft.locationId,
         locationLabel,
         address: draft.address ?? "",
-        durationDays: draft.draftDurationDays ?? 7,
+        ...(() => {
+          const schedule = scheduleFromStored({
+            startsAt: draft.startsAt,
+            auctionDurationMinutes: draft.auctionDurationMinutes,
+            draftDurationDays: draft.draftDurationDays,
+          });
+          return {
+            auctionDate: schedule.date,
+            auctionTime: schedule.time,
+            auctionDurationHours: schedule.durationHours,
+          };
+        })(),
         wizardStep: step,
-        isBlindBidding: draft.isBlindBidding,
+        isBlindBidding: true,
         images: draft.images.map((im) => ({ id: im.id, url: im.url })),
         documents: draft.documents.map((d) => ({
           id: d.id,

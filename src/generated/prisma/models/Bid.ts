@@ -306,6 +306,7 @@ export type BidWhereInput = {
   transactions?: Prisma.TransactionListRelationFilter
   attachments?: Prisma.BidAttachmentListRelationFilter
   contracts?: Prisma.TenderContractListRelationFilter
+  priceEvents?: Prisma.BidPriceEventListRelationFilter
 }
 
 export type BidOrderByWithRelationInput = {
@@ -329,6 +330,7 @@ export type BidOrderByWithRelationInput = {
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
   attachments?: Prisma.BidAttachmentOrderByRelationAggregateInput
   contracts?: Prisma.TenderContractOrderByRelationAggregateInput
+  priceEvents?: Prisma.BidPriceEventOrderByRelationAggregateInput
   _relevance?: Prisma.BidOrderByRelevanceInput
 }
 
@@ -357,6 +359,7 @@ export type BidWhereUniqueInput = Prisma.AtLeast<{
   transactions?: Prisma.TransactionListRelationFilter
   attachments?: Prisma.BidAttachmentListRelationFilter
   contracts?: Prisma.TenderContractListRelationFilter
+  priceEvents?: Prisma.BidPriceEventListRelationFilter
 }, "id" | "tenderId_providerId">
 
 export type BidOrderByWithAggregationInput = {
@@ -420,6 +423,7 @@ export type BidCreateInput = {
   transactions?: Prisma.TransactionCreateNestedManyWithoutBidInput
   attachments?: Prisma.BidAttachmentCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventCreateNestedManyWithoutBidInput
 }
 
 export type BidUncheckedCreateInput = {
@@ -441,6 +445,7 @@ export type BidUncheckedCreateInput = {
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutBidInput
   attachments?: Prisma.BidAttachmentUncheckedCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractUncheckedCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventUncheckedCreateNestedManyWithoutBidInput
 }
 
 export type BidUpdateInput = {
@@ -462,6 +467,7 @@ export type BidUpdateInput = {
   transactions?: Prisma.TransactionUpdateManyWithoutBidNestedInput
   attachments?: Prisma.BidAttachmentUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUpdateManyWithoutBidNestedInput
 }
 
 export type BidUncheckedUpdateInput = {
@@ -483,6 +489,7 @@ export type BidUncheckedUpdateInput = {
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutBidNestedInput
   attachments?: Prisma.BidAttachmentUncheckedUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUncheckedUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUncheckedUpdateManyWithoutBidNestedInput
 }
 
 export type BidCreateManyInput = {
@@ -748,6 +755,20 @@ export type EnumBidStatusFieldUpdateOperationsInput = {
   set?: $Enums.BidStatus
 }
 
+export type BidCreateNestedOneWithoutPriceEventsInput = {
+  create?: Prisma.XOR<Prisma.BidCreateWithoutPriceEventsInput, Prisma.BidUncheckedCreateWithoutPriceEventsInput>
+  connectOrCreate?: Prisma.BidCreateOrConnectWithoutPriceEventsInput
+  connect?: Prisma.BidWhereUniqueInput
+}
+
+export type BidUpdateOneRequiredWithoutPriceEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.BidCreateWithoutPriceEventsInput, Prisma.BidUncheckedCreateWithoutPriceEventsInput>
+  connectOrCreate?: Prisma.BidCreateOrConnectWithoutPriceEventsInput
+  upsert?: Prisma.BidUpsertWithoutPriceEventsInput
+  connect?: Prisma.BidWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BidUpdateToOneWithWhereWithoutPriceEventsInput, Prisma.BidUpdateWithoutPriceEventsInput>, Prisma.BidUncheckedUpdateWithoutPriceEventsInput>
+}
+
 export type BidCreateNestedOneWithoutAttachmentsInput = {
   create?: Prisma.XOR<Prisma.BidCreateWithoutAttachmentsInput, Prisma.BidUncheckedCreateWithoutAttachmentsInput>
   connectOrCreate?: Prisma.BidCreateOrConnectWithoutAttachmentsInput
@@ -796,6 +817,7 @@ export type BidCreateWithoutProviderInput = {
   transactions?: Prisma.TransactionCreateNestedManyWithoutBidInput
   attachments?: Prisma.BidAttachmentCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventCreateNestedManyWithoutBidInput
 }
 
 export type BidUncheckedCreateWithoutProviderInput = {
@@ -816,6 +838,7 @@ export type BidUncheckedCreateWithoutProviderInput = {
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutBidInput
   attachments?: Prisma.BidAttachmentUncheckedCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractUncheckedCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventUncheckedCreateNestedManyWithoutBidInput
 }
 
 export type BidCreateOrConnectWithoutProviderInput = {
@@ -882,6 +905,7 @@ export type BidCreateWithoutAwardedTenderInput = {
   transactions?: Prisma.TransactionCreateNestedManyWithoutBidInput
   attachments?: Prisma.BidAttachmentCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventCreateNestedManyWithoutBidInput
 }
 
 export type BidUncheckedCreateWithoutAwardedTenderInput = {
@@ -902,6 +926,7 @@ export type BidUncheckedCreateWithoutAwardedTenderInput = {
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutBidInput
   attachments?: Prisma.BidAttachmentUncheckedCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractUncheckedCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventUncheckedCreateNestedManyWithoutBidInput
 }
 
 export type BidCreateOrConnectWithoutAwardedTenderInput = {
@@ -927,6 +952,7 @@ export type BidCreateWithoutTenderInput = {
   transactions?: Prisma.TransactionCreateNestedManyWithoutBidInput
   attachments?: Prisma.BidAttachmentCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventCreateNestedManyWithoutBidInput
 }
 
 export type BidUncheckedCreateWithoutTenderInput = {
@@ -947,6 +973,7 @@ export type BidUncheckedCreateWithoutTenderInput = {
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutBidInput
   attachments?: Prisma.BidAttachmentUncheckedCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractUncheckedCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventUncheckedCreateNestedManyWithoutBidInput
 }
 
 export type BidCreateOrConnectWithoutTenderInput = {
@@ -988,6 +1015,7 @@ export type BidUpdateWithoutAwardedTenderInput = {
   transactions?: Prisma.TransactionUpdateManyWithoutBidNestedInput
   attachments?: Prisma.BidAttachmentUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUpdateManyWithoutBidNestedInput
 }
 
 export type BidUncheckedUpdateWithoutAwardedTenderInput = {
@@ -1008,6 +1036,7 @@ export type BidUncheckedUpdateWithoutAwardedTenderInput = {
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutBidNestedInput
   attachments?: Prisma.BidAttachmentUncheckedUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUncheckedUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUncheckedUpdateManyWithoutBidNestedInput
 }
 
 export type BidUpsertWithWhereUniqueWithoutTenderInput = {
@@ -1044,6 +1073,7 @@ export type BidCreateWithoutContractsInput = {
   awardedTender?: Prisma.TenderCreateNestedOneWithoutAwardedBidInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutBidInput
   attachments?: Prisma.BidAttachmentCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventCreateNestedManyWithoutBidInput
 }
 
 export type BidUncheckedCreateWithoutContractsInput = {
@@ -1064,6 +1094,7 @@ export type BidUncheckedCreateWithoutContractsInput = {
   awardedTender?: Prisma.TenderUncheckedCreateNestedOneWithoutAwardedBidInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutBidInput
   attachments?: Prisma.BidAttachmentUncheckedCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventUncheckedCreateNestedManyWithoutBidInput
 }
 
 export type BidCreateOrConnectWithoutContractsInput = {
@@ -1100,6 +1131,7 @@ export type BidUpdateWithoutContractsInput = {
   awardedTender?: Prisma.TenderUpdateOneWithoutAwardedBidNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutBidNestedInput
   attachments?: Prisma.BidAttachmentUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUpdateManyWithoutBidNestedInput
 }
 
 export type BidUncheckedUpdateWithoutContractsInput = {
@@ -1120,6 +1152,107 @@ export type BidUncheckedUpdateWithoutContractsInput = {
   awardedTender?: Prisma.TenderUncheckedUpdateOneWithoutAwardedBidNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutBidNestedInput
   attachments?: Prisma.BidAttachmentUncheckedUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUncheckedUpdateManyWithoutBidNestedInput
+}
+
+export type BidCreateWithoutPriceEventsInput = {
+  id?: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  timelineDays?: number | null
+  coverLetter: string
+  status?: $Enums.BidStatus
+  bidFeeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerContactSharedAt?: Date | string | null
+  bidFeeRefundedAt?: Date | string | null
+  bidFeeRefundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bidFeeRefundReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tender: Prisma.TenderCreateNestedOneWithoutBidsInput
+  provider: Prisma.UserCreateNestedOneWithoutBidsInput
+  awardedTender?: Prisma.TenderCreateNestedOneWithoutAwardedBidInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutBidInput
+  attachments?: Prisma.BidAttachmentCreateNestedManyWithoutBidInput
+  contracts?: Prisma.TenderContractCreateNestedManyWithoutBidInput
+}
+
+export type BidUncheckedCreateWithoutPriceEventsInput = {
+  id?: string
+  tenderId: string
+  providerId: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  timelineDays?: number | null
+  coverLetter: string
+  status?: $Enums.BidStatus
+  bidFeeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerContactSharedAt?: Date | string | null
+  bidFeeRefundedAt?: Date | string | null
+  bidFeeRefundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bidFeeRefundReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  awardedTender?: Prisma.TenderUncheckedCreateNestedOneWithoutAwardedBidInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutBidInput
+  attachments?: Prisma.BidAttachmentUncheckedCreateNestedManyWithoutBidInput
+  contracts?: Prisma.TenderContractUncheckedCreateNestedManyWithoutBidInput
+}
+
+export type BidCreateOrConnectWithoutPriceEventsInput = {
+  where: Prisma.BidWhereUniqueInput
+  create: Prisma.XOR<Prisma.BidCreateWithoutPriceEventsInput, Prisma.BidUncheckedCreateWithoutPriceEventsInput>
+}
+
+export type BidUpsertWithoutPriceEventsInput = {
+  update: Prisma.XOR<Prisma.BidUpdateWithoutPriceEventsInput, Prisma.BidUncheckedUpdateWithoutPriceEventsInput>
+  create: Prisma.XOR<Prisma.BidCreateWithoutPriceEventsInput, Prisma.BidUncheckedCreateWithoutPriceEventsInput>
+  where?: Prisma.BidWhereInput
+}
+
+export type BidUpdateToOneWithWhereWithoutPriceEventsInput = {
+  where?: Prisma.BidWhereInput
+  data: Prisma.XOR<Prisma.BidUpdateWithoutPriceEventsInput, Prisma.BidUncheckedUpdateWithoutPriceEventsInput>
+}
+
+export type BidUpdateWithoutPriceEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  timelineDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  coverLetter?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumBidStatusFieldUpdateOperationsInput | $Enums.BidStatus
+  bidFeeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerContactSharedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bidFeeRefundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bidFeeRefundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bidFeeRefundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tender?: Prisma.TenderUpdateOneRequiredWithoutBidsNestedInput
+  provider?: Prisma.UserUpdateOneRequiredWithoutBidsNestedInput
+  awardedTender?: Prisma.TenderUpdateOneWithoutAwardedBidNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutBidNestedInput
+  attachments?: Prisma.BidAttachmentUpdateManyWithoutBidNestedInput
+  contracts?: Prisma.TenderContractUpdateManyWithoutBidNestedInput
+}
+
+export type BidUncheckedUpdateWithoutPriceEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenderId?: Prisma.StringFieldUpdateOperationsInput | string
+  providerId?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  timelineDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  coverLetter?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumBidStatusFieldUpdateOperationsInput | $Enums.BidStatus
+  bidFeeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerContactSharedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bidFeeRefundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bidFeeRefundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bidFeeRefundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  awardedTender?: Prisma.TenderUncheckedUpdateOneWithoutAwardedBidNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutBidNestedInput
+  attachments?: Prisma.BidAttachmentUncheckedUpdateManyWithoutBidNestedInput
+  contracts?: Prisma.TenderContractUncheckedUpdateManyWithoutBidNestedInput
 }
 
 export type BidCreateWithoutAttachmentsInput = {
@@ -1140,6 +1273,7 @@ export type BidCreateWithoutAttachmentsInput = {
   awardedTender?: Prisma.TenderCreateNestedOneWithoutAwardedBidInput
   transactions?: Prisma.TransactionCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventCreateNestedManyWithoutBidInput
 }
 
 export type BidUncheckedCreateWithoutAttachmentsInput = {
@@ -1160,6 +1294,7 @@ export type BidUncheckedCreateWithoutAttachmentsInput = {
   awardedTender?: Prisma.TenderUncheckedCreateNestedOneWithoutAwardedBidInput
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractUncheckedCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventUncheckedCreateNestedManyWithoutBidInput
 }
 
 export type BidCreateOrConnectWithoutAttachmentsInput = {
@@ -1196,6 +1331,7 @@ export type BidUpdateWithoutAttachmentsInput = {
   awardedTender?: Prisma.TenderUpdateOneWithoutAwardedBidNestedInput
   transactions?: Prisma.TransactionUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUpdateManyWithoutBidNestedInput
 }
 
 export type BidUncheckedUpdateWithoutAttachmentsInput = {
@@ -1216,6 +1352,7 @@ export type BidUncheckedUpdateWithoutAttachmentsInput = {
   awardedTender?: Prisma.TenderUncheckedUpdateOneWithoutAwardedBidNestedInput
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUncheckedUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUncheckedUpdateManyWithoutBidNestedInput
 }
 
 export type BidCreateWithoutTransactionsInput = {
@@ -1236,6 +1373,7 @@ export type BidCreateWithoutTransactionsInput = {
   awardedTender?: Prisma.TenderCreateNestedOneWithoutAwardedBidInput
   attachments?: Prisma.BidAttachmentCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventCreateNestedManyWithoutBidInput
 }
 
 export type BidUncheckedCreateWithoutTransactionsInput = {
@@ -1256,6 +1394,7 @@ export type BidUncheckedCreateWithoutTransactionsInput = {
   awardedTender?: Prisma.TenderUncheckedCreateNestedOneWithoutAwardedBidInput
   attachments?: Prisma.BidAttachmentUncheckedCreateNestedManyWithoutBidInput
   contracts?: Prisma.TenderContractUncheckedCreateNestedManyWithoutBidInput
+  priceEvents?: Prisma.BidPriceEventUncheckedCreateNestedManyWithoutBidInput
 }
 
 export type BidCreateOrConnectWithoutTransactionsInput = {
@@ -1292,6 +1431,7 @@ export type BidUpdateWithoutTransactionsInput = {
   awardedTender?: Prisma.TenderUpdateOneWithoutAwardedBidNestedInput
   attachments?: Prisma.BidAttachmentUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUpdateManyWithoutBidNestedInput
 }
 
 export type BidUncheckedUpdateWithoutTransactionsInput = {
@@ -1312,6 +1452,7 @@ export type BidUncheckedUpdateWithoutTransactionsInput = {
   awardedTender?: Prisma.TenderUncheckedUpdateOneWithoutAwardedBidNestedInput
   attachments?: Prisma.BidAttachmentUncheckedUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUncheckedUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUncheckedUpdateManyWithoutBidNestedInput
 }
 
 export type BidCreateManyProviderInput = {
@@ -1348,6 +1489,7 @@ export type BidUpdateWithoutProviderInput = {
   transactions?: Prisma.TransactionUpdateManyWithoutBidNestedInput
   attachments?: Prisma.BidAttachmentUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUpdateManyWithoutBidNestedInput
 }
 
 export type BidUncheckedUpdateWithoutProviderInput = {
@@ -1368,6 +1510,7 @@ export type BidUncheckedUpdateWithoutProviderInput = {
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutBidNestedInput
   attachments?: Prisma.BidAttachmentUncheckedUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUncheckedUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUncheckedUpdateManyWithoutBidNestedInput
 }
 
 export type BidUncheckedUpdateManyWithoutProviderInput = {
@@ -1420,6 +1563,7 @@ export type BidUpdateWithoutTenderInput = {
   transactions?: Prisma.TransactionUpdateManyWithoutBidNestedInput
   attachments?: Prisma.BidAttachmentUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUpdateManyWithoutBidNestedInput
 }
 
 export type BidUncheckedUpdateWithoutTenderInput = {
@@ -1440,6 +1584,7 @@ export type BidUncheckedUpdateWithoutTenderInput = {
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutBidNestedInput
   attachments?: Prisma.BidAttachmentUncheckedUpdateManyWithoutBidNestedInput
   contracts?: Prisma.TenderContractUncheckedUpdateManyWithoutBidNestedInput
+  priceEvents?: Prisma.BidPriceEventUncheckedUpdateManyWithoutBidNestedInput
 }
 
 export type BidUncheckedUpdateManyWithoutTenderInput = {
@@ -1467,12 +1612,14 @@ export type BidCountOutputType = {
   transactions: number
   attachments: number
   contracts: number
+  priceEvents: number
 }
 
 export type BidCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | BidCountOutputTypeCountTransactionsArgs
   attachments?: boolean | BidCountOutputTypeCountAttachmentsArgs
   contracts?: boolean | BidCountOutputTypeCountContractsArgs
+  priceEvents?: boolean | BidCountOutputTypeCountPriceEventsArgs
 }
 
 /**
@@ -1506,6 +1653,13 @@ export type BidCountOutputTypeCountContractsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.TenderContractWhereInput
 }
 
+/**
+ * BidCountOutputType without action
+ */
+export type BidCountOutputTypeCountPriceEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BidPriceEventWhereInput
+}
+
 
 export type BidSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1528,6 +1682,7 @@ export type BidSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   transactions?: boolean | Prisma.Bid$transactionsArgs<ExtArgs>
   attachments?: boolean | Prisma.Bid$attachmentsArgs<ExtArgs>
   contracts?: boolean | Prisma.Bid$contractsArgs<ExtArgs>
+  priceEvents?: boolean | Prisma.Bid$priceEventsArgs<ExtArgs>
   _count?: boolean | Prisma.BidCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bid"]>
 
@@ -1558,6 +1713,7 @@ export type BidInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   transactions?: boolean | Prisma.Bid$transactionsArgs<ExtArgs>
   attachments?: boolean | Prisma.Bid$attachmentsArgs<ExtArgs>
   contracts?: boolean | Prisma.Bid$contractsArgs<ExtArgs>
+  priceEvents?: boolean | Prisma.Bid$priceEventsArgs<ExtArgs>
   _count?: boolean | Prisma.BidCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1570,6 +1726,7 @@ export type $BidPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
     attachments: Prisma.$BidAttachmentPayload<ExtArgs>[]
     contracts: Prisma.$TenderContractPayload<ExtArgs>[]
+    priceEvents: Prisma.$BidPriceEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1944,6 +2101,7 @@ export interface Prisma__BidClient<T, Null = never, ExtArgs extends runtime.Type
   transactions<T extends Prisma.Bid$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bid$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attachments<T extends Prisma.Bid$attachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bid$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BidAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contracts<T extends Prisma.Bid$contractsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bid$contractsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenderContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  priceEvents<T extends Prisma.Bid$priceEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bid$priceEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BidPriceEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2423,6 +2581,30 @@ export type Bid$contractsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.TenderContractScalarFieldEnum | Prisma.TenderContractScalarFieldEnum[]
+}
+
+/**
+ * Bid.priceEvents
+ */
+export type Bid$priceEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BidPriceEvent
+   */
+  select?: Prisma.BidPriceEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BidPriceEvent
+   */
+  omit?: Prisma.BidPriceEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BidPriceEventInclude<ExtArgs> | null
+  where?: Prisma.BidPriceEventWhereInput
+  orderBy?: Prisma.BidPriceEventOrderByWithRelationInput | Prisma.BidPriceEventOrderByWithRelationInput[]
+  cursor?: Prisma.BidPriceEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BidPriceEventScalarFieldEnum | Prisma.BidPriceEventScalarFieldEnum[]
 }
 
 /**

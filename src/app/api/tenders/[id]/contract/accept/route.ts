@@ -8,6 +8,7 @@ import {
   notifyContractFullyAcceptedToPatron,
 } from "@/lib/tender-contract-notify";
 import { ROUTES } from "@/lib/routes";
+import { expireOverdueTenderContracts } from "@/lib/contract-expiry";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +48,8 @@ export async function POST(
     return NextResponse.json({ error: "TENDER_NOT_ACTIVE" }, { status: 409 });
   }
 
+  await expireOverdueTenderContracts(tenderId);
+
   const contract = await prisma.tenderContract.findFirst({
     where: {
       tenderId,
@@ -65,6 +68,10 @@ export async function POST(
 
   if (!contract) {
     return NextResponse.json({ error: "NO_PENDING_CONTRACT" }, { status: 404 });
+  }
+
+  if (contract.expiresAt && contract.expiresAt.getTime() <= Date.now()) {
+    return NextResponse.json({ error: "CONTRACT_EXPIRED" }, { status: 409 });
   }
 
   const isClient = userId === tender.clientId;

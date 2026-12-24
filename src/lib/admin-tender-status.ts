@@ -4,6 +4,7 @@ export type TenderAdminStatusContext = {
   status: TenderStatus;
   startsAt: Date | null;
   endsAt: Date | null;
+  auctionDurationMinutes?: number | null;
 };
 
 /** Side-effect fields when an admin assigns a tender status. */
@@ -15,17 +16,26 @@ export function buildTenderAdminStatusData(
   const data: Prisma.TenderUpdateInput = { status: next };
 
   if (next === "ACTIVE") {
-    const startsAt =
-      prev.startsAt && prev.startsAt.getTime() <= now.getTime()
-        ? prev.startsAt
-        : now;
-    data.startsAt = startsAt;
+    const durationMs =
+      prev.auctionDurationMinutes && prev.auctionDurationMinutes > 0
+        ? prev.auctionDurationMinutes * 60 * 1000
+        : 14 * 24 * 60 * 60 * 1000;
 
-    const endsAt =
-      prev.endsAt && prev.endsAt.getTime() > now.getTime()
-        ? prev.endsAt
-        : new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
-    data.endsAt = endsAt;
+    if (prev.startsAt && prev.startsAt.getTime() > now.getTime()) {
+      data.startsAt = prev.startsAt;
+      data.endsAt =
+        prev.endsAt && prev.endsAt.getTime() > prev.startsAt.getTime()
+          ? prev.endsAt
+          : new Date(prev.startsAt.getTime() + durationMs);
+    } else {
+      const startsAt = prev.startsAt ?? now;
+      data.startsAt = startsAt.getTime() > now.getTime() ? startsAt : now;
+      const liveStart = data.startsAt instanceof Date ? data.startsAt : now;
+      data.endsAt =
+        prev.endsAt && prev.endsAt.getTime() > now.getTime()
+          ? prev.endsAt
+          : new Date(liveStart.getTime() + durationMs);
+    }
   }
 
   if (next === "CANCELLED") {

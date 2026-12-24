@@ -11,12 +11,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { formatAmd } from "@/lib/format";
-import {
-  initialsFromMasked,
-  maskApplicantDisplayName,
-} from "@/lib/bid-teaser";
 import type { AccountTypeValue } from "@/lib/account-type";
-import { AccountTypeBadge } from "@/components/account-type-badge";
 import { ROUTES } from "@/lib/routes";
 import { toastError, toastSuccess } from "@/lib/toast";
 
@@ -49,6 +44,8 @@ type Props = {
   freeRemaining: number;
   peerMessages: ApplyPeerMessage[];
   peerTotalCount: number;
+  phase?: "upcoming" | "live" | "ended" | "unscheduled";
+  lowestPrice?: number | null;
 };
 
 function formatPrice(raw: string): string {
@@ -78,8 +75,9 @@ export function TenderApplyForm({
   tender,
   fee,
   freeRemaining,
-  peerMessages,
   peerTotalCount,
+  phase = "upcoming",
+  lowestPrice = null,
 }: Props) {
   const router = useRouter();
   const imageInputId = useId();
@@ -164,6 +162,8 @@ export function TenderApplyForm({
         return "Լրացրեք ընկերության տվյալները Կարգավորումներում։";
       case "PRICE_OUT_OF_RANGE":
         return "Գինը սխալ է։";
+      case "PRICE_NOT_LOWER":
+        return "Գինը պետք է լինի ընթացիկ նվազագույնից ցածր։";
       case "INVALID_ATTACHMENT":
         return "Կցված ֆայլերից մեկը անվավեր է։";
       case "INVALID_PAYLOAD":
@@ -193,6 +193,7 @@ export function TenderApplyForm({
       });
       const data = (await res.json().catch(() => null)) as {
         error?: string;
+        status?: string;
       } | null;
 
       if (!res.ok) {
@@ -210,8 +211,13 @@ export function TenderApplyForm({
         return;
       }
 
-      toastSuccess("Առաջարկը ուղարկված է", "Պատվիրատուն կստանա ծանուցում։");
-      router.push(ROUTES.tenderDetail(tender.id));
+      toastSuccess(
+        "Մասնակցությունը հաստատված է",
+        phase === "upcoming"
+          ? "Դուք ցանկում եք։ Սպասեք մրցույթի մեկնարկին։"
+          : "Կարող եք մտնել սենյակ և իջեցնել գինը առանց նոր վճարի։",
+      );
+      router.push(ROUTES.tenderAuction(tender.id));
       router.refresh();
     } catch {
       const msg = "Ցանցի խնդիր։ Կապակցումը ընդհատվեց։";
@@ -229,62 +235,20 @@ export function TenderApplyForm({
         <h2 className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
           Մասնակիցների հաղորդագրություններ
         </h2>
-        {tender.isBlindBidding ? (
-          <p className="mt-4 rounded-2xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-600 ring-1 ring-slate-200">
-            Փակ առաջարկների մրցույթ է։ Մյուս մասնակիցների նամակները չեն
-            ցուցադրվում։ Արդեն դիմել են՝ {peerTotalCount}։
-          </p>
-        ) : peerTotalCount === 0 ? (
-          <p className="mt-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50/80 px-4 py-8 text-center text-sm font-semibold text-slate-500">
-            Դեռ հաղորդագրություններ չկան։ Եղեք առաջինը։
-          </p>
-        ) : (
-          <ul className="mt-5 space-y-3">
-            {peerMessages.map((bid) => {
-              const masked = maskApplicantDisplayName(bid.provider.name);
-              const letter = initialsFromMasked(masked);
-              return (
-                <li
-                  key={bid.id}
-                  className="rounded-3xl bg-slate-50/80 p-4 ring-1 ring-slate-200"
-                >
-                  <div className="flex items-start gap-3">
-                    <div
-                      className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-200 via-slate-300 to-slate-400 text-sm font-black text-slate-700"
-                      aria-hidden
-                    >
-                      <span className="select-none">{letter}</span>
-                      <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)]" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-sm font-black text-slate-900">
-                          {masked}
-                        </p>
-                        <AccountTypeBadge
-                          accountType={bid.provider.accountType}
-                        />
-                      </div>
-                      <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-700">
-                        «{bid.coverLetter.trim() || "…"}»
-                      </p>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-            {peerTotalCount > peerMessages.length ? (
-              <p className="text-center text-xs font-semibold text-slate-500">
-                և ևս {peerTotalCount - peerMessages.length} մասնակից…
-              </p>
-            ) : null}
-          </ul>
-        )}
+        <p className="mt-4 rounded-2xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-600 ring-1 ring-slate-200">
+          Մյուս մասնակիցների նամակներն ու ֆայլերը չեն ցուցադրվում։ Արդեն
+          հերթագրվել են՝ {peerTotalCount}։
+          {phase === "live" && lowestPrice != null
+            ? ` Ընթացիկ նվազագույն գինը՝ ${formatAmd(lowestPrice)}։`
+            : phase === "upcoming"
+              ? " Նվազագույն գինը կերևա մեկնարկից հետո։"
+              : ""}
+        </p>
       </section>
 
       <section className="rounded-4xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-7">
         <h2 className="text-xl font-black tracking-tight text-slate-950">
-          Ձեր առաջարկը
+          Հերթագրում և սկզբնական առաջարկ
         </h2>
         <p className="mt-2 text-sm font-semibold text-slate-600">
           {freeRemaining > 0
@@ -301,7 +265,7 @@ export function TenderApplyForm({
         <div className="mt-5 space-y-5">
           <div className="space-y-2">
             <label className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">
-              Ձեր գինը (֏)
+              Սկզբնական գինը (֏)
             </label>
             <input
               inputMode="numeric"
@@ -316,7 +280,7 @@ export function TenderApplyForm({
                 Պատվիրատուի կողմնորոշիչ բյուջե՝{" "}
                 {formatAmd(Number(tender.budgetMin ?? 0))} –{" "}
                 {formatAmd(Number(tender.budgetMax ?? tender.budgetMin ?? 0))}
-                ։ Գինը մրցակցային է՝ գրեք ձեր առաջարկը։
+                ։ Մրցույթի ընթացքում այս գինը կարող եք իջեցնել։
               </p>
             ) : (
               <p className="text-[11px] font-semibold text-slate-500">
@@ -473,7 +437,7 @@ export function TenderApplyForm({
             ) : (
               <Send className="size-4" />
             )}
-            Հաստատել մասնակցությունը
+            Վճարել և հերթագրվել
             {freeRemaining > 0 ? " · անվճար" : ` · ${formatAmd(fee)}`}
           </button>
         </div>

@@ -13,6 +13,16 @@ import { formatAmd } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { ROUTES } from "@/lib/routes";
 import { TENDER_STATUS_BADGE, TENDER_STATUS_LABEL } from "@/lib/tender-status";
+import { expireOverdueTenderContracts } from "@/lib/contract-expiry";
+import { promoteEligiblePendingBids } from "@/lib/auto-review-bid";
+import {
+  auctionReviewOpen,
+  getAuctionLowestOffer,
+  getAuctionLowestPrice,
+  getRecentAuctionPriceEvents,
+} from "@/lib/auction";
+import { ensureAuctionEndedNotifications } from "@/lib/auction-ended-notify";
+import { formatDateTime } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +54,9 @@ export default async function TenderApplicantsPage({ params }: Props) {
     );
   }
 
+  await expireOverdueTenderContracts(tenderId);
+  await promoteEligiblePendingBids(tenderId);
+
   const tender = await prisma.tender.findUnique({
     where: { id: tenderId },
     select: {
@@ -56,6 +69,8 @@ export default async function TenderApplicantsPage({ params }: Props) {
       awardedBidId: true,
       budgetMin: true,
       budgetMax: true,
+      startsAt: true,
+      endsAt: true,
       contracts: {
         where: { status: { in: ["PENDING_CLIENT", "PENDING_PROVIDER"] } },
         orderBy: { createdAt: "desc" },
@@ -127,6 +142,86 @@ export default async function TenderApplicantsPage({ params }: Props) {
 
   if (tender.clientId !== session.user.id) {
     redirect(ROUTES.tenderDetail(tenderId));
+  }
+
+  await ensureAuctionEndedNotifications(session.user.id);
+
+  const reviewOpen =
+    tender.status !== "ACTIVE" || auctionReviewOpen(tender);
+  const [lowestPrice, recentEvents, lowestOffer] = await Promise.all([
+    getAuctionLowestPrice(tender.id),
+    getRecentAuctionPriceEvents(tender.id, 3),
+    reviewOpen ? getAuctionLowestOffer(tender.id) : Promise.resolve(null),
+  ]);
+
+  if (!reviewOpen) {
+    return (
+      <div className="min-h-screen bg-[#f7f4ee] text-slate-950">
+        <SiteHeader />
+        <main className="site-container pb-16 pt-4">
+          <Link
+            href={ROUTES.tenderDetail(tender.id)}
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-black text-slate-700 shadow-sm ring-1 ring-slate-200"
+          >
+            <ArrowLeft className="size-4" />
+            Վերադառնալ մրցույթին
+          </Link>
+          <section className="mt-6 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+            <h1 className="text-2xl font-black">{tender.title}</h1>
+            <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-600">
+              Մասնակիցների նամակները, ժամկետներն ու ֆայլերը կբացվեն մրցույթի
+              ավարտից հետո։ Այդ ժամանակ կկարողանաք համեմատել առաջարկները և
+              ընտրել կատարողին։
+            </p>
+            <p className="mt-4 text-sm font-black text-slate-900">
+              Մասնակիցներ՝ {tender.bids.length}
+              {lowestPrice != null ? ` · Ընթացիկ նվազագույն՝ ${formatAmd(lowestPrice)}` : ""}
+            </p>
+            <p className="mt-2 text-sm font-semibold text-slate-600">
+              Մեկնարկ՝ {tender.startsAt ? formatDateTime(tender.startsAt) : "—"} ·
+              Ավարտ՝ {tender.endsAt ? formatDateTime(tender.endsAt) : "—"}
+            </p>
+            <div className="mt-5">
+              <p className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">
+                Վերջին 3 գնային առաջարկ
+              </p>
+              {recentEvents.length === 0 ? (
+                <p className="mt-2 text-sm font-semibold text-slate-600">
+                  Դեռ գնային առաջարկ չկա։
+                </p>
+              ) : (
+                <ol className="mt-2 space-y-2">
+                  {recentEvents.map((event, index) => (
+                    <li
+                      key={event.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-slate-50 px-4 py-3 ring-1 ring-slate-200"
+                    >
+                      <div>
+                        <p className="text-sm font-black text-slate-950">
+                          {index === 0 ? "Վերջինը՝ " : ""}
+                          <Link
+                            href={ROUTES.userProfile(event.provider.id)}
+                            className="transition hover:text-amber-900"
+                          >
+                            {event.provider.name}
+                          </Link>
+                        </p>
+                        <p className="mt-0.5 text-xs font-semibold text-slate-500">
+                          {formatDateTime(event.createdAt)}
+                        </p>
+                      </div>
+                      <p className="text-sm font-black text-slate-900">
+                        {formatAmd(event.price)}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          </section>
+        </main>
+      </div>
+    );
   }
 
   const providerIds = Array.from(
@@ -257,6 +352,71 @@ export default async function TenderApplicantsPage({ params }: Props) {
           ) : null}
         </header>
 
+        {lowestOffer ? (
+          <section className="mb-5 rounded-3xl bg-amber-50 p-5 shadow-sm ring-1 ring-amber-200 sm:p-6">
+            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-800">
+              Ամենացածր առաջարկ
+            </p>
+            <h2 className="mt-2 text-xl font-black text-slate-950">
+              <Link
+                href={ROUTES.userProfile(lowestOffer.provider.id)}
+                className="transition hover:text-amber-900"
+              >
+                {lowestOffer.provider.name}
+              </Link>
+            </h2>
+            <p className="mt-1 text-sm font-semibold text-slate-700">
+              {formatAmd(lowestOffer.price)}
+              {lowestOffer.timelineDays
+                ? ` · Կատարման ժամկետ՝ ${lowestOffer.timelineDays} օր`
+                : ""}
+            </p>
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-600">
+              Սա ավտոմատ հաղթող չէ։ Ստորև կարող եք տեսնել վերջին առաջարկները,
+              բացել ամբողջ ցուցակը, պրոֆիլները, կարծիքներն ու պորտֆոլիոն, ապա
+              ընտրել կատարողին։
+            </p>
+          </section>
+        ) : null}
+
+        <section className="mb-5 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-700">
+            Վերջին 3 գնային առաջարկ
+          </p>
+          {recentEvents.length === 0 ? (
+            <p className="mt-2 text-sm font-semibold text-slate-600">
+              Դեռ գնային առաջարկ չկա։
+            </p>
+          ) : (
+            <ol className="mt-3 space-y-2">
+              {recentEvents.map((event, index) => (
+                <li
+                  key={event.id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-slate-50 px-4 py-3 ring-1 ring-slate-200"
+                >
+                  <div>
+                    <p className="text-sm font-black text-slate-950">
+                      {index === 0 ? "Վերջինը՝ " : ""}
+                      <Link
+                        href={ROUTES.userProfile(event.provider.id)}
+                        className="transition hover:text-amber-900"
+                      >
+                        {event.provider.name}
+                      </Link>
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-slate-500">
+                      {formatDateTime(event.createdAt)}
+                    </p>
+                  </div>
+                  <p className="text-sm font-black text-slate-900">
+                    {formatAmd(event.price)}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
         <TenderApplicantsClient
           tenderId={tender.id}
           tenderStatus={tender.status}
@@ -264,6 +424,8 @@ export default async function TenderApplicantsPage({ params }: Props) {
           hasPendingContract={Boolean(pendingContract)}
           pendingContractBidId={pendingContract?.bidId ?? null}
           bids={serializedBids}
+          lowestBidId={lowestOffer?.bidId ?? null}
+          defaultSort="price_asc"
         />
       </main>
     </div>

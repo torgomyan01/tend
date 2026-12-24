@@ -16,6 +16,7 @@ type Props = {
   providerName: string;
   tenderTitle: string;
   conversationId: string | null;
+  expiresAt?: string | null;
   isOwner: boolean;
   isProposedProvider: boolean;
 };
@@ -30,6 +31,7 @@ export function ContractSignClient({
   providerName,
   tenderTitle,
   conversationId,
+  expiresAt = null,
   isOwner,
   isProposedProvider,
 }: Props) {
@@ -69,6 +71,7 @@ export function ContractSignClient({
           WAITING_FOR_CLIENT: "Նախ պետք է հաստատի պատվիրատուն։",
           WAITING_FOR_PROVIDER: "Սպասում ենք կատարողի հաստատմանը։",
           NO_PENDING_CONTRACT: "Ընթացիկ պայմանագիր չկա։",
+          CONTRACT_EXPIRED: "48 ժամը լրացել է։ Առաջարկը չեղարկվել է։",
         };
         toastError(
           "Չհաջողվեց հաստատել",
@@ -136,6 +139,12 @@ export function ContractSignClient({
         <p className="mt-1 text-sm font-semibold text-slate-500 sm:text-base">
           Առաջարկված կատարող՝ {providerName}
         </p>
+        {pending && expiresAt ? (
+          <p className="mt-2 text-sm font-bold text-amber-800">
+            Կատարողը պետք է պատասխանի մինչև{" "}
+            {new Date(expiresAt).toLocaleString("hy-AM")}
+          </p>
+        ) : null}
         <div className="mt-4 flex flex-wrap gap-2 text-xs font-black uppercase tracking-wide">
           <span
             className={
@@ -188,7 +197,7 @@ export function ContractSignClient({
               ) : (
                 <CheckCircle2 className="size-5" />
               )}
-              Համաձայն եմ · Հաստատել
+              {isProposedProvider ? "Ընդունել աշխատանքը" : "Համաձայն եմ · Հաստատել"}
             </button>
           ) : null}
           {canCancel ? (

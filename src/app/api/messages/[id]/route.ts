@@ -10,6 +10,7 @@ import {
   serializeTenderMessage,
   tenderMessageInclude,
 } from "@/lib/tender-messages";
+import { expireOverdueTenderContracts } from "@/lib/contract-expiry";
 import {
   isAudioMessageMime,
   MESSAGE_MAX_FILE_BYTES,
@@ -43,6 +44,13 @@ export async function GET(request: Request, context: Ctx) {
       clientId: true,
       providerId: true,
       contractId: true,
+      contract: {
+        select: {
+          status: true,
+          expiresAt: true,
+          tenderId: true,
+        },
+      },
       clientLastReadAt: true,
       providerLastReadAt: true,
       lastMessageAt: true,
@@ -64,6 +72,12 @@ export async function GET(request: Request, context: Ctx) {
   if (!role) {
     return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   }
+
+  await expireOverdueTenderContracts(conversation.tender.id);
+  const freshContract = await prisma.tenderContract.findUnique({
+    where: { id: conversation.contractId },
+    select: { status: true, expiresAt: true },
+  });
 
   const messages = await prisma.tenderMessage.findMany({
     where: {
@@ -90,6 +104,10 @@ export async function GET(request: Request, context: Ctx) {
       status: conversation.status,
       archivedAt: conversation.archivedAt?.toISOString() ?? null,
       contractId: conversation.contractId,
+      contractStatus: freshContract?.status ?? conversation.contract.status,
+      contractExpiresAt:
+        (freshContract?.expiresAt ?? conversation.contract.expiresAt)?.toISOString() ??
+        null,
       lastMessageAt: conversation.lastMessageAt.toISOString(),
       tender: conversation.tender,
       peer: {

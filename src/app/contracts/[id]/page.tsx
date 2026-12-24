@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ROUTES } from "@/lib/routes";
+import { expireOverdueTenderContracts } from "@/lib/contract-expiry";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,13 @@ export default async function ContractPage({ params }: Props) {
 
   const userId = session.user.id;
 
+  const existing = await prisma.tenderContract.findUnique({
+    where: { id },
+    select: { tenderId: true },
+  });
+  if (!existing) notFound();
+  await expireOverdueTenderContracts(existing.tenderId);
+
   const contract = await prisma.tenderContract.findUnique({
     where: { id },
     select: {
@@ -48,6 +56,7 @@ export default async function ContractPage({ params }: Props) {
       bodyText: true,
       clientAcceptedAt: true,
       providerAcceptedAt: true,
+      expiresAt: true,
       tenderId: true,
       tender: {
         select: {
@@ -110,6 +119,7 @@ export default async function ContractPage({ params }: Props) {
           providerName={providerName}
           tenderTitle={contract.tender.title}
           conversationId={contract.conversation?.id ?? null}
+          expiresAt={contract.expiresAt?.toISOString() ?? null}
           isOwner={isOwner}
           isProposedProvider={isProposedProvider}
         />

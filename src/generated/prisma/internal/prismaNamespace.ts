@@ -405,6 +405,7 @@ export const ModelName = {
   TenderSelectedService: 'TenderSelectedService',
   TenderComplaint: 'TenderComplaint',
   Bid: 'Bid',
+  BidPriceEvent: 'BidPriceEvent',
   BidAttachment: 'BidAttachment',
   Transaction: 'Transaction',
   VposOrderSequence: 'VposOrderSequence',
@@ -434,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userCredential" | "profileContactUnlock" | "userPortfolioItem" | "userPortfolioImage" | "userInterest" | "serviceCategory" | "service" | "verificationRequest" | "account" | "session" | "verificationToken" | "location" | "tender" | "tenderContract" | "tenderLike" | "tenderImage" | "tenderDocument" | "tenderSelectedService" | "tenderComplaint" | "bid" | "bidAttachment" | "transaction" | "vposOrderSequence" | "subscription" | "review" | "userNotification" | "supportConversation" | "supportMessage" | "supportAttachment" | "tenderConversation" | "callSession" | "callSignal" | "tenderMessage" | "tenderMessageAttachment"
+    modelProps: "user" | "userCredential" | "profileContactUnlock" | "userPortfolioItem" | "userPortfolioImage" | "userInterest" | "serviceCategory" | "service" | "verificationRequest" | "account" | "session" | "verificationToken" | "location" | "tender" | "tenderContract" | "tenderLike" | "tenderImage" | "tenderDocument" | "tenderSelectedService" | "tenderComplaint" | "bid" | "bidPriceEvent" | "bidAttachment" | "transaction" | "vposOrderSequence" | "subscription" | "review" | "userNotification" | "supportConversation" | "supportMessage" | "supportAttachment" | "tenderConversation" | "callSession" | "callSignal" | "tenderMessage" | "tenderMessageAttachment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1824,6 +1825,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BidPriceEvent: {
+      payload: Prisma.$BidPriceEventPayload<ExtArgs>
+      fields: Prisma.BidPriceEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BidPriceEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BidPriceEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BidPriceEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BidPriceEventPayload>
+        }
+        findFirst: {
+          args: Prisma.BidPriceEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BidPriceEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BidPriceEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BidPriceEventPayload>
+        }
+        findMany: {
+          args: Prisma.BidPriceEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BidPriceEventPayload>[]
+        }
+        create: {
+          args: Prisma.BidPriceEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BidPriceEventPayload>
+        }
+        createMany: {
+          args: Prisma.BidPriceEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.BidPriceEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BidPriceEventPayload>
+        }
+        update: {
+          args: Prisma.BidPriceEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BidPriceEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.BidPriceEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BidPriceEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.BidPriceEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BidPriceEventPayload>
+        }
+        aggregate: {
+          args: Prisma.BidPriceEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBidPriceEvent>
+        }
+        groupBy: {
+          args: Prisma.BidPriceEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BidPriceEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BidPriceEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BidPriceEventCountAggregateOutputType> | number
+        }
+      }
+    }
     BidAttachment: {
       payload: Prisma.$BidAttachmentPayload<ExtArgs>
       fields: Prisma.BidAttachmentFieldRefs
@@ -2991,11 +3058,13 @@ export const TenderScalarFieldEnum = {
   status: 'status',
   draftWizardStep: 'draftWizardStep',
   draftDurationDays: 'draftDurationDays',
+  auctionDurationMinutes: 'auctionDurationMinutes',
   isBlindBidding: 'isBlindBidding',
   startsAt: 'startsAt',
   endsAt: 'endsAt',
   awardedBidId: 'awardedBidId',
   awardedAt: 'awardedAt',
+  providerReadyAt: 'providerReadyAt',
   completedAt: 'completedAt',
   cancelledAt: 'cancelledAt',
   createdAt: 'createdAt',
@@ -3014,6 +3083,7 @@ export const TenderContractScalarFieldEnum = {
   templateVersion: 'templateVersion',
   clientAcceptedAt: 'clientAcceptedAt',
   providerAcceptedAt: 'providerAcceptedAt',
+  expiresAt: 'expiresAt',
   cancelledAt: 'cancelledAt',
   cancelledById: 'cancelledById',
   createdAt: 'createdAt',
@@ -3103,6 +3173,16 @@ export const BidScalarFieldEnum = {
 } as const
 
 export type BidScalarFieldEnum = (typeof BidScalarFieldEnum)[keyof typeof BidScalarFieldEnum]
+
+
+export const BidPriceEventScalarFieldEnum = {
+  id: 'id',
+  bidId: 'bidId',
+  price: 'price',
+  createdAt: 'createdAt'
+} as const
+
+export type BidPriceEventScalarFieldEnum = (typeof BidPriceEventScalarFieldEnum)[keyof typeof BidPriceEventScalarFieldEnum]
 
 
 export const BidAttachmentScalarFieldEnum = {
@@ -3554,6 +3634,14 @@ export const BidOrderByRelevanceFieldEnum = {
 } as const
 
 export type BidOrderByRelevanceFieldEnum = (typeof BidOrderByRelevanceFieldEnum)[keyof typeof BidOrderByRelevanceFieldEnum]
+
+
+export const BidPriceEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  bidId: 'bidId'
+} as const
+
+export type BidPriceEventOrderByRelevanceFieldEnum = (typeof BidPriceEventOrderByRelevanceFieldEnum)[keyof typeof BidPriceEventOrderByRelevanceFieldEnum]
 
 
 export const BidAttachmentOrderByRelevanceFieldEnum = {
@@ -4030,6 +4118,7 @@ export type GlobalOmitConfig = {
   tenderSelectedService?: Prisma.TenderSelectedServiceOmit
   tenderComplaint?: Prisma.TenderComplaintOmit
   bid?: Prisma.BidOmit
+  bidPriceEvent?: Prisma.BidPriceEventOmit
   bidAttachment?: Prisma.BidAttachmentOmit
   transaction?: Prisma.TransactionOmit
   vposOrderSequence?: Prisma.VposOrderSequenceOmit

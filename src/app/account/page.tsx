@@ -34,6 +34,8 @@ import {
   type AccountTypeValue,
   isLegalEntity,
 } from "@/lib/account-type";
+import { tenderAwaitsPerformerChoice } from "@/lib/auction";
+import { ensureAuctionEndedNotifications } from "@/lib/auction-ended-notify";
 import { authOptions } from "@/lib/auth";
 import { initialsFromName } from "@/lib/bid-teaser";
 import { formatAmd, formatDateTime } from "@/lib/format";
@@ -64,6 +66,7 @@ export default async function AccountPage() {
   }
 
   const userId = session.user.id;
+  await ensureAuctionEndedNotifications(userId);
   const activitySince = new Date();
   activitySince.setHours(0, 0, 0, 0);
   activitySince.setMonth(activitySince.getMonth() - 5, 1);
@@ -430,12 +433,14 @@ export default async function AccountPage() {
               value={String(tenderCount)}
               hint={`${activeTenderCount} ակտիվ / դիտարկման փուլում`}
             />
-            <StatCard
-              icon={Send}
-              label="Իմ առաջարկներ"
-              value={String(bidCount)}
-              hint={`${wonBidCount} հաղթած մրցույթ`}
-            />
+            <Link href={ROUTES.bidHistory} className="block">
+              <StatCard
+                icon={Send}
+                label="Հերթագրված մրցույթներ"
+                value={String(bidCount)}
+                hint={`${wonBidCount} հաղթանակ · Բացել ցանկը`}
+              />
+            </Link>
             <StatCard
               icon={Clock3}
               label="Բաժանորդագրություն"
@@ -519,12 +524,22 @@ export default async function AccountPage() {
                       tender.status === "DRAFT" ||
                       tender.status === "REVIEW" ||
                       (tender.status === "ACTIVE" && tender._count.bids === 0);
+                    const awaitingChoice = tenderAwaitsPerformerChoice({
+                      status: tender.status,
+                      awardedBidId: tender.awardedBidId,
+                      startsAt: tender.startsAt,
+                      endsAt: tender.endsAt,
+                    });
 
                     return (
                       <li key={tender.id}>
                         <div className="flex flex-col gap-3 rounded-3xl bg-slate-50/80 p-3 ring-1 ring-slate-200/80 transition hover:bg-white hover:shadow-md hover:ring-slate-300 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
                           <Link
-                            href={ROUTES.tenderDetail(tender.id)}
+                            href={
+                              awaitingChoice
+                                ? ROUTES.tenderApplicants(tender.id)
+                                : ROUTES.tenderDetail(tender.id)
+                            }
                             className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
                           >
                             {thumb ? (
@@ -544,9 +559,15 @@ export default async function AccountPage() {
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
                                 <span
-                                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${TENDER_STATUS_BADGE[tender.status]}`}
+                                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${
+                                    awaitingChoice
+                                      ? "bg-amber-100 text-amber-950"
+                                      : TENDER_STATUS_BADGE[tender.status]
+                                  }`}
                                 >
-                                  {TENDER_STATUS_LABEL[tender.status]}
+                                  {awaitingChoice
+                                    ? "Ավարտվել է · ընտրեք կատարողին"
+                                    : TENDER_STATUS_LABEL[tender.status]}
                                 </span>
                                 <span className="text-[11px] font-black uppercase tracking-[0.14em] text-amber-700">
                                   {tender.category}
@@ -589,10 +610,14 @@ export default async function AccountPage() {
                                 </Link>
                               ) : null}
                               <Link
-                                href={ROUTES.tenderDetail(tender.id)}
+                                href={
+                                  awaitingChoice
+                                    ? ROUTES.tenderApplicants(tender.id)
+                                    : ROUTES.tenderDetail(tender.id)
+                                }
                                 className="inline-flex items-center gap-0.5 text-xs font-black text-amber-800 transition hover:text-amber-950"
                               >
-                                Բացել
+                                {awaitingChoice ? "Ընտրել կատարողին" : "Բացել"}
                                 <ChevronRight className="size-3.5" />
                               </Link>
                             </div>

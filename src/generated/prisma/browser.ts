@@ -123,6 +123,11 @@ export type TenderComplaint = Prisma.TenderComplaintModel
  */
 export type Bid = Prisma.BidModel
 /**
+ * Model BidPriceEvent
+ * 
+ */
+export type BidPriceEvent = Prisma.BidPriceEventModel
+/**
  * Model BidAttachment
  * 
  */

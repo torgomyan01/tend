@@ -25,7 +25,11 @@ import {
   saveTenderDocument,
   saveTenderImage,
 } from "@/lib/tender-form-upload";
-import { notifyAdminsTenderAwaitingReview } from "@/lib/tender-review-notify-admins";
+import { afterTenderPublished, resolvePublishStatus } from "@/lib/publish-tender";
+import {
+  readAuctionScheduleFields,
+  resolveAuctionSchedule,
+} from "@/lib/auction-schedule";
 import { displayName } from "@/lib/tender-messages";
 
 export const dynamic = "force-dynamic";
@@ -131,7 +135,10 @@ export async function PATCH(request: Request, { params }: Params) {
     address: formData.get("address"),
     budgetMin: formData.get("budgetMin"),
     budgetMax: formData.get("budgetMax"),
-    durationDays: formData.get("durationDays"),
+    durationDays: formData.get("durationDays") || undefined,
+    auctionDate: formData.get("auctionDate"),
+    auctionTime: formData.get("auctionTime"),
+    auctionDurationHours: formData.get("auctionDurationHours") || undefined,
     isBlindBidding: formData.get("isBlindBidding"),
     publish: formData.get("publish"),
   });
@@ -268,10 +275,17 @@ export async function PATCH(request: Request, { params }: Params) {
     }
   }
 
-  const now = new Date();
-  const publishEndsAt = new Date(
-    now.getTime() + data.durationDays * 24 * 60 * 60 * 1000,
-  );
+  const scheduleResult = resolveAuctionSchedule(readAuctionScheduleFields(formData), {
+    requireComplete: data.publish && existing.status !== "ACTIVE",
+  });
+  if (!scheduleResult.ok) {
+    return NextResponse.json({ error: scheduleResult.error }, { status: 400 });
+  }
+  const schedule = scheduleResult.schedule;
+  const publishPlan =
+    data.publish && existing.status !== "ACTIVE"
+      ? await resolvePublishStatus(user.id, tenderId)
+      : null;
   const primary = services[0];
 
   const baseTenderFields: Prisma.TenderUncheckedUpdateInput = {
@@ -284,7 +298,7 @@ export async function PATCH(request: Request, { params }: Params) {
     address: data.address || null,
     budgetMin: data.budgetMin ? data.budgetMin : null,
     budgetMax: data.budgetMax ? data.budgetMax : null,
-    isBlindBidding: data.isBlindBidding,
+    isBlindBidding: true,
   };
 
   let tenderUpdateData: Prisma.TenderUncheckedUpdateInput;
@@ -299,9 +313,10 @@ export async function PATCH(request: Request, { params }: Params) {
     if (data.publish) {
       tenderUpdateData = {
         ...baseTenderFields,
-        status: "REVIEW",
-        startsAt: null,
-        endsAt: publishEndsAt,
+        status: publishPlan?.status ?? "REVIEW",
+        startsAt: schedule.startsAt,
+        endsAt: schedule.endsAt,
+        auctionDurationMinutes: schedule.durationMinutes,
         draftWizardStep: null,
         draftDurationDays: null,
       };
@@ -309,20 +324,28 @@ export async function PATCH(request: Request, { params }: Params) {
       tenderUpdateData = {
         ...baseTenderFields,
         status: "DRAFT",
-        startsAt: null,
-        endsAt: null,
+        startsAt: schedule.startsAt,
+        endsAt: schedule.endsAt,
+        auctionDurationMinutes: schedule.durationMinutes,
         draftWizardStep: draftWizardStep,
-        draftDurationDays: data.durationDays,
+        draftDurationDays: schedule.durationMinutes
+          ? Math.max(1, Math.round(schedule.durationMinutes / 60))
+          : (data.durationDays ?? null),
       };
     }
   } else {
     tenderUpdateData = {
       ...baseTenderFields,
-      status: data.publish ? "REVIEW" : "DRAFT",
-      startsAt: null,
-      endsAt: data.publish ? publishEndsAt : null,
+      status: data.publish ? (publishPlan?.status ?? "REVIEW") : "DRAFT",
+      startsAt: schedule.startsAt,
+      endsAt: schedule.endsAt,
+      auctionDurationMinutes: schedule.durationMinutes,
       draftWizardStep: data.publish ? null : draftWizardStep,
-      draftDurationDays: data.publish ? null : data.durationDays,
+      draftDurationDays: data.publish
+        ? null
+        : schedule.durationMinutes
+          ? Math.max(1, Math.round(schedule.durationMinutes / 60))
+          : (data.durationDays ?? null),
     };
   }
 
@@ -420,26 +443,26 @@ export async function PATCH(request: Request, { params }: Params) {
       },
     });
 
-    const enteredReview =
-      existing.status !== "REVIEW" && tender?.status === "REVIEW";
-    if (enteredReview) {
+    const enteredPublic =
+      data.publish &&
+      existing.status !== "ACTIVE" &&
+      (tender?.status === "REVIEW" || tender?.status === "ACTIVE");
+    if (enteredPublic && (tender?.status === "REVIEW" || tender?.status === "ACTIVE")) {
       const clientName =
         user.accountType === "LEGAL_ENTITY" && user.companyName?.trim()
           ? user.companyName.trim()
           : displayName({ name: user.name, email: user.email });
-      try {
-        await notifyAdminsTenderAwaitingReview({
-          tenderId,
-          tenderTitle: normalized.title,
-          category: primary.category,
-          service: primary.service,
-          city: resolvedCity,
-          clientName,
-          clientEmail: user.email,
-        });
-      } catch {
-        /* non-blocking */
-      }
+      await afterTenderPublished({
+        tenderId,
+        tenderTitle: normalized.title,
+        status: tender.status,
+        publisherUserId: user.id,
+        category: primary.category,
+        service: primary.service,
+        city: resolvedCity,
+        clientName,
+        clientEmail: user.email,
+      });
     }
 
     return NextResponse.json({ tender });

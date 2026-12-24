@@ -22,9 +22,8 @@ export async function notifyContractProposedToProvider(params: {
   let text = `<b>Tend.am · Նոր աշխատանքի առաջարկ</b>\n\n`;
   text += `Պատվիրատուն ձեզ ընտրել է որպես կատարող «<b>${title}</b>» մրցույթի համար։\n\n`;
   text += `<b>Ի՞նչ անել հիմա՝</b>\n`;
-  text += `1) Բացեք զրույցը և քննարկեք աշխատանքի բոլոր մանրամասները պատվիրատուի հետ\n`;
-  text += `2) Քննարկումից հետո երկու կողմն էլ հաստատում (ստորագրում) է էլեկտրոնային պայմանագիրը\n`;
-  text += `3) Երկու հաստատումից հետո դուք պաշտոնապես ընտրված եք և կարող եք սկսել աշխատանքը`;
+  text += `1) Բացեք զրույցը և քննարկեք մանրամասները պատվիրատուի հետ\n`;
+  text += `2) 48 ժամվա ընթացքում սեղմեք «Ընդունել աշխատանքը»`;
   if (url) {
     text += `\n\n<a href="${escapeTelegramHtml(url)}">Բացել զրույցը և պայմանագիրը</a>`;
   }
@@ -39,7 +38,7 @@ export async function notifyContractProposedToProvider(params: {
       category: "APPROVED",
       kind: NOTIFICATION_KINDS.CONTRACT_PROPOSED_TO_PROVIDER,
       title: "Նոր աշխատանքի առաջարկ · Ձեզ ընտրել են",
-      body: `«${params.tenderTitle}» · բացեք զրույցը՝ մանրամասները քննարկելու և էլեկտրոնային պայմանագիրը ստորագրելու համար։`,
+      body: `«${params.tenderTitle}» · բացեք զրույցը և 48 ժամվա ընթացքում ընդունեք աշխատանքը։`,
       href: path,
       tenderId: params.tenderId,
     },
@@ -122,6 +121,7 @@ export async function notifyContractCancelled(params: {
   tenderTitle: string;
   tenderId: string;
   byPatron: boolean;
+  expired?: boolean;
   href?: string;
 }) {
   const title = escapeTelegramHtml(params.tenderTitle);
@@ -129,8 +129,13 @@ export async function notifyContractCancelled(params: {
   const url = absoluteAppUrl(path);
 
   const who = params.byPatron ? "Պատվիրատուն" : "Կատարողը";
+  const body = params.expired
+    ? `Կատարողը 48 ժամում չի ընդունել աշխատանքը «${params.tenderTitle}» մրցույթի համար։ Առաջարկը չեղարկվել է։`
+    : `${who} չեղարկել է պայմանագիրը «${params.tenderTitle}» մրցույթի համար։`;
   let text = `<b>Tend.am</b>\n<b>Պայմանագրի առաջարկը չեղարկվել է</b>\n\n`;
-  text += `${who} չեղարկել է պայմանագիրը «<b>${title}</b>» մրցույթի համար։`;
+  text += params.expired
+    ? `Կատարողը 48 ժամում չի ընդունել աշխատանքը «<b>${title}</b>» մրցույթի համար։ Առաջարկը չեղարկվել է։`
+    : `${who} չեղարկել է պայմանագիրը «<b>${title}</b>» մրցույթի համար։`;
   if (url) {
     text += `\n\n<a href="${escapeTelegramHtml(url)}">Բացել զրույցը</a>`;
   }
@@ -145,7 +150,7 @@ export async function notifyContractCancelled(params: {
       category: "INFO",
       kind: NOTIFICATION_KINDS.CONTRACT_CANCELLED,
       title: "Պայմանագիրը չեղարկված է",
-      body: `${who} չեղարկել է պայմանագիրը «${params.tenderTitle}» մրցույթի համար։`,
+      body,
       href: path,
       tenderId: params.tenderId,
     },
@@ -163,7 +168,7 @@ export async function notifyContractProposedToPatron(params: {
   const url = absoluteAppUrl(path);
 
   let text = `<b>Tend.am</b>\n<b>Զրույցն ու պայմանագիրը պատրաստ են</b>\n\n`;
-  text += `Դուք ընտրել եք կատարող «<b>${title}</b>» մրցույթի համար։ Կարող եք զրույցում քննարկել մանրամասները, ապա հաստատել (ստորագրել) էլեկտրոնային պայմանագիրը։`;
+  text += `Դուք ընտրել եք կատարող «<b>${title}</b>» մրցույթի համար։ Ձեր ընտրությունը արդեն համարվում է համաձայնություն։ Սպասում ենք, որ կատարողը 48 ժամում ընդունի աշխատանքը։`;
   if (url) {
     text += `\n\n<a href="${escapeTelegramHtml(url)}">Բացել զրույցը և պայմանագիրը</a>`;
   }
@@ -177,8 +182,8 @@ export async function notifyContractProposedToPatron(params: {
     inApp: {
       category: "PENDING",
       kind: NOTIFICATION_KINDS.CONTRACT_AWAITING_CLIENT,
-      title: "Քննարկեք և հաստատեք պայմանագիրը",
-      body: `«${params.tenderTitle}» · զրույցում կարող եք քննարկել մանրամասները կատարողի հետ, ապա ստորագրել պայմանագիրը։`,
+      title: "Կատարողն ընտրված է",
+      body: `«${params.tenderTitle}» · սպասում ենք, որ կատարողը 48 ժամում ընդունի աշխատանքը։`,
       href: path,
       tenderId: params.tenderId,
     },

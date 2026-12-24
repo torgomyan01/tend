@@ -11,12 +11,14 @@ export function TenderLikeButton({
   isAuthenticated,
   loginHref,
   size = "md",
+  tenderTitle,
 }: {
   tenderId: string;
   initialLiked: boolean;
   isAuthenticated: boolean;
   loginHref: string;
   size?: "sm" | "md";
+  tenderTitle?: string;
 }) {
   const router = useRouter();
   const [liked, setLiked] = useState(initialLiked);
@@ -59,8 +61,16 @@ export function TenderLikeButton({
         });
       }}
       aria-pressed={liked}
-      aria-label={liked ? "Հանել հավանումից" : "Հավանել մրցույթը"}
-      className={`inline-flex items-center justify-center rounded-full ring-1 transition ${
+      aria-label={
+        tenderTitle
+          ? liked
+            ? `Հանել «${tenderTitle}» հավանումից`
+            : `Հավանել «${tenderTitle}» մրցույթը`
+          : liked
+            ? "Հանել հավանումից"
+            : "Հավանել մրցույթը"
+      }
+      className={`inline-flex items-center justify-center rounded-full ring-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 ${
         liked
           ? "bg-rose-50 text-rose-700 ring-rose-200 hover:bg-rose-100"
           : "bg-white text-slate-600 ring-slate-200 hover:bg-slate-50 hover:text-slate-900"

@@ -32,6 +32,7 @@ export type TenderAvgAggregateOutputType = {
   budgetMax: runtime.Decimal | null
   draftWizardStep: number | null
   draftDurationDays: number | null
+  auctionDurationMinutes: number | null
 }
 
 export type TenderSumAggregateOutputType = {
@@ -40,6 +41,7 @@ export type TenderSumAggregateOutputType = {
   budgetMax: runtime.Decimal | null
   draftWizardStep: number | null
   draftDurationDays: number | null
+  auctionDurationMinutes: number | null
 }
 
 export type TenderMinAggregateOutputType = {
@@ -57,11 +59,13 @@ export type TenderMinAggregateOutputType = {
   status: $Enums.TenderStatus | null
   draftWizardStep: number | null
   draftDurationDays: number | null
+  auctionDurationMinutes: number | null
   isBlindBidding: boolean | null
   startsAt: Date | null
   endsAt: Date | null
   awardedBidId: string | null
   awardedAt: Date | null
+  providerReadyAt: Date | null
   completedAt: Date | null
   cancelledAt: Date | null
   createdAt: Date | null
@@ -83,11 +87,13 @@ export type TenderMaxAggregateOutputType = {
   status: $Enums.TenderStatus | null
   draftWizardStep: number | null
   draftDurationDays: number | null
+  auctionDurationMinutes: number | null
   isBlindBidding: boolean | null
   startsAt: Date | null
   endsAt: Date | null
   awardedBidId: string | null
   awardedAt: Date | null
+  providerReadyAt: Date | null
   completedAt: Date | null
   cancelledAt: Date | null
   createdAt: Date | null
@@ -109,11 +115,13 @@ export type TenderCountAggregateOutputType = {
   status: number
   draftWizardStep: number
   draftDurationDays: number
+  auctionDurationMinutes: number
   isBlindBidding: number
   startsAt: number
   endsAt: number
   awardedBidId: number
   awardedAt: number
+  providerReadyAt: number
   completedAt: number
   cancelledAt: number
   createdAt: number
@@ -128,6 +136,7 @@ export type TenderAvgAggregateInputType = {
   budgetMax?: true
   draftWizardStep?: true
   draftDurationDays?: true
+  auctionDurationMinutes?: true
 }
 
 export type TenderSumAggregateInputType = {
@@ -136,6 +145,7 @@ export type TenderSumAggregateInputType = {
   budgetMax?: true
   draftWizardStep?: true
   draftDurationDays?: true
+  auctionDurationMinutes?: true
 }
 
 export type TenderMinAggregateInputType = {
@@ -153,11 +163,13 @@ export type TenderMinAggregateInputType = {
   status?: true
   draftWizardStep?: true
   draftDurationDays?: true
+  auctionDurationMinutes?: true
   isBlindBidding?: true
   startsAt?: true
   endsAt?: true
   awardedBidId?: true
   awardedAt?: true
+  providerReadyAt?: true
   completedAt?: true
   cancelledAt?: true
   createdAt?: true
@@ -179,11 +191,13 @@ export type TenderMaxAggregateInputType = {
   status?: true
   draftWizardStep?: true
   draftDurationDays?: true
+  auctionDurationMinutes?: true
   isBlindBidding?: true
   startsAt?: true
   endsAt?: true
   awardedBidId?: true
   awardedAt?: true
+  providerReadyAt?: true
   completedAt?: true
   cancelledAt?: true
   createdAt?: true
@@ -205,11 +219,13 @@ export type TenderCountAggregateInputType = {
   status?: true
   draftWizardStep?: true
   draftDurationDays?: true
+  auctionDurationMinutes?: true
   isBlindBidding?: true
   startsAt?: true
   endsAt?: true
   awardedBidId?: true
   awardedAt?: true
+  providerReadyAt?: true
   completedAt?: true
   cancelledAt?: true
   createdAt?: true
@@ -318,11 +334,13 @@ export type TenderGroupByOutputType = {
   status: $Enums.TenderStatus
   draftWizardStep: number | null
   draftDurationDays: number | null
+  auctionDurationMinutes: number | null
   isBlindBidding: boolean
   startsAt: Date | null
   endsAt: Date | null
   awardedBidId: string | null
   awardedAt: Date | null
+  providerReadyAt: Date | null
   completedAt: Date | null
   cancelledAt: Date | null
   createdAt: Date
@@ -367,11 +385,13 @@ export type TenderWhereInput = {
   status?: Prisma.EnumTenderStatusFilter<"Tender"> | $Enums.TenderStatus
   draftWizardStep?: Prisma.IntNullableFilter<"Tender"> | number | null
   draftDurationDays?: Prisma.IntNullableFilter<"Tender"> | number | null
+  auctionDurationMinutes?: Prisma.IntNullableFilter<"Tender"> | number | null
   isBlindBidding?: Prisma.BoolFilter<"Tender"> | boolean
   startsAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   endsAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   awardedBidId?: Prisma.StringNullableFilter<"Tender"> | string | null
   awardedAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
+  providerReadyAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Tender"> | Date | string
@@ -405,11 +425,13 @@ export type TenderOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   draftWizardStep?: Prisma.SortOrderInput | Prisma.SortOrder
   draftDurationDays?: Prisma.SortOrderInput | Prisma.SortOrder
+  auctionDurationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   isBlindBidding?: Prisma.SortOrder
   startsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   endsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   awardedBidId?: Prisma.SortOrderInput | Prisma.SortOrder
   awardedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  providerReadyAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -448,10 +470,12 @@ export type TenderWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumTenderStatusFilter<"Tender"> | $Enums.TenderStatus
   draftWizardStep?: Prisma.IntNullableFilter<"Tender"> | number | null
   draftDurationDays?: Prisma.IntNullableFilter<"Tender"> | number | null
+  auctionDurationMinutes?: Prisma.IntNullableFilter<"Tender"> | number | null
   isBlindBidding?: Prisma.BoolFilter<"Tender"> | boolean
   startsAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   endsAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   awardedAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
+  providerReadyAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Tender"> | Date | string
@@ -485,11 +509,13 @@ export type TenderOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   draftWizardStep?: Prisma.SortOrderInput | Prisma.SortOrder
   draftDurationDays?: Prisma.SortOrderInput | Prisma.SortOrder
+  auctionDurationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   isBlindBidding?: Prisma.SortOrder
   startsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   endsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   awardedBidId?: Prisma.SortOrderInput | Prisma.SortOrder
   awardedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  providerReadyAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -519,11 +545,13 @@ export type TenderScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumTenderStatusWithAggregatesFilter<"Tender"> | $Enums.TenderStatus
   draftWizardStep?: Prisma.IntNullableWithAggregatesFilter<"Tender"> | number | null
   draftDurationDays?: Prisma.IntNullableWithAggregatesFilter<"Tender"> | number | null
+  auctionDurationMinutes?: Prisma.IntNullableWithAggregatesFilter<"Tender"> | number | null
   isBlindBidding?: Prisma.BoolWithAggregatesFilter<"Tender"> | boolean
   startsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Tender"> | Date | string | null
   endsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Tender"> | Date | string | null
   awardedBidId?: Prisma.StringNullableWithAggregatesFilter<"Tender"> | string | null
   awardedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Tender"> | Date | string | null
+  providerReadyAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Tender"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Tender"> | Date | string | null
   cancelledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Tender"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Tender"> | Date | string
@@ -543,10 +571,12 @@ export type TenderCreateInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -580,11 +610,13 @@ export type TenderUncheckedCreateInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -613,10 +645,12 @@ export type TenderUpdateInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -650,11 +684,13 @@ export type TenderUncheckedUpdateInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -685,11 +721,13 @@ export type TenderCreateManyInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -709,10 +747,12 @@ export type TenderUpdateManyMutationInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -734,11 +774,13 @@ export type TenderUncheckedUpdateManyInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -776,11 +818,13 @@ export type TenderCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   draftWizardStep?: Prisma.SortOrder
   draftDurationDays?: Prisma.SortOrder
+  auctionDurationMinutes?: Prisma.SortOrder
   isBlindBidding?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   awardedBidId?: Prisma.SortOrder
   awardedAt?: Prisma.SortOrder
+  providerReadyAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -793,6 +837,7 @@ export type TenderAvgOrderByAggregateInput = {
   budgetMax?: Prisma.SortOrder
   draftWizardStep?: Prisma.SortOrder
   draftDurationDays?: Prisma.SortOrder
+  auctionDurationMinutes?: Prisma.SortOrder
 }
 
 export type TenderMaxOrderByAggregateInput = {
@@ -810,11 +855,13 @@ export type TenderMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   draftWizardStep?: Prisma.SortOrder
   draftDurationDays?: Prisma.SortOrder
+  auctionDurationMinutes?: Prisma.SortOrder
   isBlindBidding?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   awardedBidId?: Prisma.SortOrder
   awardedAt?: Prisma.SortOrder
+  providerReadyAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -836,11 +883,13 @@ export type TenderMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   draftWizardStep?: Prisma.SortOrder
   draftDurationDays?: Prisma.SortOrder
+  auctionDurationMinutes?: Prisma.SortOrder
   isBlindBidding?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   endsAt?: Prisma.SortOrder
   awardedBidId?: Prisma.SortOrder
   awardedAt?: Prisma.SortOrder
+  providerReadyAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -853,6 +902,7 @@ export type TenderSumOrderByAggregateInput = {
   budgetMax?: Prisma.SortOrder
   draftWizardStep?: Prisma.SortOrder
   draftDurationDays?: Prisma.SortOrder
+  auctionDurationMinutes?: Prisma.SortOrder
 }
 
 export type TenderScalarRelationFilter = {
@@ -1132,10 +1182,12 @@ export type TenderCreateWithoutClientInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1167,11 +1219,13 @@ export type TenderUncheckedCreateWithoutClientInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1231,11 +1285,13 @@ export type TenderScalarWhereInput = {
   status?: Prisma.EnumTenderStatusFilter<"Tender"> | $Enums.TenderStatus
   draftWizardStep?: Prisma.IntNullableFilter<"Tender"> | number | null
   draftDurationDays?: Prisma.IntNullableFilter<"Tender"> | number | null
+  auctionDurationMinutes?: Prisma.IntNullableFilter<"Tender"> | number | null
   isBlindBidding?: Prisma.BoolFilter<"Tender"> | boolean
   startsAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   endsAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   awardedBidId?: Prisma.StringNullableFilter<"Tender"> | string | null
   awardedAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
+  providerReadyAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"Tender"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Tender"> | Date | string
@@ -1255,10 +1311,12 @@ export type TenderCreateWithoutLocalityInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1290,11 +1348,13 @@ export type TenderUncheckedCreateWithoutLocalityInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1349,10 +1409,12 @@ export type TenderCreateWithoutContractsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1385,11 +1447,13 @@ export type TenderUncheckedCreateWithoutContractsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1433,10 +1497,12 @@ export type TenderUpdateWithoutContractsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1469,11 +1535,13 @@ export type TenderUncheckedUpdateWithoutContractsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1501,10 +1569,12 @@ export type TenderCreateWithoutLikesInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1537,11 +1607,13 @@ export type TenderUncheckedCreateWithoutLikesInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1585,10 +1657,12 @@ export type TenderUpdateWithoutLikesInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1621,11 +1695,13 @@ export type TenderUncheckedUpdateWithoutLikesInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1653,10 +1729,12 @@ export type TenderCreateWithoutImagesInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1689,11 +1767,13 @@ export type TenderUncheckedCreateWithoutImagesInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1737,10 +1817,12 @@ export type TenderUpdateWithoutImagesInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1773,11 +1855,13 @@ export type TenderUncheckedUpdateWithoutImagesInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1805,10 +1889,12 @@ export type TenderCreateWithoutDocumentsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1841,11 +1927,13 @@ export type TenderUncheckedCreateWithoutDocumentsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1889,10 +1977,12 @@ export type TenderUpdateWithoutDocumentsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1925,11 +2015,13 @@ export type TenderUncheckedUpdateWithoutDocumentsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1957,10 +2049,12 @@ export type TenderCreateWithoutSelectedServicesInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -1993,11 +2087,13 @@ export type TenderUncheckedCreateWithoutSelectedServicesInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2041,10 +2137,12 @@ export type TenderUpdateWithoutSelectedServicesInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2077,11 +2175,13 @@ export type TenderUncheckedUpdateWithoutSelectedServicesInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2109,10 +2209,12 @@ export type TenderCreateWithoutComplaintsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2145,11 +2247,13 @@ export type TenderUncheckedCreateWithoutComplaintsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2193,10 +2297,12 @@ export type TenderUpdateWithoutComplaintsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2229,11 +2335,13 @@ export type TenderUncheckedUpdateWithoutComplaintsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2261,10 +2369,12 @@ export type TenderCreateWithoutBidsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2297,11 +2407,13 @@ export type TenderUncheckedCreateWithoutBidsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2334,10 +2446,12 @@ export type TenderCreateWithoutAwardedBidInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2370,10 +2484,12 @@ export type TenderUncheckedCreateWithoutAwardedBidInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2418,10 +2534,12 @@ export type TenderUpdateWithoutBidsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2454,11 +2572,13 @@ export type TenderUncheckedUpdateWithoutBidsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2497,10 +2617,12 @@ export type TenderUpdateWithoutAwardedBidInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2533,10 +2655,12 @@ export type TenderUncheckedUpdateWithoutAwardedBidInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2565,10 +2689,12 @@ export type TenderCreateWithoutReviewsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2601,11 +2727,13 @@ export type TenderUncheckedCreateWithoutReviewsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2649,10 +2777,12 @@ export type TenderUpdateWithoutReviewsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2685,11 +2815,13 @@ export type TenderUncheckedUpdateWithoutReviewsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2717,10 +2849,12 @@ export type TenderCreateWithoutConversationsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2753,11 +2887,13 @@ export type TenderUncheckedCreateWithoutConversationsInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2801,10 +2937,12 @@ export type TenderUpdateWithoutConversationsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2837,11 +2975,13 @@ export type TenderUncheckedUpdateWithoutConversationsInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2870,11 +3010,13 @@ export type TenderCreateManyClientInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -2894,10 +3036,12 @@ export type TenderUpdateWithoutClientInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2929,11 +3073,13 @@ export type TenderUncheckedUpdateWithoutClientInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2963,11 +3109,13 @@ export type TenderUncheckedUpdateManyWithoutClientInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2988,11 +3136,13 @@ export type TenderCreateManyLocalityInput = {
   status?: $Enums.TenderStatus
   draftWizardStep?: number | null
   draftDurationDays?: number | null
+  auctionDurationMinutes?: number | null
   isBlindBidding?: boolean
   startsAt?: Date | string | null
   endsAt?: Date | string | null
   awardedBidId?: string | null
   awardedAt?: Date | string | null
+  providerReadyAt?: Date | string | null
   completedAt?: Date | string | null
   cancelledAt?: Date | string | null
   createdAt?: Date | string
@@ -3012,10 +3162,12 @@ export type TenderUpdateWithoutLocalityInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3047,11 +3199,13 @@ export type TenderUncheckedUpdateWithoutLocalityInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3081,11 +3235,13 @@ export type TenderUncheckedUpdateManyWithoutLocalityInput = {
   status?: Prisma.EnumTenderStatusFieldUpdateOperationsInput | $Enums.TenderStatus
   draftWizardStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   draftDurationDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  auctionDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isBlindBidding?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   awardedBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  providerReadyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3210,11 +3366,13 @@ export type TenderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   status?: boolean
   draftWizardStep?: boolean
   draftDurationDays?: boolean
+  auctionDurationMinutes?: boolean
   isBlindBidding?: boolean
   startsAt?: boolean
   endsAt?: boolean
   awardedBidId?: boolean
   awardedAt?: boolean
+  providerReadyAt?: boolean
   completedAt?: boolean
   cancelledAt?: boolean
   createdAt?: boolean
@@ -3251,18 +3409,20 @@ export type TenderSelectScalar = {
   status?: boolean
   draftWizardStep?: boolean
   draftDurationDays?: boolean
+  auctionDurationMinutes?: boolean
   isBlindBidding?: boolean
   startsAt?: boolean
   endsAt?: boolean
   awardedBidId?: boolean
   awardedAt?: boolean
+  providerReadyAt?: boolean
   completedAt?: boolean
   cancelledAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TenderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "title" | "description" | "category" | "service" | "city" | "locationId" | "address" | "budgetMin" | "budgetMax" | "status" | "draftWizardStep" | "draftDurationDays" | "isBlindBidding" | "startsAt" | "endsAt" | "awardedBidId" | "awardedAt" | "completedAt" | "cancelledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["tender"]>
+export type TenderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "title" | "description" | "category" | "service" | "city" | "locationId" | "address" | "budgetMin" | "budgetMax" | "status" | "draftWizardStep" | "draftDurationDays" | "auctionDurationMinutes" | "isBlindBidding" | "startsAt" | "endsAt" | "awardedBidId" | "awardedAt" | "providerReadyAt" | "completedAt" | "cancelledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["tender"]>
 export type TenderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   locality?: boolean | Prisma.Tender$localityArgs<ExtArgs>
   client?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -3310,11 +3470,19 @@ export type $TenderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     status: $Enums.TenderStatus
     draftWizardStep: number | null
     draftDurationDays: number | null
+    /**
+     * * Մրցույթի տևողությունը րոպեներով՝ պատվիրատուի նշած ժամանակացույց
+     */
+    auctionDurationMinutes: number | null
     isBlindBidding: boolean
     startsAt: Date | null
     endsAt: Date | null
     awardedBidId: string | null
     awardedAt: Date | null
+    /**
+     * * Կատարողը նշել է, որ աշխատանքը պատրաստ է փակման համար
+     */
+    providerReadyAt: Date | null
     completedAt: Date | null
     cancelledAt: Date | null
     createdAt: Date
@@ -3714,11 +3882,13 @@ export interface TenderFieldRefs {
   readonly status: Prisma.FieldRef<"Tender", 'TenderStatus'>
   readonly draftWizardStep: Prisma.FieldRef<"Tender", 'Int'>
   readonly draftDurationDays: Prisma.FieldRef<"Tender", 'Int'>
+  readonly auctionDurationMinutes: Prisma.FieldRef<"Tender", 'Int'>
   readonly isBlindBidding: Prisma.FieldRef<"Tender", 'Boolean'>
   readonly startsAt: Prisma.FieldRef<"Tender", 'DateTime'>
   readonly endsAt: Prisma.FieldRef<"Tender", 'DateTime'>
   readonly awardedBidId: Prisma.FieldRef<"Tender", 'String'>
   readonly awardedAt: Prisma.FieldRef<"Tender", 'DateTime'>
+  readonly providerReadyAt: Prisma.FieldRef<"Tender", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"Tender", 'DateTime'>
   readonly cancelledAt: Prisma.FieldRef<"Tender", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Tender", 'DateTime'>

@@ -72,6 +72,7 @@ export const ModelName = {
   TenderSelectedService: 'TenderSelectedService',
   TenderComplaint: 'TenderComplaint',
   Bid: 'Bid',
+  BidPriceEvent: 'BidPriceEvent',
   BidAttachment: 'BidAttachment',
   Transaction: 'Transaction',
   VposOrderSequence: 'VposOrderSequence',
@@ -308,11 +309,13 @@ export const TenderScalarFieldEnum = {
   status: 'status',
   draftWizardStep: 'draftWizardStep',
   draftDurationDays: 'draftDurationDays',
+  auctionDurationMinutes: 'auctionDurationMinutes',
   isBlindBidding: 'isBlindBidding',
   startsAt: 'startsAt',
   endsAt: 'endsAt',
   awardedBidId: 'awardedBidId',
   awardedAt: 'awardedAt',
+  providerReadyAt: 'providerReadyAt',
   completedAt: 'completedAt',
   cancelledAt: 'cancelledAt',
   createdAt: 'createdAt',
@@ -331,6 +334,7 @@ export const TenderContractScalarFieldEnum = {
   templateVersion: 'templateVersion',
   clientAcceptedAt: 'clientAcceptedAt',
   providerAcceptedAt: 'providerAcceptedAt',
+  expiresAt: 'expiresAt',
   cancelledAt: 'cancelledAt',
   cancelledById: 'cancelledById',
   createdAt: 'createdAt',
@@ -420,6 +424,16 @@ export const BidScalarFieldEnum = {
 } as const
 
 export type BidScalarFieldEnum = (typeof BidScalarFieldEnum)[keyof typeof BidScalarFieldEnum]
+
+
+export const BidPriceEventScalarFieldEnum = {
+  id: 'id',
+  bidId: 'bidId',
+  price: 'price',
+  createdAt: 'createdAt'
+} as const
+
+export type BidPriceEventScalarFieldEnum = (typeof BidPriceEventScalarFieldEnum)[keyof typeof BidPriceEventScalarFieldEnum]
 
 
 export const BidAttachmentScalarFieldEnum = {
@@ -871,6 +885,14 @@ export const BidOrderByRelevanceFieldEnum = {
 } as const
 
 export type BidOrderByRelevanceFieldEnum = (typeof BidOrderByRelevanceFieldEnum)[keyof typeof BidOrderByRelevanceFieldEnum]
+
+
+export const BidPriceEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  bidId: 'bidId'
+} as const
+
+export type BidPriceEventOrderByRelevanceFieldEnum = (typeof BidPriceEventOrderByRelevanceFieldEnum)[keyof typeof BidPriceEventOrderByRelevanceFieldEnum]
 
 
 export const BidAttachmentOrderByRelevanceFieldEnum = {

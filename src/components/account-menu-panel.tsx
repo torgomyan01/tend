@@ -126,7 +126,7 @@ export function AccountMenuPanel({ label, isAdmin, onNavigate }: Props) {
           onClick={onNavigate}
           icon={<History className="size-4" />}
         >
-          Իմ առաջարկներ
+          Հերթագրված մրցույթներ
         </MenuLink>
         <MenuLink
           href={ROUTES.likedTenders}

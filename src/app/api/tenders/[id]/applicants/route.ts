@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { expireOverdueTenderContracts } from "@/lib/contract-expiry";
+import { promoteEligiblePendingBids } from "@/lib/auto-review-bid";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +19,8 @@ export async function GET(
   }
 
   const { id: tenderId } = await context.params;
+  await expireOverdueTenderContracts(tenderId);
+  await promoteEligiblePendingBids(tenderId);
 
   const tender = await prisma.tender.findFirst({
     where: { id: tenderId, clientId: session.user.id },

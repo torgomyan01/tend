@@ -117,6 +117,7 @@ async function loadTenderAdmin(id: string) {
       status: true,
       startsAt: true,
       endsAt: true,
+      auctionDurationMinutes: true,
       clientId: true,
       client: {
         select: {
@@ -160,6 +161,7 @@ export async function PATCH(
     status: tender.status,
     startsAt: tender.startsAt,
     endsAt: tender.endsAt,
+    auctionDurationMinutes: tender.auctionDurationMinutes,
   };
 
   const payload = parsed.data;

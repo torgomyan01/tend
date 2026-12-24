@@ -24,7 +24,11 @@ import {
   parseDraftWizardStep,
   tenderNumericFieldsSchema,
 } from "@/lib/tender-form-fields";
-import { notifyAdminsTenderAwaitingReview } from "@/lib/tender-review-notify-admins";
+import { afterTenderPublished, resolvePublishStatus } from "@/lib/publish-tender";
+import {
+  readAuctionScheduleFields,
+  resolveAuctionSchedule,
+} from "@/lib/auction-schedule";
 import { displayName } from "@/lib/tender-messages";
 
 export async function POST(request: Request) {
@@ -98,7 +102,10 @@ export async function POST(request: Request) {
     address: formData.get("address"),
     budgetMin: formData.get("budgetMin"),
     budgetMax: formData.get("budgetMax"),
-    durationDays: formData.get("durationDays"),
+    durationDays: formData.get("durationDays") || undefined,
+    auctionDate: formData.get("auctionDate"),
+    auctionTime: formData.get("auctionTime"),
+    auctionDurationHours: formData.get("auctionDurationHours") || undefined,
     isBlindBidding: formData.get("isBlindBidding"),
     publish: formData.get("publish"),
   });
@@ -193,8 +200,16 @@ export async function POST(request: Request) {
     }
   }
 
-  const now = new Date();
-  const endsAt = new Date(now.getTime() + data.durationDays * 24 * 60 * 60 * 1000);
+  const scheduleResult = resolveAuctionSchedule(readAuctionScheduleFields(formData), {
+    requireComplete: data.publish,
+  });
+  if (!scheduleResult.ok) {
+    return NextResponse.json({ error: scheduleResult.error }, { status: 400 });
+  }
+  const schedule = scheduleResult.schedule;
+  const publishPlan = data.publish
+    ? await resolvePublishStatus(user.id)
+    : { status: "DRAFT" as const, startsAt: null };
 
   const primary = services[0];
 
@@ -229,12 +244,17 @@ export async function POST(request: Request) {
         address: data.address || null,
         budgetMin: data.budgetMin ? data.budgetMin : null,
         budgetMax: data.budgetMax ? data.budgetMax : null,
-        status: data.publish ? "REVIEW" : "DRAFT",
-        isBlindBidding: data.isBlindBidding,
-        startsAt: null,
-        endsAt: data.publish ? endsAt : null,
+        status: data.publish ? publishPlan.status : "DRAFT",
+        isBlindBidding: true,
+        startsAt: schedule.startsAt,
+        endsAt: schedule.endsAt,
+        auctionDurationMinutes: schedule.durationMinutes,
         draftWizardStep: data.publish ? null : draftWizardStep,
-        draftDurationDays: data.publish ? null : data.durationDays,
+        draftDurationDays: data.publish
+          ? null
+          : schedule.durationMinutes
+            ? Math.max(1, Math.round(schedule.durationMinutes / 60))
+            : (data.durationDays ?? null),
         selectedServices: {
           create: services.map((entry, index) => ({
             category: entry.category,
@@ -282,24 +302,22 @@ export async function POST(request: Request) {
       },
     });
 
-    if (data.publish) {
+    if (data.publish && (publishPlan.status === "ACTIVE" || publishPlan.status === "REVIEW")) {
       const clientName =
         user.accountType === "LEGAL_ENTITY" && user.companyName?.trim()
           ? user.companyName.trim()
           : displayName({ name: user.name, email: user.email });
-      try {
-        await notifyAdminsTenderAwaitingReview({
-          tenderId,
-          tenderTitle: normalized.title,
-          category: primary.category,
-          service: primary.service,
-          city: resolvedCity,
-          clientName,
-          clientEmail: user.email,
-        });
-      } catch {
-        /* non-blocking */
-      }
+      await afterTenderPublished({
+        tenderId,
+        tenderTitle: normalized.title,
+        status: publishPlan.status,
+        publisherUserId: user.id,
+        category: primary.category,
+        service: primary.service,
+        city: resolvedCity,
+        clientName,
+        clientEmail: user.email,
+      });
     }
 
     return NextResponse.json({ tender });

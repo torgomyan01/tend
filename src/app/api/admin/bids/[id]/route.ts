@@ -66,7 +66,7 @@ export async function PATCH(
     return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
   }
 
-  if (bid.status !== "PENDING") {
+  if (bid.status !== "PENDING" && !(parsed.data.action === "REJECT" && bid.status === "SHORTLISTED")) {
     return NextResponse.json({ error: "NOT_IN_REVIEW" }, { status: 409 });
   }
 
@@ -80,6 +80,16 @@ export async function PATCH(
       },
     });
     if (isApprove) return null;
+    await tx.tenderContract.updateMany({
+      where: {
+        bidId: bid.id,
+        status: { in: ["PENDING_CLIENT", "PENDING_PROVIDER"] },
+      },
+      data: {
+        status: "CANCELLED",
+        cancelledAt: new Date(),
+      },
+    });
     return refundSingleBidAsCredit(tx, bid.id, "BID_REJECTED_BY_MODERATOR");
   });
 

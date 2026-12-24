@@ -11,6 +11,9 @@ import { createTenderConversationWithContractMessage } from "@/lib/tender-conver
 import { CONTRACT_PARTY_SELECT, toContractParty } from "@/lib/tender-contract-party";
 import { generateTenderContractText } from "@/lib/tender-contract-text";
 import { ROUTES } from "@/lib/routes";
+import { contractExpiresAt } from "@/lib/tender-risk-review";
+import { expireOverdueTenderContracts } from "@/lib/contract-expiry";
+import { auctionReviewOpen } from "@/lib/auction";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +54,8 @@ export async function POST(
       city: true,
       address: true,
       awardedBidId: true,
+      startsAt: true,
+      endsAt: true,
       client: { select: CONTRACT_PARTY_SELECT },
     },
   });
@@ -63,9 +68,15 @@ export async function POST(
     return NextResponse.json({ error: "TENDER_NOT_ACTIVE" }, { status: 409 });
   }
 
+  if (!auctionReviewOpen(tender)) {
+    return NextResponse.json({ error: "AUCTION_STILL_OPEN" }, { status: 409 });
+  }
+
   if (tender.awardedBidId) {
     return NextResponse.json({ error: "ALREADY_AWARDED" }, { status: 409 });
   }
+
+  await expireOverdueTenderContracts(tenderId);
 
   const openContract = await prisma.tenderContract.findFirst({
     where: {
@@ -110,7 +121,9 @@ export async function POST(
     data: {
       tenderId,
       bidId: bid.id,
-      status: "PENDING_CLIENT",
+      status: "PENDING_PROVIDER",
+      clientAcceptedAt: generatedAt,
+      expiresAt: contractExpiresAt(generatedAt),
       bodyText: generateTenderContractText({
         contractRef,
         generatedAt,

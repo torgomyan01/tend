@@ -31,6 +31,13 @@ import {
 } from "@/components/service-picker";
 import type { LocationPickerOption } from "@/lib/locations-data";
 import { formatDateTime } from "@/lib/format";
+import {
+  AUCTION_DURATION_PRESETS,
+  AUCTION_MAX_DURATION_HOURS,
+  AUCTION_MIN_DURATION_HOURS,
+  defaultAuctionSchedule,
+  parseYerevanDateTime,
+} from "@/lib/auction-schedule";
 import { ROUTES } from "@/lib/routes";
 import type { ServiceCategoryWithServices } from "@/lib/services-data";
 import { toastError, toastSuccess } from "@/lib/toast";
@@ -45,7 +52,9 @@ export type CreateTenderInitialDraft = {
   locationId: number | null;
   locationLabel: string;
   address: string;
-  durationDays: number;
+  auctionDate: string;
+  auctionTime: string;
+  auctionDurationHours: number;
   wizardStep: number;
   isBlindBidding: boolean;
   images: { id: string; url: string }[];
@@ -55,48 +64,37 @@ export type CreateTenderInitialDraft = {
   endsAtIso?: string | null;
 };
 
-type WizardStep =
-  | 1
-  | 2
-  | 3
-  | 4
-  | 5
-  | 6
-  | 7
-  | 8
-  | 9
-  | 10;
+type WizardStep = 1 | 2 | 3;
 
 const STEPS = [
-  { id: 1 as const, title: "Ծառայություն", description: "Ի՞նչ ծառայությա՞ն կարիք ունեք" },
+  {
+    id: 1 as const,
+    title: "Ինչ է պետք",
+    description: "Ծառայություն, վերնագիր և նկարագրություն",
+  },
   {
     id: 2 as const,
-    title: "Վերնագիր",
-    description: "Գրեք ձեր մրցույթի հայտարարման կարիքները",
+    title: "Որտեղ և նկար",
+    description: "Վայր, հասցե, լուսանկարներ և ֆայլեր",
   },
-  { id: 3 as const, title: "Նկարագրություն", description: "Առաջադրանքի մանրամասները" },
-  { id: 4 as const, title: "Նկարներ և ֆայլեր", description: "Լուսանկարներ, փաստաթղթեր" },
-  { id: 5 as const, title: "Բյուջե", description: "Գների միջակայք կամ ընտրանքային" },
   {
-    id: 6 as const,
-    title: "Գտնվելու վայրը",
-    description: "Մարզ ու բնակավայր",
+    id: 3 as const,
+    title: "Հրապարակել",
+    description: "Բյուջե, մրցույթի ժամանակացույց և վերջնական ստուգում",
   },
-  { id: 7 as const, title: "Հասցե", description: "Մանրամասն հասցե (ընտրանքային)" },
-  { id: 8 as const, title: "Մրցույթի ժամկետ", description: "Օրերի քանակ ու կույր մրցույթ" },
-  { id: 9 as const, title: "Նախադիտում", description: "Վերջին ստուգում ու հաստատում" },
-  { id: 10 as const, title: "Պատասխանատվություն", description: "Հաստատեք պայմանները" },
 ] as const;
 
-const TOTAL_STEPS = STEPS.length as 10;
+const TOTAL_STEPS = STEPS.length as 3;
 
-const DURATION_PRESETS = [
-  { value: 3, label: "3 օր" },
-  { value: 7, label: "7 օր" },
-  { value: 14, label: "14 օր" },
-  { value: 21, label: "21 օր" },
-  { value: 30, label: "30 օր" },
-];
+function mapDraftWizardStep(step: number): WizardStep {
+  if (step <= 3) {
+    return Math.min(Math.max(step, 1), 3) as WizardStep;
+  }
+  if (step <= 7) return 2;
+  return 3;
+}
+
+const DEFAULT_AUCTION = defaultAuctionSchedule();
 
 const MAX_IMAGES = 6;
 const MIN_IMAGES = 1;
@@ -186,7 +184,11 @@ export function CreateTenderForm({
   const [selectedLocationId, setSelectedLocationId] = useState<number | null>(null);
   const [selectedLocationLabel, setSelectedLocationLabel] = useState("");
   const [address, setAddress] = useState("");
-  const [durationDays, setDurationDays] = useState<number>(7);
+  const [auctionDate, setAuctionDate] = useState(DEFAULT_AUCTION.date);
+  const [auctionTime, setAuctionTime] = useState(DEFAULT_AUCTION.time);
+  const [auctionDurationHours, setAuctionDurationHours] = useState(
+    DEFAULT_AUCTION.durationHours,
+  );
   const [isBlindBidding, setIsBlindBidding] = useState(true);
 
   const [error, setError] = useState<string | null>(null);
@@ -219,10 +221,11 @@ export function CreateTenderForm({
     setSelectedLocationId(initialDraft.locationId);
     setSelectedLocationLabel(initialDraft.locationLabel);
     setAddress(initialDraft.address);
-    setDurationDays(initialDraft.durationDays);
+    setAuctionDate(initialDraft.auctionDate);
+    setAuctionTime(initialDraft.auctionTime);
+    setAuctionDurationHours(initialDraft.auctionDurationHours);
     setIsBlindBidding(initialDraft.isBlindBidding);
-    const s = Math.min(Math.max(initialDraft.wizardStep, 1), TOTAL_STEPS) as WizardStep;
-    setStep(s);
+    setStep(mapDraftWizardStep(initialDraft.wizardStep));
   }, [initialDraft]);
 
   useEffect(() => {
@@ -257,7 +260,11 @@ export function CreateTenderForm({
     const stepFiveValid = budgetValid;
     const stepSixValid = selectedLocationId !== null;
     const stepSevenValid = true;
-    const stepEightValid = durationDays >= 1 && durationDays <= 90;
+    const startAt = parseYerevanDateTime(auctionDate, auctionTime);
+    const stepEightValid =
+      Boolean(startAt) &&
+      auctionDurationHours >= AUCTION_MIN_DURATION_HOURS &&
+      auctionDurationHours <= AUCTION_MAX_DURATION_HOURS;
 
     return {
       stepOneValid,
@@ -277,49 +284,47 @@ export function CreateTenderForm({
     totalDocumentCount,
     budgetMin,
     budgetMax,
-    durationDays,
+    auctionDate,
+    auctionTime,
+    auctionDurationHours,
     selectedLocationId,
   ]);
 
   function goNext() {
     setError(null);
-    if (step === 1 && !stepValidations.stepOneValid) {
-      setError(`Ընտրեք 1–${MAX_SELECTED_SERVICES} ծառայություն։`);
-      return;
-    }
-    if (step === 2 && !stepValidations.stepTwoValid) {
-      setError(
-        `Վերնագիրը պետք է լինի առնվազն ${TITLE_MIN} և ամենաշատը ${TITLE_MAX} նիշ։`,
-      );
-      return;
-    }
-    if (step === 3 && !stepValidations.stepThreeValid) {
-      setError(
-        `Նկարագրությունը պետք է լինի առնվազն ${DESCRIPTION_MIN} և ամենաշատը ${DESCRIPTION_MAX} նիշ։`,
-      );
-      return;
-    }
-    if (step === 4 && !stepValidations.stepFourValid) {
-      if (totalImageCount < MIN_IMAGES) {
-        setError(`Ավելացրեք առնվազն ${MIN_IMAGES} լուսանկար։`);
-      } else if (totalDocumentCount > MAX_DOCUMENTS) {
-        setError(`Փաստաթղթեր՝ ամենաշատը ${MAX_DOCUMENTS} ֆայլ։`);
-      } else {
-        setError("Ստուգեք նկարներն ու ֆայլերը։");
+    if (step === 1) {
+      if (!stepValidations.stepOneValid) {
+        setError(`Ընտրեք 1–${MAX_SELECTED_SERVICES} ծառայություն։`);
+        return;
       }
-      return;
+      if (!stepValidations.stepTwoValid) {
+        setError(
+          `Վերնագիրը պետք է լինի առնվազն ${TITLE_MIN} և ամենաշատը ${TITLE_MAX} նիշ։`,
+        );
+        return;
+      }
+      if (!stepValidations.stepThreeValid) {
+        setError(
+          `Նկարագրությունը պետք է լինի առնվազն ${DESCRIPTION_MIN} և ամենաշատը ${DESCRIPTION_MAX} նիշ։`,
+        );
+        return;
+      }
     }
-    if (step === 5 && !stepValidations.stepFiveValid) {
-      setError("Ստուգեք բյուջեի դաշտերը (դրական թվեր, նվազագույնը ≤ առավելագույնը)։");
-      return;
-    }
-    if (step === 6 && !stepValidations.stepSixValid) {
-      setError("Ընտրեք բնակավայրը (մարզ և քաղաք/գյուղ)։");
-      return;
-    }
-    if (step === 8 && !stepValidations.stepEightValid) {
-      setError("Ստուգեք մրցույթի ժամկետը (1–90 օր)։");
-      return;
+    if (step === 2) {
+      if (!stepValidations.stepSixValid) {
+        setError("Ընտրեք բնակավայրը (մարզ և քաղաք/գյուղ)։");
+        return;
+      }
+      if (!stepValidations.stepFourValid) {
+        if (totalImageCount < MIN_IMAGES) {
+          setError(`Ավելացրեք առնվազն ${MIN_IMAGES} լուսանկար։`);
+        } else if (totalDocumentCount > MAX_DOCUMENTS) {
+          setError(`Փաստաթղթեր՝ ամենաշատը ${MAX_DOCUMENTS} ֆայլ։`);
+        } else {
+          setError("Ստուգեք նկարներն ու ֆայլերը։");
+        }
+        return;
+      }
     }
     if (step < TOTAL_STEPS) {
       setStep((current) => (current + 1) as WizardStep);
@@ -520,8 +525,10 @@ export function CreateTenderForm({
       if (budgetMax.trim()) {
         formData.append("budgetMax", budgetMax.replace(/\s/g, ""));
       }
-      formData.append("durationDays", String(durationDays));
-      formData.append("isBlindBidding", String(isBlindBidding));
+      formData.append("auctionDate", auctionDate);
+      formData.append("auctionTime", auctionTime);
+      formData.append("auctionDurationHours", String(auctionDurationHours));
+      formData.append("isBlindBidding", "true");
       formData.append("publish", String(mode === "publish"));
       formData.append("draftWizardStep", String(step));
       pendingImages.forEach((image) => {
@@ -540,7 +547,9 @@ export function CreateTenderForm({
       address,
       budgetMin,
       budgetMax,
-      durationDays,
+      auctionDate,
+      auctionTime,
+      auctionDurationHours,
       isBlindBidding,
       step,
       pendingImages,
@@ -631,7 +640,9 @@ export function CreateTenderForm({
     budgetMax,
     selectedLocationId,
     address,
-    durationDays,
+    auctionDate,
+    auctionTime,
+    auctionDurationHours,
     isBlindBidding,
     step,
     draftTenderId,
@@ -644,28 +655,17 @@ export function CreateTenderForm({
   ]);
 
   function firstIncompletePublishStep(): WizardStep {
-    if (!stepValidations.stepOneValid) {
+    if (
+      !stepValidations.stepOneValid ||
+      !stepValidations.stepTwoValid ||
+      !stepValidations.stepThreeValid
+    ) {
       return 1;
     }
-    if (!stepValidations.stepTwoValid) {
+    if (!stepValidations.stepFourValid || !stepValidations.stepSixValid) {
       return 2;
     }
-    if (!stepValidations.stepThreeValid) {
-      return 3;
-    }
-    if (!stepValidations.stepFourValid) {
-      return 4;
-    }
-    if (!stepValidations.stepFiveValid) {
-      return 5;
-    }
-    if (!stepValidations.stepSixValid) {
-      return 6;
-    }
-    if (!stepValidations.stepEightValid) {
-      return 8;
-    }
-    return 1;
+    return 3;
   }
 
   async function handleSubmit(mode: "publish" | "draft") {
@@ -682,22 +682,26 @@ export function CreateTenderForm({
       const jump = firstIncompletePublishStep();
       const msg =
         jump === 1
-          ? "Լրացրեք ծառայությունները։"
+          ? "Լրացրեք ծառայությունը, վերնագիրը և նկարագրությունը։"
           : jump === 2
-            ? "Լրացրեք վերնագիրը։"
-            : jump === 3
-              ? "Լրացրեք նկարագրությունը։"
-              : jump === 4
-                ? "Ավելացրեք նկարները և փաստաթղթերը։"
-                : jump === 5
-                  ? "Ստուգեք բյուջեն։"
-                  : jump === 6
-                    ? "Ընտրեք բնակավայրը։"
-                    : "Ստուգեք մրցույթի ժամկետը։";
+            ? "Ընտրեք վայրը և ավելացրեք նկար։"
+            : "Ստուգեք բյուջեն և մրցույթի մեկնարկի ժամանակացույցը։";
       setError(msg);
       toastError("Թերի տվյալներ", msg);
       setStep(jump);
       return;
+    }
+
+    if (mode === "publish" && liveTenderStatus !== "ACTIVE") {
+      const startAt = parseYerevanDateTime(auctionDate, auctionTime);
+      if (!startAt || startAt.getTime() < Date.now() + 10 * 60 * 1000) {
+        const msg =
+          "Մրցույթի մեկնարկը պետք է լինի առնվազն 10 րոպե հետո՝ Հայաստանի ժամանակով։";
+        setError(msg);
+        toastError("Սխալ ժամանակացույց", msg);
+        setStep(3);
+        return;
+      }
     }
 
     setIsSubmitting(true);
@@ -764,7 +768,9 @@ export function CreateTenderForm({
         }
         toastSuccess(
           "Մրցույթը թարմացվեց",
-          "Փոփոխությունները ուղարկվել են մոդերացիայի (կամ մնում են հերթում)։",
+          payload.tender.status === "ACTIVE"
+            ? "Մրցույթը հրապարակված է և արդեն երևում է հարթակում։"
+            : "Մրցույթը ուղարկվել է ստուգման։",
         );
         router.push(ROUTES.account);
         router.refresh();
@@ -774,7 +780,9 @@ export function CreateTenderForm({
       toastSuccess(
         mode === "publish" ? "Մրցույթը հրապարակվեց" : "Սևագիրը պահպանվեց",
         mode === "publish"
-          ? "Մրցույթը ուղարկվեց մոդերացիայի։ Հաստատումից հետո կհայտնվի հարթակում։"
+          ? payload.tender.status === "ACTIVE"
+            ? "Մրցույթը հրապարակված է և արդեն երևում է հարթակում։"
+            : "Մրցույթը ուղարկվեց ստուգման։ Հաստատումից հետո կհայտնվի հարթակում։"
           : "Կարող եք շարունակել խմբագրումը «Իմ մրցույթներ» բաժնում։",
       );
       router.push(ROUTES.account);
@@ -813,168 +821,170 @@ export function CreateTenderForm({
           <article className="relative rounded-3xl border border-slate-200/70 bg-white p-6 shadow-[0_24px_60px_-32px_rgba(15,23,42,0.18)] sm:rounded-4xl sm:p-8 lg:p-10">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-transparent via-amber-400 to-transparent" />
 
-            <div className="relative space-y-1">
+            <div className="relative space-y-8">
               {step === 1 ? (
-                <StepServicesOnly
-                  categories={categories}
-                  services={services}
-                  onServicesChange={setServices}
-                />
+                <>
+                  <StepServicesOnly
+                    categories={categories}
+                    services={services}
+                    onServicesChange={setServices}
+                  />
+                  <StepTitleOnly services={services} title={title} onTitleChange={setTitle} />
+                  <StepDescriptionOnly
+                    services={services}
+                    tenderTitle={title}
+                    description={description}
+                    onDescriptionChange={setDescription}
+                  />
+                </>
               ) : null}
 
               {step === 2 ? (
-                <StepTitleOnly services={services} title={title} onTitleChange={setTitle} />
+                <>
+                  <StepThree
+                    slice={6}
+                    budgetMin={budgetMin}
+                    budgetMax={budgetMax}
+                    onBudgetMinChange={setBudgetMin}
+                    onBudgetMaxChange={setBudgetMax}
+                    locationOptions={locationOptions}
+                    selectedLocationId={selectedLocationId}
+                    selectedLocationLabel={selectedLocationLabel}
+                    onLocationChange={(id, label) => {
+                      setSelectedLocationId(id);
+                      setSelectedLocationLabel(label);
+                    }}
+                    address={address}
+                    onAddressChange={setAddress}
+                    auctionDate={auctionDate}
+                    auctionTime={auctionTime}
+                    auctionDurationHours={auctionDurationHours}
+                    onAuctionDateChange={setAuctionDate}
+                    onAuctionTimeChange={setAuctionTime}
+                    onAuctionDurationHoursChange={setAuctionDurationHours}
+                    isBlindBidding={isBlindBidding}
+                    onBlindBiddingChange={setIsBlindBidding}
+                  />
+                  <StepThree
+                    slice={7}
+                    budgetMin={budgetMin}
+                    budgetMax={budgetMax}
+                    onBudgetMinChange={setBudgetMin}
+                    onBudgetMaxChange={setBudgetMax}
+                    locationOptions={locationOptions}
+                    selectedLocationId={selectedLocationId}
+                    selectedLocationLabel={selectedLocationLabel}
+                    onLocationChange={(id, label) => {
+                      setSelectedLocationId(id);
+                      setSelectedLocationLabel(label);
+                    }}
+                    address={address}
+                    onAddressChange={setAddress}
+                    auctionDate={auctionDate}
+                    auctionTime={auctionTime}
+                    auctionDurationHours={auctionDurationHours}
+                    onAuctionDateChange={setAuctionDate}
+                    onAuctionTimeChange={setAuctionTime}
+                    onAuctionDurationHoursChange={setAuctionDurationHours}
+                    isBlindBidding={isBlindBidding}
+                    onBlindBiddingChange={setIsBlindBidding}
+                  />
+                  <StepMediaOnly
+                    remoteImages={remoteImages}
+                    pendingImages={pendingImages}
+                    remoteDocuments={remoteDocuments}
+                    pendingDocuments={pendingDocuments}
+                    totalImageCount={totalImageCount}
+                    totalDocumentCount={totalDocumentCount}
+                    onAddFiles={handleAddFiles}
+                    onRemovePendingImage={handleRemovePendingImage}
+                    onRemoveRemoteImage={handleRemoveRemoteImage}
+                    onAddDocuments={handleAddDocuments}
+                    onRemovePendingDocument={handleRemovePendingDocument}
+                    onRemoveRemoteDocument={handleRemoveRemoteDocument}
+                    fileInputRef={fileInputRef}
+                    documentInputRef={documentInputRef}
+                  />
+                </>
               ) : null}
 
               {step === 3 ? (
-                <StepDescriptionOnly
-                  services={services}
-                  tenderTitle={title}
-                  description={description}
-                  onDescriptionChange={setDescription}
-                />
-              ) : null}
-
-              {step === 4 ? (
-                <StepMediaOnly
-                  remoteImages={remoteImages}
-                  pendingImages={pendingImages}
-                  remoteDocuments={remoteDocuments}
-                  pendingDocuments={pendingDocuments}
-                  totalImageCount={totalImageCount}
-                  totalDocumentCount={totalDocumentCount}
-                  onAddFiles={handleAddFiles}
-                  onRemovePendingImage={handleRemovePendingImage}
-                  onRemoveRemoteImage={handleRemoveRemoteImage}
-                  onAddDocuments={handleAddDocuments}
-                  onRemovePendingDocument={handleRemovePendingDocument}
-                  onRemoveRemoteDocument={handleRemoveRemoteDocument}
-                  fileInputRef={fileInputRef}
-                  documentInputRef={documentInputRef}
-                />
-              ) : null}
-
-              {step === 5 ? (
-                <StepThree
-                  slice={5}
-                  budgetMin={budgetMin}
-                  budgetMax={budgetMax}
-                  onBudgetMinChange={setBudgetMin}
-                  onBudgetMaxChange={setBudgetMax}
-                  locationOptions={locationOptions}
-                  selectedLocationId={selectedLocationId}
-                  selectedLocationLabel={selectedLocationLabel}
-                  onLocationChange={(id, label) => {
-                    setSelectedLocationId(id);
-                    setSelectedLocationLabel(label);
-                  }}
-                  address={address}
-                  onAddressChange={setAddress}
-                  durationDays={durationDays}
-                  onDurationChange={setDurationDays}
-                  isBlindBidding={isBlindBidding}
-                  onBlindBiddingChange={setIsBlindBidding}
-                />
-              ) : null}
-
-              {step === 6 ? (
-                <StepThree
-                  slice={6}
-                  budgetMin={budgetMin}
-                  budgetMax={budgetMax}
-                  onBudgetMinChange={setBudgetMin}
-                  onBudgetMaxChange={setBudgetMax}
-                  locationOptions={locationOptions}
-                  selectedLocationId={selectedLocationId}
-                  selectedLocationLabel={selectedLocationLabel}
-                  onLocationChange={(id, label) => {
-                    setSelectedLocationId(id);
-                    setSelectedLocationLabel(label);
-                  }}
-                  address={address}
-                  onAddressChange={setAddress}
-                  durationDays={durationDays}
-                  onDurationChange={setDurationDays}
-                  isBlindBidding={isBlindBidding}
-                  onBlindBiddingChange={setIsBlindBidding}
-                />
-              ) : null}
-
-              {step === 7 ? (
-                <StepThree
-                  slice={7}
-                  budgetMin={budgetMin}
-                  budgetMax={budgetMax}
-                  onBudgetMinChange={setBudgetMin}
-                  onBudgetMaxChange={setBudgetMax}
-                  locationOptions={locationOptions}
-                  selectedLocationId={selectedLocationId}
-                  selectedLocationLabel={selectedLocationLabel}
-                  onLocationChange={(id, label) => {
-                    setSelectedLocationId(id);
-                    setSelectedLocationLabel(label);
-                  }}
-                  address={address}
-                  onAddressChange={setAddress}
-                  durationDays={durationDays}
-                  onDurationChange={setDurationDays}
-                  isBlindBidding={isBlindBidding}
-                  onBlindBiddingChange={setIsBlindBidding}
-                />
-              ) : null}
-
-              {step === 8 ? (
-                <StepThree
-                  slice={8}
-                  budgetMin={budgetMin}
-                  budgetMax={budgetMax}
-                  onBudgetMinChange={setBudgetMin}
-                  onBudgetMaxChange={setBudgetMax}
-                  locationOptions={locationOptions}
-                  selectedLocationId={selectedLocationId}
-                  selectedLocationLabel={selectedLocationLabel}
-                  onLocationChange={(id, label) => {
-                    setSelectedLocationId(id);
-                    setSelectedLocationLabel(label);
-                  }}
-                  address={address}
-                  onAddressChange={setAddress}
-                  durationDays={durationDays}
-                  onDurationChange={setDurationDays}
-                  isBlindBidding={isBlindBidding}
-                  onBlindBiddingChange={setIsBlindBidding}
-                  deadlineReadOnly={liveTenderStatus === "ACTIVE"}
-                  deadlineReadOnlyHint={
-                    liveTenderStatus === "ACTIVE"
-                      ? initialDraft?.endsAtIso
-                        ? `Գործող վերջնաժամկետ՝ ${formatDateTime(initialDraft.endsAtIso)}։ Ակտիվ մրցույթում ժամկետը չի փոխվում խմբագրմամբ։`
-                        : "Ակտիվ մրցույթում մրցույթի տևողությունը չի փոխվում խմբագրմամբ։"
-                      : null
-                  }
-                />
-              ) : null}
-
-              {step === 9 ? (
-                <StepFour
-                  services={services}
-                  title={title}
-                  description={description}
-                  remoteImages={remoteImages}
-                  pendingImages={pendingImages}
-                  remoteDocuments={remoteDocuments}
-                  pendingDocuments={pendingDocuments}
-                  budgetMin={budgetMin}
-                  budgetMax={budgetMax}
-                  selectedLocationLabel={selectedLocationLabel}
-                  address={address}
-                  durationDays={durationDays}
-                  isBlindBidding={isBlindBidding}
-                  onJumpToStep={(target) => setStep(target as WizardStep)}
-                />
-              ) : null}
-
-              {step === 10 ? (
-                <StepTen agreed={agreedToTerms} onAgreedChange={setAgreedToTerms} />
+                <>
+                  <StepThree
+                    slice={5}
+                    budgetMin={budgetMin}
+                    budgetMax={budgetMax}
+                    onBudgetMinChange={setBudgetMin}
+                    onBudgetMaxChange={setBudgetMax}
+                    locationOptions={locationOptions}
+                    selectedLocationId={selectedLocationId}
+                    selectedLocationLabel={selectedLocationLabel}
+                    onLocationChange={(id, label) => {
+                      setSelectedLocationId(id);
+                      setSelectedLocationLabel(label);
+                    }}
+                    address={address}
+                    onAddressChange={setAddress}
+                    auctionDate={auctionDate}
+                    auctionTime={auctionTime}
+                    auctionDurationHours={auctionDurationHours}
+                    onAuctionDateChange={setAuctionDate}
+                    onAuctionTimeChange={setAuctionTime}
+                    onAuctionDurationHoursChange={setAuctionDurationHours}
+                    isBlindBidding={isBlindBidding}
+                    onBlindBiddingChange={setIsBlindBidding}
+                  />
+                  <StepThree
+                    slice={8}
+                    budgetMin={budgetMin}
+                    budgetMax={budgetMax}
+                    onBudgetMinChange={setBudgetMin}
+                    onBudgetMaxChange={setBudgetMax}
+                    locationOptions={locationOptions}
+                    selectedLocationId={selectedLocationId}
+                    selectedLocationLabel={selectedLocationLabel}
+                    onLocationChange={(id, label) => {
+                      setSelectedLocationId(id);
+                      setSelectedLocationLabel(label);
+                    }}
+                    address={address}
+                    onAddressChange={setAddress}
+                    auctionDate={auctionDate}
+                    auctionTime={auctionTime}
+                    auctionDurationHours={auctionDurationHours}
+                    onAuctionDateChange={setAuctionDate}
+                    onAuctionTimeChange={setAuctionTime}
+                    onAuctionDurationHoursChange={setAuctionDurationHours}
+                    isBlindBidding={isBlindBidding}
+                    onBlindBiddingChange={setIsBlindBidding}
+                    deadlineReadOnly={liveTenderStatus === "ACTIVE"}
+                    deadlineReadOnlyHint={
+                      liveTenderStatus === "ACTIVE"
+                        ? initialDraft?.endsAtIso
+                          ? `Գործող վերջնաժամկետ՝ ${formatDateTime(initialDraft.endsAtIso)}։ Ակտիվ մրցույթում ժամկետը չի փոխվում խմբագրմամբ։`
+                          : "Ակտիվ մրցույթում մրցույթի տևողությունը չի փոխվում խմբագրմամբ։"
+                        : null
+                    }
+                  />
+                  <StepFour
+                    services={services}
+                    title={title}
+                    description={description}
+                    remoteImages={remoteImages}
+                    pendingImages={pendingImages}
+                    remoteDocuments={remoteDocuments}
+                    pendingDocuments={pendingDocuments}
+                    budgetMin={budgetMin}
+                    budgetMax={budgetMax}
+                    selectedLocationLabel={selectedLocationLabel}
+                    address={address}
+                    auctionDate={auctionDate}
+                    auctionTime={auctionTime}
+                    auctionDurationHours={auctionDurationHours}
+                    onJumpToStep={(target) => setStep(target)}
+                  />
+                  <StepTen agreed={agreedToTerms} onAgreedChange={setAgreedToTerms} />
+                </>
               ) : null}
             </div>
 
@@ -1140,6 +1150,15 @@ function mapErrorMessage(code: string): string {
       return "Շարունակելու համար լրացրեք ընկերության տվյալները հաշվի կարգավորումներում։";
     case "VALIDATION_FAILED":
       return "Տվյալները թերի կամ սխալ են։";
+    case "AUCTION_START_REQUIRED":
+    case "INVALID_AUCTION_START":
+      return "Նշեք մրցույթի մեկնարկի օրը և ժամը։";
+    case "INVALID_AUCTION_DURATION":
+      return "Մրցույթի տևողությունը պետք է լինի 1–48 ժամ։";
+    case "AUCTION_START_TOO_SOON":
+      return "Մրցույթի մեկնարկը պետք է լինի առնվազն 10 րոպե հետո։";
+    case "AUCTION_START_TOO_FAR":
+      return "Մրցույթի մեկնարկը չի կարող լինել 90 օրից ուշ։";
     case "INVALID_SERVICES":
       return `Ստուգեք ընտրված ծառայությունները (1–${MAX_SELECTED_SERVICES}, առանց կրկնության)։`;
     case "DUPLICATE_SERVICE":
@@ -1712,8 +1731,12 @@ function StepThree({
   onLocationChange,
   address,
   onAddressChange,
-  durationDays,
-  onDurationChange,
+  auctionDate,
+  auctionTime,
+  auctionDurationHours,
+  onAuctionDateChange,
+  onAuctionTimeChange,
+  onAuctionDurationHoursChange,
   isBlindBidding,
   onBlindBiddingChange,
   deadlineReadOnly = false,
@@ -1730,14 +1753,24 @@ function StepThree({
   onLocationChange: (id: number | null, label: string) => void;
   address: string;
   onAddressChange: (value: string) => void;
-  durationDays: number;
-  onDurationChange: (value: number) => void;
+  auctionDate: string;
+  auctionTime: string;
+  auctionDurationHours: number;
+  onAuctionDateChange: (value: string) => void;
+  onAuctionTimeChange: (value: string) => void;
+  onAuctionDurationHoursChange: (value: number) => void;
   isBlindBidding: boolean;
   onBlindBiddingChange: (value: boolean) => void;
   deadlineReadOnly?: boolean;
   deadlineReadOnlyHint?: string | null;
 }) {
-  const meta = STEPS[slice - 1];
+  const sliceMeta = {
+    5: { title: "Բյուջե", description: "Գների միջակայք կամ ընտրանքային" },
+    6: { title: "Գտնվելու վայրը", description: "Մարզ ու բնակավայր" },
+    7: { title: "Հասցե", description: "Մանրամասն հասցե (ընտրանքային)" },
+    8: { title: "Մրցույթի ժամանակացույց", description: "Մեկնարկի օր, ժամ և տևողություն" },
+  } as const;
+  const meta = sliceMeta[slice];
 
   return (
     <div className="space-y-8">
@@ -1835,17 +1868,45 @@ function StepThree({
               <div className="flex items-center gap-2">
                 <CalendarDays className="size-5 shrink-0 text-slate-500" />
                 <h3 className="text-xs font-black uppercase tracking-[0.16em] text-slate-500 sm:text-[0.78rem]">
-                  Ստանդարտ ժամկետներ
+                  Մեկնարկ և տևողություն
                 </h3>
               </div>
+              <p className="text-sm font-medium leading-relaxed text-slate-600">
+                Ժամերը Հայաստանի ժամանակով են։ Մասնակիցները կարող են նախապես
+                հերթագրվել և սպասել մրցույթի օրվան։
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="space-y-2">
+                  <span className="text-xs font-black uppercase tracking-[0.12em] text-slate-500">
+                    Մրցույթի օր
+                  </span>
+                  <input
+                    type="date"
+                    value={auctionDate}
+                    onChange={(event) => onAuctionDateChange(event.target.value)}
+                    className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-base font-black text-slate-900 outline-none transition focus:border-slate-900"
+                  />
+                </label>
+                <label className="space-y-2">
+                  <span className="text-xs font-black uppercase tracking-[0.12em] text-slate-500">
+                    Մեկնարկի ժամ
+                  </span>
+                  <input
+                    type="time"
+                    value={auctionTime}
+                    onChange={(event) => onAuctionTimeChange(event.target.value)}
+                    className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-base font-black text-slate-900 outline-none transition focus:border-slate-900"
+                  />
+                </label>
+              </div>
               <div className="flex flex-wrap gap-2">
-                {DURATION_PRESETS.map((preset) => {
-                  const isActive = preset.value === durationDays;
+                {AUCTION_DURATION_PRESETS.map((preset) => {
+                  const isActive = preset.value === auctionDurationHours;
                   return (
                     <button
                       type="button"
                       key={preset.value}
-                      onClick={() => onDurationChange(preset.value)}
+                      onClick={() => onAuctionDurationHoursChange(preset.value)}
                       className={`rounded-full px-4 py-2 text-sm font-black transition sm:px-5 sm:py-2.5 sm:text-base ${
                         isActive
                           ? "bg-slate-950 text-white shadow-md"
@@ -1859,59 +1920,52 @@ function StepThree({
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <label
-                  htmlFor="custom-days"
+                  htmlFor="custom-hours"
                   className="text-xs font-black uppercase tracking-[0.12em] text-slate-500"
                 >
-                  Կամ օրերի քանակ
+                  Կամ ժամերի քանակ
                 </label>
                 <input
-                  id="custom-days"
+                  id="custom-hours"
                   type="number"
-                  min={1}
-                  max={90}
-                  value={durationDays}
+                  min={AUCTION_MIN_DURATION_HOURS}
+                  max={AUCTION_MAX_DURATION_HOURS}
+                  value={auctionDurationHours}
                   onChange={(event) => {
                     const next = Number(event.target.value);
                     if (Number.isFinite(next)) {
-                      onDurationChange(Math.min(Math.max(next, 1), 90));
+                      onAuctionDurationHoursChange(
+                        Math.min(
+                          Math.max(next, AUCTION_MIN_DURATION_HOURS),
+                          AUCTION_MAX_DURATION_HOURS,
+                        ),
+                      );
                     }
                   }}
-                  className="w-24 rounded-2xl border-2 border-slate-200 bg-white px-3 py-2.5 text-base font-black text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-slate-900 focus-visible:border-slate-900 focus-visible:shadow-[0_0_0_4px_rgba(251,191,36,0.18)] sm:w-28 sm:px-4 sm:py-3"
+                  className="w-24 rounded-2xl border-2 border-slate-200 bg-white px-3 py-2.5 text-base font-black text-slate-900 outline-none transition focus:border-slate-900 sm:w-28 sm:px-4 sm:py-3"
                 />
-                <span className="text-sm font-bold text-slate-500 sm:text-base">օր (1–90)</span>
+                <span className="text-sm font-bold text-slate-500 sm:text-base">
+                  ժամ (1–48)
+                </span>
               </div>
             </section>
           )}
 
           <section className="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200 sm:rounded-3xl sm:p-6">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-              <div className="flex gap-4">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-slate-950 text-white">
-                  <EyeOff className="size-6" />
-                </span>
-                <div>
-                  <h3 className="text-base font-black text-slate-950 sm:text-lg">Կույր մրցույթ</h3>
-                  <p className="mt-2 max-w-xl text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
-                    Մասնագետները չեն տեսնում միմյանց առաջարկները։ Արդար մրցակցություն ու
-                    ավելի լավ գներ ձեզ համար։
-                  </p>
-                </div>
+            <div className="flex gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-slate-950 text-white">
+                <EyeOff className="size-6" />
+              </span>
+              <div>
+                <h3 className="text-base font-black text-slate-950 sm:text-lg">
+                  Ինչ են տեսնում մասնակիցները
+                </h3>
+                <p className="mt-2 max-w-xl text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
+                  Մրցույթի ընթացքում երևում է միայն ընթացիկ նվազագույն գինը։
+                  Նամակները, ժամկետներն ու ֆայլերը պատվիրատուն կարդում է խաղից հետո։
+                  Հաղթողին ընտրում է պատվիրատուն, ոչ թե ավտոմատ ամենաէժան առաջարկը։
+                </p>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isBlindBidding}
-                onClick={() => onBlindBiddingChange(!isBlindBidding)}
-                className={`relative inline-flex h-9 w-[3.35rem] shrink-0 items-center self-start rounded-full transition sm:self-center ${
-                  isBlindBidding ? "bg-emerald-500" : "bg-slate-300"
-                }`}
-              >
-                <span
-                  className={`inline-block size-[1.55rem] transform rounded-full bg-white shadow transition ${
-                    isBlindBidding ? "translate-x-[1.46rem]" : "translate-x-1"
-                  }`}
-                />
-              </button>
             </div>
           </section>
         </>
@@ -1920,7 +1974,7 @@ function StepThree({
   );
 }
 
-type JumpableWizardStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+type JumpableWizardStep = 1 | 2 | 3;
 
 function StepFour({
   services,
@@ -1934,8 +1988,9 @@ function StepFour({
   budgetMax,
   selectedLocationLabel,
   address,
-  durationDays,
-  isBlindBidding,
+  auctionDate,
+  auctionTime,
+  auctionDurationHours,
   onJumpToStep,
 }: {
   services: ServiceSelection[];
@@ -1949,8 +2004,9 @@ function StepFour({
   budgetMax: string;
   selectedLocationLabel: string;
   address: string;
-  durationDays: number;
-  isBlindBidding: boolean;
+  auctionDate: string;
+  auctionTime: string;
+  auctionDurationHours: number;
   onJumpToStep: (step: JumpableWizardStep) => void;
 }) {
   return (
@@ -1959,7 +2015,7 @@ function StepFour({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-700 sm:text-[0.78rem]">
-              Քայլ 9՝ նախադիտում
+              Քայլ 3՝ նախադիտում
             </p>
             <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
               Նախադիտում և հաստատում
@@ -2001,17 +2057,17 @@ function StepFour({
         )}
       </ReviewSection>
 
-      <ReviewSection title="Վերնագիր" onEdit={() => onJumpToStep(2)}>
+      <ReviewSection title="Վերնագիր" onEdit={() => onJumpToStep(1)}>
         <p className="text-base font-black leading-snug text-slate-950 sm:text-lg">{title || "—"}</p>
       </ReviewSection>
 
-      <ReviewSection title="Նկարագրություն" onEdit={() => onJumpToStep(3)}>
+      <ReviewSection title="Նկարագրություն" onEdit={() => onJumpToStep(1)}>
         <p className="whitespace-pre-line text-sm font-medium leading-relaxed text-slate-700 sm:text-base">
           {description || "—"}
         </p>
       </ReviewSection>
 
-      <ReviewSection title="Նկարներ և փաստաթղթեր" onEdit={() => onJumpToStep(4)}>
+      <ReviewSection title="Նկարներ և փաստաթղթեր" onEdit={() => onJumpToStep(2)}>
         {remoteImages.length + pendingImages.length > 0 ? (
           <div className="mt-1 grid grid-cols-3 gap-2 sm:grid-cols-6">
             {remoteImages.map((image) => (
@@ -2078,7 +2134,7 @@ function StepFour({
         ) : null}
       </ReviewSection>
 
-      <ReviewSection title="Բյուջե" onEdit={() => onJumpToStep(5)}>
+      <ReviewSection title="Բյուջե" onEdit={() => onJumpToStep(3)}>
         <p className="text-base font-black text-slate-900 sm:text-lg">
           {budgetMin || budgetMax
             ? `${budgetMin ? formatBudget(budgetMin) : "չնշված"} – ${
@@ -2088,23 +2144,23 @@ function StepFour({
         </p>
       </ReviewSection>
 
-      <ReviewSection title="Գտնվելու վայրը" onEdit={() => onJumpToStep(6)}>
+      <ReviewSection title="Գտնվելու վայրը" onEdit={() => onJumpToStep(2)}>
         <p className="text-base font-black text-slate-900 sm:text-lg">{selectedLocationLabel || "—"}</p>
       </ReviewSection>
 
-      <ReviewSection title="Հասցե" onEdit={() => onJumpToStep(7)}>
+      <ReviewSection title="Հասցե" onEdit={() => onJumpToStep(2)}>
         <p className="text-base font-medium text-slate-800">{address || "չնշված"}</p>
       </ReviewSection>
 
-      <ReviewSection title="Մրցույթի ժամկետ ու կույր մրցույթ" onEdit={() => onJumpToStep(8)}>
+      <ReviewSection title="Մրցույթի ժամանակացույց" onEdit={() => onJumpToStep(3)}>
         <ul className="space-y-2 text-sm font-medium text-slate-800 sm:text-base">
           <li>
-            <span className="text-slate-500">Ժամանակահատված․ </span>
-            {durationDays} օր
+            <span className="text-slate-500">Մեկնարկ․ </span>
+            {auctionDate} · {auctionTime}
           </li>
           <li>
-            <span className="text-slate-500">Կույր մրցույթ․ </span>
-            {isBlindBidding ? "Միացված" : "Անջատված"}
+            <span className="text-slate-500">Տևողություն․ </span>
+            {auctionDurationHours} ժամ
           </li>
         </ul>
       </ReviewSection>
@@ -2253,64 +2309,19 @@ function SidebarTips({ step }: { step: number }) {
     1: [
       {
         title: "Մի քանի կապված ծառայություն",
-        body: `Օր.՝ ներկում ներսում ու տաքահատակ — ընտրեք մինչև ${MAX_SELECTED_SERVICES} կապված մասնագիտություն՝ մեկ պատվիրում փաթեթավորելու համար։`,
+        body: `Ընտրեք մինչև ${MAX_SELECTED_SERVICES} կապված մասնագիտություն, հետո գրեք վերնագիր և առնվազն ${DESCRIPTION_MIN} նիշ նկարագրություն։`,
       },
     ],
     2: [
       {
-        title: "Տեքստը՝ պատվիրատուի կարիք",
-        body: 'Գրեք պատվիրատուի օրինակի նման — ինչ աշխատանք պետք է, ոչ թե «եմ անում»: AI կառաջարկի լրացման տարբերակ։',
+        title: "Վայր և առնվազն մեկ նկար",
+        body: "Բնակավայրն ընտրեք ցանկից և ավելացրեք իրական լուսանկար։ Հասցեն և փաստաթղթերը կարող եք թողնել ընտրովի։",
       },
     ],
     3: [
       {
-        title: `Առնվազն ${DESCRIPTION_MIN} նիշ նկարագրություն`,
-        body: "Ինչը, որտեղ, նյութ, ժամկետ, ընդունելի երկիր — մանրամասները նվազեցնում են շփոթությունն ու սխալ առաջարկները։ Նկարագիրը կարող եք այստեղ գեներացնել AI ուղումով։",
-      },
-    ],
-    4: [
-      {
-        title: "Լուսանկարները պարտադիր",
-        body: `Ավելացրեք առնվազն ${MIN_IMAGES} իրական օբյեկտից կամ աշխատանքի նշված կետից նկար։ Փաստաթղթերը կցեք ընտրանքաբար։`,
-      },
-    ],
-    5: [
-      {
-        title: "Բյուջեն կարող եք անընդհատ թողնել դատարկ",
-        body: "Բյուջեն կարող եք թողնել դատարկ. Նվազագույնը և առավելագույնը նշելը՝ առաջարկները զտելու հարմար միջոց է:",
-      },
-    ],
-    6: [
-      {
-        title: "Բնակավայրն ընտրեք ցանկից",
-        body: "Որոնեք գյուղ/քաղաք/մարզ՝ նույն հասցեների բազայի հիման վրա։ Դա օգնում է մասնագետներին իրական ժամանակներ և տրանսպորտ հաշվել։",
-      },
-    ],
-    7: [
-      {
-        title: "Յուրաքանչյուր մանրամասն հասցե",
-        body: 'Օրինակ՝ «Աբովյան 12/2 մուտք Բ, 4‑րդ հարկ»: Եթե գաղտնի է կամ փոխվելու է՝ նշեք իրավիճակը ընդհանուր ձևով:',
-      },
-    ],
-    8: [
-      {
-        title: "Քանի՞ օր հավաքել առաջարկներ",
-        body: "Ընտրեք 3–30 օրվա նախասահմանների միջև կամ այլ թիվ՝ 1‑ից մինչև 90։ Կարճ կամ փոքր իրավիճում հաճախ 7 օրն է պատասխանման դերում։ ",
-      },
-      {
-        title: "Կույր մրցույթ",
-        body: "Միացված վիճակում մասնագետները չեն տեսնում իրար գները՝ ավելի արդար մրցակցություն ընդհանուր։",
-      },
-    ],
-    9: [
-      {
-        title: "Ամփոփումից առաջ",
-        body: "Օգտվեք «Խմբագրել» կոճակներով ամփոփման բացթողումները շտկելու, կամ «Հետ գնալ»՝ նախորդ քայլեր վերադառնալու համար։",
-      },
-      {
-        title: "Ավտոմատ սևագրի պահպանում",
-        body:
-          "Առնվազն մեկ ծառայություն ընտրելուց հետո տվյալները որոշակի դադարից հետո պահպանվում են սերվերի սևագրում։ Զննարկչի հասցեի տողում հայտնվում է /tenders/new?draft=id հատված՝ նույն սևագրին հետ շարունակելու համար։ ",
+        title: "Ստուգեք և հրապարակեք",
+        body: "Բյուջեն կարող եք թողնել դատարկ։ Ժամկետը 1–90 օր է։ Հաստատված հաշվի մրցույթը սովորաբար անմիջապես հայտնվում է հարթակում։",
       },
     ],
   };

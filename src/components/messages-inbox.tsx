@@ -3,6 +3,7 @@
 import {
   Archive,
   ChevronLeft,
+  CheckCircle2,
   FileText,
   Loader2,
   Mic,
@@ -74,6 +75,8 @@ type ThreadMeta = {
   status: "ACTIVE" | "ARCHIVED";
   archivedAt: string | null;
   contractId: string;
+  contractStatus?: "PENDING_CLIENT" | "PENDING_PROVIDER" | "ACCEPTED" | "CANCELLED";
+  contractExpiresAt?: string | null;
   tender: { id: string; title: string };
   peer: { id: string; name: string; image: string | null };
   client?: { id: string; name: string; image: string | null };
@@ -170,6 +173,7 @@ export function MessagesInbox() {
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [activeCall, setActiveCall] = useState<CallDto | null>(null);
   const [startingCall, setStartingCall] = useState(false);
+  const [acceptingWork, setAcceptingWork] = useState(false);
 
   const listRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -855,6 +859,70 @@ export function MessagesInbox() {
                 </>
               )}
             </header>
+
+            {thread.role === "provider" &&
+            thread.contractStatus === "PENDING_PROVIDER" ? (
+              <div className="flex flex-col gap-2 border-b border-amber-200 bg-amber-50 px-3 py-3 sm:flex-row sm:items-center sm:justify-between md:px-4">
+                <p className="text-xs font-bold text-amber-950 sm:text-sm">
+                  Պատվիրատուն ձեզ ընտրել է։ Ընդունեք աշխատանքը
+                  {thread.contractExpiresAt
+                    ? ` մինչև ${new Date(thread.contractExpiresAt).toLocaleString("hy-AM")}`
+                    : " 48 ժամում"}
+                  ։
+                </p>
+                <button
+                  type="button"
+                  disabled={acceptingWork}
+                  onClick={() => {
+                    void (async () => {
+                      setAcceptingWork(true);
+                      try {
+                        const res = await fetch(
+                          `/api/tenders/${thread.tender.id}/contract/accept`,
+                          { method: "POST" },
+                        );
+                        const data = (await res.json().catch(() => null)) as {
+                          error?: string;
+                        } | null;
+                        if (!res.ok) {
+                          toastError(
+                            "Չհաջողվեց ընդունել",
+                            data?.error === "CONTRACT_EXPIRED"
+                              ? "48 ժամը լրացել է։"
+                              : "Փորձեք նորից։",
+                          );
+                          return;
+                        }
+                        await loadThread(thread.id, false);
+                      } catch {
+                        toastError("Ցանցի խնդիր", "Փորձեք նորից։");
+                      } finally {
+                        setAcceptingWork(false);
+                      }
+                    })();
+                  }}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50"
+                >
+                  {acceptingWork ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="size-4" />
+                  )}
+                  Ընդունել աշխատանքը
+                </button>
+              </div>
+            ) : null}
+
+            {thread.role === "client" &&
+            thread.contractStatus === "PENDING_PROVIDER" ? (
+              <div className="border-b border-amber-200 bg-amber-50 px-3 py-2.5 text-xs font-bold text-amber-950 md:px-4">
+                Սպասում ենք, որ կատարողը ընդունի աշխատանքը
+                {thread.contractExpiresAt
+                  ? ` մինչև ${new Date(thread.contractExpiresAt).toLocaleString("hy-AM")}`
+                  : ""}
+                ։
+              </div>
+            ) : null}
 
             <div
               ref={listRef}

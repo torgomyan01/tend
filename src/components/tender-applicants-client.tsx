@@ -82,6 +82,8 @@ type Props = {
   hasPendingContract: boolean;
   pendingContractBidId: string | null;
   bids: ApplicantBidItem[];
+  lowestBidId?: string | null;
+  defaultSort?: SortKey;
 };
 
 type SortKey = "newest" | "price_asc" | "price_desc" | "rating_desc";
@@ -110,9 +112,11 @@ export function TenderApplicantsClient({
   hasPendingContract,
   pendingContractBidId,
   bids,
+  lowestBidId = null,
+  defaultSort = "newest",
 }: Props) {
   const router = useRouter();
-  const [sortBy, setSortBy] = useState<SortKey>("newest");
+  const [sortBy, setSortBy] = useState<SortKey>(defaultSort);
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [expandedReviews, setExpandedReviews] = useState<Record<string, boolean>>({});
   const [sharingId, setSharingId] = useState<string | null>(null);
@@ -227,8 +231,8 @@ export function TenderApplicantsClient({
 
       setAwardConfirmForId(null);
       toastSuccess(
-        "Պայմանագիրը պատրաստ է",
-        "Հաստատեք էլեկտրոնային պայմանագիրը զրույցում՝ կատարողի ընտրությունը ավարտելու համար։",
+        "Կատարողն ընտրված է",
+        "Ձեր ընտրությունը համարվում է համաձայնություն։ Կատարողը 48 ժամում պետք է ընդունի աշխատանքը զրույցում։",
       );
       if (data?.conversationId) {
         router.push(ROUTES.messageThread(data.conversationId));
@@ -358,6 +362,7 @@ export function TenderApplicantsClient({
               bid.status !== "REJECTED" && bid.status !== "WITHDRAWN";
             const isWinningBid =
               awardedBidId !== null && bid.id === awardedBidId;
+            const isLowestOffer = lowestBidId !== null && bid.id === lowestBidId;
             const isPendingProposal =
               pendingContractBidId !== null && bid.id === pendingContractBidId;
             const canRemoveThis =
@@ -371,7 +376,9 @@ export function TenderApplicantsClient({
                 className={`rounded-3xl bg-white p-5 shadow-sm ring-1 transition sm:p-6 ${
                   isWinningBid || isPendingProposal
                     ? "ring-2 ring-indigo-400"
-                    : "ring-slate-200"
+                    : isLowestOffer
+                      ? "ring-2 ring-amber-400"
+                      : "ring-slate-200"
                 }`}
               >
                 {/* Top row: provider identity + price box */}
@@ -408,10 +415,17 @@ export function TenderApplicantsClient({
                             Պայմանագիր ընթացքում
                           </span>
                         ) : null}
+                        {isLowestOffer && !isWinningBid ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-amber-950 ring-1 ring-amber-200">
+                            Ամենացածր առաջարկ
+                          </span>
+                        ) : null}
                         <span
                           className={`rounded-full px-2.5 py-1 text-[10px] font-black ${BID_STATUS_BADGE[bid.status]}`}
                         >
-                          {BID_STATUS_LABEL[bid.status]}
+                          {bid.status === "PENDING"
+                            ? "Ստուգման մեջ"
+                            : BID_STATUS_LABEL[bid.status]}
                         </span>
                         <AccountTypeBadge accountType={p.accountType} />
                         {p.isVerified ? (
@@ -437,6 +451,11 @@ export function TenderApplicantsClient({
                           </span>
                         ) : null}
                       </div>
+                      {bid.status === "PENDING" ? (
+                        <p className="mt-2 text-xs font-bold text-amber-800">
+                          Այս առաջարկը ստուգվում է։ Ընտրել հնարավոր կլինի ստուգումից հետո։
+                        </p>
+                      ) : null}
 
                       {/* Rating + stats */}
                       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-bold text-slate-600">
@@ -717,8 +736,8 @@ export function TenderApplicantsClient({
                     awardConfirmForId === bid.id ? (
                       <div className="flex w-full flex-col gap-3 rounded-2xl bg-emerald-50/70 p-4 ring-1 ring-emerald-200">
                         <p className="text-xs font-bold text-slate-700">
-                          Կգեներացվի երկկողմանի էլեկտրոնային պայմանագիր։ Երկու
-                          կողմի հաստատումից հետո կատարողը պաշտոնապես ընտրված է։
+                          Ձեր ընտրությունը համարվում է համաձայնություն։ Կատարողը
+                          48 ժամում պետք է ընդունի աշխատանքը։
                         </p>
                         <div className="flex flex-wrap gap-2">
                           <button
@@ -732,7 +751,7 @@ export function TenderApplicantsClient({
                             ) : (
                               <Trophy className="size-4" />
                             )}
-                            Հաստատել և ստեղծել պայմանագիր
+                            Ընտրել այս կատարողին
                           </button>
                           <button
                             type="button"
@@ -752,7 +771,7 @@ export function TenderApplicantsClient({
                         className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-4 py-2.5 text-xs font-black text-white transition hover:bg-indigo-500 disabled:opacity-50"
                       >
                         <Trophy className="size-4" />
-                        Առաջարկել որպես կատարող
+                        Ընտրել այս կատարողին
                       </button>
                     )
                   ) : null}

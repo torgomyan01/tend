@@ -28,6 +28,7 @@ export async function POST(
       awardedAt: true,
       updatedAt: true,
       clientId: true,
+      providerReadyAt: true,
       awardedBid: {
         select: {
           timelineDays: true,
@@ -43,6 +44,18 @@ export async function POST(
 
   if (tender.status !== "AWARDED") {
     return NextResponse.json({ error: "NOT_AWARDED" }, { status: 409 });
+  }
+
+  const timelineDaysForReady = tender.awardedBid?.timelineDays ?? null;
+  const awardedAtForReady = tender.awardedAt ?? tender.updatedAt;
+  const timelineElapsed =
+    timelineDaysForReady && timelineDaysForReady > 0
+      ? Date.now() >=
+        awardedAtForReady.getTime() + timelineDaysForReady * 24 * 60 * 60 * 1000
+      : false;
+
+  if (!tender.providerReadyAt && !timelineElapsed) {
+    return NextResponse.json({ error: "PROVIDER_NOT_READY" }, { status: 409 });
   }
 
   const timelineDays = tender.awardedBid?.timelineDays ?? null;

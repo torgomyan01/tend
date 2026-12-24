@@ -212,8 +212,8 @@ export function TenderOwnerApplicantsModal({
       setAwardConfirmForId(null);
       setOpen(false);
       toastSuccess(
-        "Պայմանագիրը պատրաստ է",
-        "Հաստատեք էլեկտրոնային պայմանագիրը զրույցում՝ կատարողի ընտրությունը ավարտելու համար։",
+        "Կատարողն ընտրված է",
+        "Ձեր ընտրությունը համարվում է համաձայնություն։ Կատարողը 48 ժամում պետք է ընդունի աշխատանքը զրույցում։",
       );
       if (data?.conversationId) {
         router.push(ROUTES.messageThread(data.conversationId));
@@ -406,7 +406,9 @@ export function TenderOwnerApplicantsModal({
                               <span
                                 className={`rounded-full px-2.5 py-1 text-[10px] font-black ${BID_STATUS_BADGE[bid.status]}`}
                               >
-                                {BID_STATUS_LABEL[bid.status]}
+                                {bid.status === "PENDING"
+                                  ? "Ստուգման մեջ"
+                                  : BID_STATUS_LABEL[bid.status]}
                               </span>
                               <AccountTypeBadge accountType={p.accountType} />
                               <span className="text-xs font-semibold text-slate-500">
@@ -569,7 +571,7 @@ export function TenderOwnerApplicantsModal({
                             awardConfirmForId === bid.id ? (
                               <div className="flex w-full flex-col gap-3">
                                 <p className="text-xs font-bold text-slate-700">
-                                  Կգեներացվի երկկողմանի էլեկտրոնային պայմանագիր։ Երկու կողմի հաստատումից հետո կատարողը պաշտոնապես ընտրված է։
+                                  Ձեր ընտրությունը համարվում է համաձայնություն։ Կատարողը 48 ժամում պետք է ընդունի աշխատանքը։
                                 </p>
                                 <div className="flex flex-wrap gap-2">
                                   <button
@@ -583,7 +585,7 @@ export function TenderOwnerApplicantsModal({
                                     ) : (
                                       <Trophy className="size-4" />
                                     )}
-                                    Հաստատել և ստեղծել պայմանագիր
+                                    Ընտրել այս կատարողին
                                   </button>
                                   <button
                                     type="button"
@@ -603,7 +605,7 @@ export function TenderOwnerApplicantsModal({
                                 className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-4 py-2.5 text-xs font-black text-white transition hover:bg-indigo-500 disabled:opacity-50"
                               >
                                 <Trophy className="size-4" />
-                                Առաջարկել որպես կատարող
+                                Ընտրել այս կատարողին
                               </button>
                             )
                           ) : null}

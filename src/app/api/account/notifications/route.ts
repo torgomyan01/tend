@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getServerSession } from "next-auth";
 import type { Prisma, UserNotificationCategory } from "@/generated/prisma/client";
 import { authOptions } from "@/lib/auth";
+import { ensureAuctionEndedNotifications } from "@/lib/auction-ended-notify";
 import type { NotificationFilterTab } from "@/lib/notifications/in-app";
 import { prisma } from "@/lib/prisma";
 
@@ -38,6 +39,8 @@ export async function GET(request: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: "INVALID_QUERY" }, { status: 400 });
   }
+
+  await ensureAuctionEndedNotifications(session.user.id);
 
   const { filter, limit } = parsed.data;
   const where: Prisma.UserNotificationWhereInput = {

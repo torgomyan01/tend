@@ -33,6 +33,7 @@ export type TenderContractMinAggregateOutputType = {
   templateVersion: string | null
   clientAcceptedAt: Date | null
   providerAcceptedAt: Date | null
+  expiresAt: Date | null
   cancelledAt: Date | null
   cancelledById: string | null
   createdAt: Date | null
@@ -48,6 +49,7 @@ export type TenderContractMaxAggregateOutputType = {
   templateVersion: string | null
   clientAcceptedAt: Date | null
   providerAcceptedAt: Date | null
+  expiresAt: Date | null
   cancelledAt: Date | null
   cancelledById: string | null
   createdAt: Date | null
@@ -63,6 +65,7 @@ export type TenderContractCountAggregateOutputType = {
   templateVersion: number
   clientAcceptedAt: number
   providerAcceptedAt: number
+  expiresAt: number
   cancelledAt: number
   cancelledById: number
   createdAt: number
@@ -80,6 +83,7 @@ export type TenderContractMinAggregateInputType = {
   templateVersion?: true
   clientAcceptedAt?: true
   providerAcceptedAt?: true
+  expiresAt?: true
   cancelledAt?: true
   cancelledById?: true
   createdAt?: true
@@ -95,6 +99,7 @@ export type TenderContractMaxAggregateInputType = {
   templateVersion?: true
   clientAcceptedAt?: true
   providerAcceptedAt?: true
+  expiresAt?: true
   cancelledAt?: true
   cancelledById?: true
   createdAt?: true
@@ -110,6 +115,7 @@ export type TenderContractCountAggregateInputType = {
   templateVersion?: true
   clientAcceptedAt?: true
   providerAcceptedAt?: true
+  expiresAt?: true
   cancelledAt?: true
   cancelledById?: true
   createdAt?: true
@@ -198,6 +204,7 @@ export type TenderContractGroupByOutputType = {
   templateVersion: string
   clientAcceptedAt: Date | null
   providerAcceptedAt: Date | null
+  expiresAt: Date | null
   cancelledAt: Date | null
   cancelledById: string | null
   createdAt: Date
@@ -234,6 +241,7 @@ export type TenderContractWhereInput = {
   templateVersion?: Prisma.StringFilter<"TenderContract"> | string
   clientAcceptedAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
   providerAcceptedAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
+  expiresAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
   cancelledById?: Prisma.StringNullableFilter<"TenderContract"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TenderContract"> | Date | string
@@ -252,6 +260,7 @@ export type TenderContractOrderByWithRelationInput = {
   templateVersion?: Prisma.SortOrder
   clientAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   providerAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelledById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -274,6 +283,7 @@ export type TenderContractWhereUniqueInput = Prisma.AtLeast<{
   templateVersion?: Prisma.StringFilter<"TenderContract"> | string
   clientAcceptedAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
   providerAcceptedAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
+  expiresAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
   cancelledById?: Prisma.StringNullableFilter<"TenderContract"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TenderContract"> | Date | string
@@ -292,6 +302,7 @@ export type TenderContractOrderByWithAggregationInput = {
   templateVersion?: Prisma.SortOrder
   clientAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   providerAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelledById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -313,6 +324,7 @@ export type TenderContractScalarWhereWithAggregatesInput = {
   templateVersion?: Prisma.StringWithAggregatesFilter<"TenderContract"> | string
   clientAcceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TenderContract"> | Date | string | null
   providerAcceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TenderContract"> | Date | string | null
+  expiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TenderContract"> | Date | string | null
   cancelledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TenderContract"> | Date | string | null
   cancelledById?: Prisma.StringNullableWithAggregatesFilter<"TenderContract"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TenderContract"> | Date | string
@@ -326,6 +338,7 @@ export type TenderContractCreateInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -344,6 +357,7 @@ export type TenderContractUncheckedCreateInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -358,6 +372,7 @@ export type TenderContractUpdateInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -376,6 +391,7 @@ export type TenderContractUncheckedUpdateInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -392,6 +408,7 @@ export type TenderContractCreateManyInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -405,6 +422,7 @@ export type TenderContractUpdateManyMutationInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -420,6 +438,7 @@ export type TenderContractUncheckedUpdateManyInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -451,6 +470,7 @@ export type TenderContractCountOrderByAggregateInput = {
   templateVersion?: Prisma.SortOrder
   clientAcceptedAt?: Prisma.SortOrder
   providerAcceptedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
   cancelledById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -466,6 +486,7 @@ export type TenderContractMaxOrderByAggregateInput = {
   templateVersion?: Prisma.SortOrder
   clientAcceptedAt?: Prisma.SortOrder
   providerAcceptedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
   cancelledById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -481,6 +502,7 @@ export type TenderContractMinOrderByAggregateInput = {
   templateVersion?: Prisma.SortOrder
   clientAcceptedAt?: Prisma.SortOrder
   providerAcceptedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
   cancelledById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -601,6 +623,7 @@ export type TenderContractCreateWithoutTenderInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -617,6 +640,7 @@ export type TenderContractUncheckedCreateWithoutTenderInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -662,6 +686,7 @@ export type TenderContractScalarWhereInput = {
   templateVersion?: Prisma.StringFilter<"TenderContract"> | string
   clientAcceptedAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
   providerAcceptedAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
+  expiresAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"TenderContract"> | Date | string | null
   cancelledById?: Prisma.StringNullableFilter<"TenderContract"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TenderContract"> | Date | string
@@ -675,6 +700,7 @@ export type TenderContractCreateWithoutBidInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -691,6 +717,7 @@ export type TenderContractUncheckedCreateWithoutBidInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -731,6 +758,7 @@ export type TenderContractCreateWithoutConversationInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -748,6 +776,7 @@ export type TenderContractUncheckedCreateWithoutConversationInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -777,6 +806,7 @@ export type TenderContractUpdateWithoutConversationInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -794,6 +824,7 @@ export type TenderContractUncheckedUpdateWithoutConversationInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -808,6 +839,7 @@ export type TenderContractCreateManyTenderInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -821,6 +853,7 @@ export type TenderContractUpdateWithoutTenderInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -837,6 +870,7 @@ export type TenderContractUncheckedUpdateWithoutTenderInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -852,6 +886,7 @@ export type TenderContractUncheckedUpdateManyWithoutTenderInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -866,6 +901,7 @@ export type TenderContractCreateManyBidInput = {
   templateVersion?: string
   clientAcceptedAt?: Date | string | null
   providerAcceptedAt?: Date | string | null
+  expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
   cancelledById?: string | null
   createdAt?: Date | string
@@ -879,6 +915,7 @@ export type TenderContractUpdateWithoutBidInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -895,6 +932,7 @@ export type TenderContractUncheckedUpdateWithoutBidInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -910,6 +948,7 @@ export type TenderContractUncheckedUpdateManyWithoutBidInput = {
   templateVersion?: Prisma.StringFieldUpdateOperationsInput | string
   clientAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   providerAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -927,6 +966,7 @@ export type TenderContractSelect<ExtArgs extends runtime.Types.Extensions.Intern
   templateVersion?: boolean
   clientAcceptedAt?: boolean
   providerAcceptedAt?: boolean
+  expiresAt?: boolean
   cancelledAt?: boolean
   cancelledById?: boolean
   createdAt?: boolean
@@ -947,13 +987,14 @@ export type TenderContractSelectScalar = {
   templateVersion?: boolean
   clientAcceptedAt?: boolean
   providerAcceptedAt?: boolean
+  expiresAt?: boolean
   cancelledAt?: boolean
   cancelledById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TenderContractOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenderId" | "bidId" | "status" | "bodyText" | "templateVersion" | "clientAcceptedAt" | "providerAcceptedAt" | "cancelledAt" | "cancelledById" | "createdAt" | "updatedAt", ExtArgs["result"]["tenderContract"]>
+export type TenderContractOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenderId" | "bidId" | "status" | "bodyText" | "templateVersion" | "clientAcceptedAt" | "providerAcceptedAt" | "expiresAt" | "cancelledAt" | "cancelledById" | "createdAt" | "updatedAt", ExtArgs["result"]["tenderContract"]>
 export type TenderContractInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tender?: boolean | Prisma.TenderDefaultArgs<ExtArgs>
   bid?: boolean | Prisma.BidDefaultArgs<ExtArgs>
@@ -979,6 +1020,10 @@ export type $TenderContractPayload<ExtArgs extends runtime.Types.Extensions.Inte
     templateVersion: string
     clientAcceptedAt: Date | null
     providerAcceptedAt: Date | null
+    /**
+     * * Կատարողի պատասխանի վերջնաժամկետ
+     */
+    expiresAt: Date | null
     cancelledAt: Date | null
     cancelledById: string | null
     createdAt: Date
@@ -1363,6 +1408,7 @@ export interface TenderContractFieldRefs {
   readonly templateVersion: Prisma.FieldRef<"TenderContract", 'String'>
   readonly clientAcceptedAt: Prisma.FieldRef<"TenderContract", 'DateTime'>
   readonly providerAcceptedAt: Prisma.FieldRef<"TenderContract", 'DateTime'>
+  readonly expiresAt: Prisma.FieldRef<"TenderContract", 'DateTime'>
   readonly cancelledAt: Prisma.FieldRef<"TenderContract", 'DateTime'>
   readonly cancelledById: Prisma.FieldRef<"TenderContract", 'String'>
   readonly createdAt: Prisma.FieldRef<"TenderContract", 'DateTime'>

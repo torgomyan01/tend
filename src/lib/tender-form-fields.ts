@@ -20,7 +20,10 @@ export const tenderNumericFieldsSchema = z
     address: z.string().trim().max(255).optional().nullable(),
     budgetMin: z.string().optional().nullable(),
     budgetMax: z.string().optional().nullable(),
-    durationDays: z.coerce.number().int().min(1).max(90),
+    durationDays: z.coerce.number().int().min(1).max(90).optional(),
+    auctionDate: z.string().trim().optional().nullable(),
+    auctionTime: z.string().trim().optional().nullable(),
+    auctionDurationHours: z.coerce.number().int().min(1).max(48).optional(),
     isBlindBidding: formDataBoolean,
     publish: formDataBoolean,
   })

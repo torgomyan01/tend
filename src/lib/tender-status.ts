@@ -22,10 +22,10 @@ export const TENDER_STATUS_BADGE: Record<TenderStatus, string> = {
 
 export const BID_STATUS_LABEL: Record<BidStatus, string> = {
   PENDING: "Սպասման մեջ",
-  SHORTLISTED: "Նախընտրելի",
+  SHORTLISTED: "Հաստատված",
   ACCEPTED: "Ընդունված",
   REJECTED: "Մերժված",
-  WITHDRAWN: "Հետ կանչված",
+  WITHDRAWN: "Հետ է կանչված",
 };
 
 export const BID_STATUS_BADGE: Record<BidStatus, string> = {

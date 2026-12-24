@@ -22,6 +22,7 @@ import { SeoBreadcrumbs } from "@/components/seo-breadcrumbs";
 import { TenderDetailImageGallery } from "@/components/tender-detail-image-gallery";
 import { TenderEndsCountdown } from "@/components/tender-ends-countdown";
 import { TenderLiveStats } from "@/components/tender-live-stats";
+import { TenderOwnerAuctionBoard } from "@/components/tender-owner-auction-board";
 import { TenderLikeButton } from "@/components/tender-like-button";
 import { SiteHeader } from "@/components/site-header";
 import { JsonLd } from "@/components/json-ld";
@@ -40,7 +41,17 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { NOINDEX_FOLLOW } from "@/lib/seo/site";
 import { plainTextSnippet } from "@/lib/seo/truncate";
 import { TENDER_STATUS_BADGE, TENDER_STATUS_LABEL } from "@/lib/tender-status";
-import { isTenderOpenForBids } from "@/lib/tender-open-for-bids";
+import { isTenderOpenForRegistration } from "@/lib/tender-open-for-bids";
+import { getAuctionPhase } from "@/lib/auction-schedule";
+import {
+  getAuctionLowestOffer,
+  getAuctionLowestPrice,
+  getAuctionParticipantCount,
+  getRecentAuctionPriceEvents,
+  tenderAwaitsPerformerChoice,
+} from "@/lib/auction";
+import { ensureAuctionEndedNotifications } from "@/lib/auction-ended-notify";
+import { expireOverdueTenderContracts } from "@/lib/contract-expiry";
 
 export const dynamic = "force-dynamic";
 
@@ -99,6 +110,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TenderDetailPage({ params }: Props) {
   const { id } = await params;
   const session = await getServerSession(authOptions);
+  await expireOverdueTenderContracts(id);
   const tender = await prisma.tender.findUnique({
     where: { id },
     include: {
@@ -121,6 +133,7 @@ export default async function TenderDetailPage({ params }: Props) {
         select: {
           id: true,
           price: true,
+          timelineDays: true,
           providerId: true,
           provider: {
             select: {
@@ -140,6 +153,9 @@ export default async function TenderDetailPage({ params }: Props) {
   }
 
   const isOwner = session?.user?.id === tender.clientId;
+  if (isOwner && session?.user?.id) {
+    await ensureAuctionEndedNotifications(session.user.id);
+  }
   const canEditTender =
     isOwner &&
     (tender.status === "DRAFT" ||
@@ -188,6 +204,7 @@ export default async function TenderDetailPage({ params }: Props) {
             bidFeeRefundedAt: true,
             bidFeeRefundedAmount: true,
             bidFeeRefundReason: true,
+            price: true,
           },
         })
       : Promise.resolve(null),
@@ -360,13 +377,47 @@ export default async function TenderDetailPage({ params }: Props) {
 
   const showParticipateCta =
     !isOwner &&
-    isTenderOpenForBids({
+    isTenderOpenForRegistration({
       status: tender.status,
       awardedBidId: tender.awardedBidId,
       startsAt: tender.startsAt,
       endsAt: tender.endsAt,
       hasBlockingContract: Boolean(pendingContract),
     });
+  const auctionPhase = getAuctionPhase({
+    startsAt: tender.startsAt,
+    endsAt: tender.endsAt,
+  });
+  const lowestPrice =
+    auctionPhase === "live" || auctionPhase === "ended"
+      ? await getAuctionLowestPrice(tender.id)
+      : null;
+  const ownerWatch = isOwner
+    ? await Promise.all([
+        getAuctionParticipantCount(tender.id),
+        getRecentAuctionPriceEvents(tender.id, 3),
+        tenderAwaitsPerformerChoice({
+          status: tender.status,
+          awardedBidId: tender.awardedBidId,
+          startsAt: tender.startsAt,
+          endsAt: tender.endsAt,
+        })
+          ? getAuctionLowestOffer(tender.id)
+          : Promise.resolve(null),
+      ]).then(([participantCount, recentEvents, lowestOffer]) => ({
+        phase: auctionPhase,
+        participantCount,
+        lowestPrice,
+        lowestOffer,
+        recentEvents,
+        awaitsChoice: tenderAwaitsPerformerChoice({
+          status: tender.status,
+          awardedBidId: tender.awardedBidId,
+          startsAt: tender.startsAt,
+          endsAt: tender.endsAt,
+        }),
+      }))
+    : null;
 
   const tenderEndsAtMs = tender.endsAt?.getTime() ?? null;
   const initialCountdownRemainingMs =
@@ -391,7 +442,9 @@ export default async function TenderDetailPage({ params }: Props) {
   const loginHref = `${ROUTES.login}?callbackUrl=${encodeURIComponent(
     showParticipateCta && !cannotApplyAgain
       ? ROUTES.tenderApply(tender.id)
-      : ROUTES.tenderDetail(tender.id),
+      : cannotApplyAgain
+        ? ROUTES.tenderAuction(tender.id)
+        : ROUTES.tenderDetail(tender.id),
   )}`;
 
   const initialLiked = viewerId
@@ -508,11 +561,15 @@ export default async function TenderDetailPage({ params }: Props) {
                         Խմբագրել
                       </Link>
                     ) : null}
-                    {tender.isBlindBidding ? (
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700 ring-1 ring-slate-200">
-                        Փակ առաջարկներ
-                      </span>
-                    ) : null}
+                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700 ring-1 ring-slate-200">
+                      {auctionPhase === "upcoming"
+                        ? "Սպասում է մեկնարկին"
+                        : auctionPhase === "live"
+                          ? "Մրցույթն ընթացքի մեջ է"
+                          : auctionPhase === "ended"
+                            ? "Մրցույթն ավարտված է"
+                            : "Մրցույթ"}
+                    </span>
                     {pendingContract && (isOwner || isProposedProvider) ? (
                       <Link
                         href={
@@ -530,31 +587,40 @@ export default async function TenderDetailPage({ params }: Props) {
                   </div>
 
                   <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-                    {showParticipateCta ? (
-                      cannotApplyAgain ? (
-                        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2.5 text-sm font-black text-emerald-900 ring-1 ring-emerald-200">
-                          <Check className="size-4" />
-                          Արդեն դիմել եք
-                        </div>
-                      ) : (
-                        <Link
-                          href={
-                            isAuthenticated
-                              ? ROUTES.tenderApply(tender.id)
-                              : loginHref
-                          }
-                          className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-600 px-5 py-2.5 text-sm font-black text-white shadow-sm transition hover:bg-amber-700"
-                        >
-                          <Send className="size-4" />
-                          Մասնակցել
-                          <span className="hidden text-amber-100 sm:inline">
-                            ·{" "}
-                            {resolvedFreeRemaining > 0
-                              ? "անվճար"
-                              : formatAmd(bidFee)}
-                          </span>
-                        </Link>
-                      )
+                    {cannotApplyAgain && !isOwner ? (
+                      <Link
+                        href={
+                          isAuthenticated
+                            ? ROUTES.tenderAuction(tender.id)
+                            : loginHref
+                        }
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-black text-white shadow-sm transition hover:bg-emerald-700"
+                      >
+                        <Check className="size-4" />
+                        {auctionPhase === "live"
+                          ? "Մրցույթի սենյակ"
+                          : auctionPhase === "upcoming"
+                            ? "Սպասման սենյակ"
+                            : "Իմ մասնակցությունը"}
+                      </Link>
+                    ) : showParticipateCta ? (
+                      <Link
+                        href={
+                          isAuthenticated
+                            ? ROUTES.tenderApply(tender.id)
+                            : loginHref
+                        }
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-600 px-5 py-2.5 text-sm font-black text-white shadow-sm transition hover:bg-amber-700"
+                      >
+                        <Send className="size-4" />
+                        Հերթագրվել
+                        <span className="hidden text-amber-100 sm:inline">
+                          ·{" "}
+                          {resolvedFreeRemaining > 0
+                            ? "անվճար"
+                            : formatAmd(bidFee)}
+                        </span>
+                      </Link>
                     ) : null}
                     {isOwner ? (
                       <Link
@@ -629,6 +695,12 @@ export default async function TenderDetailPage({ params }: Props) {
                     endsAtIso={tender.endsAt?.toISOString() ?? null}
                   />
                 </div>
+                {isOwner && ownerWatch && tender.status === "ACTIVE" ? (
+                  <TenderOwnerAuctionBoard
+                    tenderId={tender.id}
+                    initial={ownerWatch}
+                  />
+                ) : null}
                 <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold text-slate-600">
                   {placeLabel ? (
                     <span className="inline-flex items-center gap-1.5">
@@ -643,6 +715,15 @@ export default async function TenderDetailPage({ params }: Props) {
                     <span className="inline-flex items-center gap-1.5">
                       <CalendarClock className="size-4 shrink-0 text-slate-400" />
                       Մեկնարկ՝ {formatDateTime(tender.startsAt)}
+                    </span>
+                  ) : null}
+                  {lowestPrice != null ? (
+                    <span className="inline-flex items-center gap-1.5 font-black text-amber-800">
+                      Ընթացիկ նվազագույն՝ {formatAmd(lowestPrice)}
+                    </span>
+                  ) : auctionPhase === "upcoming" ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      Նվազագույն գինը կբացվի մեկնարկին
                     </span>
                   ) : null}
                   {tender.endsAt ? (
@@ -798,6 +879,19 @@ export default async function TenderDetailPage({ params }: Props) {
                   revealPatronIdentity={revealPatronIdentity}
                   winnerDisplayName={winnerDisplayName}
                   viewerId={providerId ?? null}
+                  providerReadyAt={tender.providerReadyAt?.toISOString() ?? null}
+                  canForceComplete={Boolean(
+                    tender.awardedAt &&
+                      tender.awardedBid &&
+                      Date.now() >=
+                        tender.awardedAt.getTime() +
+                          (tender.awardedBid.timelineDays ?? 0) *
+                            24 *
+                            60 *
+                            60 *
+                            1000 &&
+                      (tender.awardedBid.timelineDays ?? 0) > 0,
+                  )}
                   reviews={tenderReviews}
                 />
 

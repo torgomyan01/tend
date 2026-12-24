@@ -8,9 +8,8 @@ export const TENDER_BLOCKING_CONTRACT_STATUSES = [
 ] as const;
 
 /**
- * Public catalog / search: only tenders still open for new applications.
- * Once a performer is chosen (pending/accepted contract or awardedBid),
- * the tender stays ACTIVE until both sides sign — but must not appear in browse.
+ * Public catalog / search: tenders still open for registration.
+ * Upcoming auctions stay listed so providers can pay and wait for start.
  */
 export function tenderOpenForBidsWhere(
   now: Date = new Date(),
@@ -29,20 +28,33 @@ export function tenderOpenForBidsWhere(
   };
 }
 
-/** Runtime check for apply page / detail CTA / bid API. */
-export function isTenderOpenForBids(params: {
+type TenderGateParams = {
   status: string;
   awardedBidId?: string | null;
   startsAt?: Date | null;
   endsAt?: Date | null;
   hasBlockingContract: boolean;
   now?: Date;
-}): boolean {
+};
+
+function isActiveOpenTender(params: TenderGateParams): boolean {
   const now = params.now ?? new Date();
   if (params.status !== "ACTIVE") return false;
   if (params.awardedBidId) return false;
   if (params.hasBlockingContract) return false;
   if (params.endsAt && params.endsAt <= now) return false;
+  return true;
+}
+
+/** Registration / entry fee: open from publish until the auction ends. */
+export function isTenderOpenForRegistration(params: TenderGateParams): boolean {
+  return isActiveOpenTender(params);
+}
+
+/** Live price competition: only between scheduled start and end. */
+export function isTenderOpenForBids(params: TenderGateParams): boolean {
+  if (!isActiveOpenTender(params)) return false;
+  const now = params.now ?? new Date();
   if (params.startsAt && params.startsAt > now) return false;
   return true;
 }

@@ -17,7 +17,13 @@ import {
   ALLOWED_IMAGE_TYPES,
   isAllowedDocument,
 } from "@/lib/tender-form-upload";
-import { isTenderOpenForBids } from "@/lib/tender-open-for-bids";
+import { isTenderOpenForRegistration } from "@/lib/tender-open-for-bids";
+import { finalizeNewBidVisibility } from "@/lib/auto-review-bid";
+import { expireOverdueTenderContracts } from "@/lib/contract-expiry";
+import {
+  getAuctionPhase,
+  nextAntiSnipeEndsAt,
+} from "@/lib/auction-schedule";
 
 export const dynamic = "force-dynamic";
 
@@ -91,6 +97,7 @@ export async function POST(
   }
 
   const { id: tenderId } = await context.params;
+  await expireOverdueTenderContracts(tenderId);
   const parsedReq = await parseBidRequest(request);
   if (!parsedReq.ok) {
     return NextResponse.json({ error: parsedReq.error }, { status: 400 });
@@ -130,6 +137,7 @@ export async function POST(
           budgetMin: true,
           budgetMax: true,
           awardedBidId: true,
+          auctionDurationMinutes: true,
         },
       });
 
@@ -150,7 +158,7 @@ export async function POST(
         select: { id: true },
       });
       if (
-        !isTenderOpenForBids({
+        !isTenderOpenForRegistration({
           status: tender.status,
           awardedBidId: tender.awardedBidId,
           startsAt: tender.startsAt,
@@ -161,6 +169,30 @@ export async function POST(
       ) {
         throw Object.assign(new Error("TENDER_CLOSED"), {
           code: "TENDER_CLOSED" as const,
+        });
+      }
+
+      const phase = getAuctionPhase({
+        startsAt: tender.startsAt,
+        endsAt: tender.endsAt,
+        now,
+      });
+      const lowest = await tx.bid.aggregate({
+        where: {
+          tenderId,
+          status: { in: ["PENDING", "SHORTLISTED", "ACCEPTED"] },
+        },
+        _min: { price: true },
+      });
+      const currentLowest =
+        lowest._min.price != null ? Number(lowest._min.price) : null;
+      if (
+        phase === "live" &&
+        currentLowest != null &&
+        bidFields.price >= currentLowest
+      ) {
+        throw Object.assign(new Error("PRICE_NOT_LOWER"), {
+          code: "PRICE_NOT_LOWER" as const,
         });
       }
 
@@ -291,6 +323,28 @@ export async function POST(
         select: { id: true },
       });
 
+      await tx.bidPriceEvent.create({
+        data: {
+          bidId: bid.id,
+          price,
+        },
+      });
+
+      if (phase === "live" && tender.endsAt) {
+        const extended = nextAntiSnipeEndsAt({
+          startsAt: tender.startsAt,
+          endsAt: tender.endsAt,
+          auctionDurationMinutes: tender.auctionDurationMinutes,
+          now,
+        });
+        if (extended) {
+          await tx.tender.update({
+            where: { id: tenderId },
+            data: { endsAt: extended },
+          });
+        }
+      }
+
       if (feeToCharge > 0) {
         await tx.transaction.create({
           data: {
@@ -358,11 +412,14 @@ export async function POST(
       console.error("[POST /api/tenders/[id]/bids] attachments", fileError);
     }
 
+    const visibility = await finalizeNewBidVisibility(result.bidId);
+
     return NextResponse.json({
       ok: true,
       bidId: result.bidId,
       feeCharged: result.fee,
       attachmentCount: attachmentRows.length,
+      status: visibility,
     });
   } catch (error: unknown) {
     const code =
@@ -409,6 +466,9 @@ export async function POST(
         { status: 400 },
       );
     }
+    if (code === "PRICE_NOT_LOWER") {
+      return NextResponse.json({ error: "PRICE_NOT_LOWER" }, { status: 409 });
+    }
     if (code === "NOT_FOUND") {
       return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
     }
@@ -427,6 +487,177 @@ export async function POST(
     }
 
     console.error("[POST /api/tenders/[id]/bids]", error);
+    return NextResponse.json({ error: "SERVER_ERROR" }, { status: 500 });
+  }
+}
+
+const lowerPriceSchema = z.object({
+  price: z.number().positive().finite().max(1e14),
+});
+
+export async function PATCH(
+  request: Request,
+  context: { params: Promise<{ id: string }> },
+) {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  }
+
+  const { id: tenderId } = await context.params;
+  const raw = await request.json().catch(() => null);
+  const parsed = lowerPriceSchema.safeParse(raw);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "INVALID_PAYLOAD" }, { status: 400 });
+  }
+
+  const providerId = session.user.id;
+  const nextPrice = parsed.data.price;
+
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const tender = await tx.tender.findFirst({
+        where: { id: tenderId },
+        select: {
+          id: true,
+          status: true,
+          clientId: true,
+          startsAt: true,
+          endsAt: true,
+          awardedBidId: true,
+          auctionDurationMinutes: true,
+        },
+      });
+      if (!tender) {
+        throw Object.assign(new Error("TENDER_NOT_FOUND"), {
+          code: "TENDER_NOT_FOUND" as const,
+        });
+      }
+
+      const now = new Date();
+      const blockingContract = await tx.tenderContract.findFirst({
+        where: {
+          tenderId,
+          status: { in: ["PENDING_CLIENT", "PENDING_PROVIDER", "ACCEPTED"] },
+        },
+        select: { id: true },
+      });
+
+      const phase = getAuctionPhase({
+        startsAt: tender.startsAt,
+        endsAt: tender.endsAt,
+        now,
+      });
+      if (
+        phase !== "live" ||
+        tender.status !== "ACTIVE" ||
+        tender.awardedBidId ||
+        blockingContract
+      ) {
+        throw Object.assign(new Error("AUCTION_NOT_LIVE"), {
+          code: "AUCTION_NOT_LIVE" as const,
+        });
+      }
+
+      if (tender.clientId === providerId) {
+        throw Object.assign(new Error("FORBIDDEN_OWNER"), {
+          code: "FORBIDDEN_OWNER" as const,
+        });
+      }
+
+      const bid = await tx.bid.findUnique({
+        where: {
+          tenderId_providerId: { tenderId, providerId },
+        },
+        select: { id: true, price: true, status: true },
+      });
+      if (!bid || bid.status === "REJECTED" || bid.status === "WITHDRAWN") {
+        throw Object.assign(new Error("NOT_REGISTERED"), {
+          code: "NOT_REGISTERED" as const,
+        });
+      }
+
+      const currentPrice = Number(bid.price);
+      if (nextPrice >= currentPrice) {
+        throw Object.assign(new Error("PRICE_NOT_LOWER"), {
+          code: "PRICE_NOT_LOWER" as const,
+        });
+      }
+
+      const lowest = await tx.bid.aggregate({
+        where: {
+          tenderId,
+          status: { in: ["PENDING", "SHORTLISTED", "ACCEPTED"] },
+        },
+        _min: { price: true },
+      });
+      const currentLowest =
+        lowest._min.price != null ? Number(lowest._min.price) : currentPrice;
+      if (nextPrice >= currentLowest) {
+        throw Object.assign(new Error("PRICE_NOT_LOWER"), {
+          code: "PRICE_NOT_LOWER" as const,
+        });
+      }
+
+      await tx.bid.update({
+        where: { id: bid.id },
+        data: { price: nextPrice },
+      });
+      await tx.bidPriceEvent.create({
+        data: { bidId: bid.id, price: nextPrice },
+      });
+
+      let endsAt = tender.endsAt;
+      if (tender.endsAt) {
+        const extended = nextAntiSnipeEndsAt({
+          startsAt: tender.startsAt,
+          endsAt: tender.endsAt,
+          auctionDurationMinutes: tender.auctionDurationMinutes,
+          now,
+        });
+        if (extended) {
+          await tx.tender.update({
+            where: { id: tenderId },
+            data: { endsAt: extended },
+          });
+          endsAt = extended;
+        }
+      }
+
+      return {
+        price: nextPrice,
+        lowestPrice: nextPrice,
+        endsAt: endsAt?.toISOString() ?? null,
+      };
+    });
+
+    return NextResponse.json({ ok: true, ...result });
+  } catch (error: unknown) {
+    const code =
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      typeof (error as { code: unknown }).code === "string"
+        ? (error as { code: string }).code
+        : null;
+
+    if (code === "PRICE_NOT_LOWER") {
+      return NextResponse.json({ error: "PRICE_NOT_LOWER" }, { status: 409 });
+    }
+    if (code === "AUCTION_NOT_LIVE") {
+      return NextResponse.json({ error: "AUCTION_NOT_LIVE" }, { status: 409 });
+    }
+    if (code === "NOT_REGISTERED") {
+      return NextResponse.json({ error: "NOT_REGISTERED" }, { status: 403 });
+    }
+    if (code === "FORBIDDEN_OWNER") {
+      return NextResponse.json({ error: "FORBIDDEN_OWNER" }, { status: 403 });
+    }
+    if (code === "TENDER_NOT_FOUND") {
+      return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
+    }
+
+    console.error("[PATCH /api/tenders/[id]/bids]", error);
     return NextResponse.json({ error: "SERVER_ERROR" }, { status: 500 });
   }
 }

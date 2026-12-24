@@ -13,6 +13,7 @@ type Props = {
   rejectLabel?: string;
   approveAction?: string;
   rejectAction?: string;
+  hideApprove?: boolean;
   size?: "sm" | "md";
 };
 
@@ -22,6 +23,7 @@ export function ModerationDecisionButtons({
   rejectLabel = "Մերժել",
   approveAction = "APPROVE",
   rejectAction = "REJECT",
+  hideApprove = false,
   size = "md",
 }: Props) {
   const router = useRouter();
@@ -66,6 +68,7 @@ export function ModerationDecisionButtons({
   return (
     <div className="flex flex-col items-stretch gap-1.5">
       <div className="flex items-center gap-2">
+        {hideApprove ? null : (
         <button
           type="button"
           onClick={() => submit("APPROVE")}
@@ -79,6 +82,7 @@ export function ModerationDecisionButtons({
           )}
           {approveLabel}
         </button>
+        )}
         <button
           type="button"
           onClick={() => submit("REJECT")}

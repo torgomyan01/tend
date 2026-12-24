@@ -186,6 +186,15 @@ export default async function AdminBidsPage({
                     size="sm"
                   />
                 ) : null}
+                {bid.status === "SHORTLISTED" ? (
+                  <ModerationDecisionButtons
+                    endpoint={`/api/admin/bids/${bid.id}`}
+                    approveLabel="Թույլատրել"
+                    rejectLabel="Մերժել հետո"
+                    hideApprove
+                    size="sm"
+                  />
+                ) : null}
                 <AdminBidDeleteButton bidId={bid.id} size="sm" />
               </div>
             </article>

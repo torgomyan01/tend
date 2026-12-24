@@ -14,6 +14,7 @@ import { prisma } from "@/lib/prisma";
 import { getLocationPickerOptions } from "@/lib/locations-data";
 import { ROUTES } from "@/lib/routes";
 import { getServiceCategories } from "@/lib/services-data";
+import { scheduleFromStored } from "@/lib/auction-schedule";
 import { NOINDEX_NOFOLLOW } from "@/lib/seo/site";
 import type { Metadata } from "next";
 
@@ -37,28 +38,6 @@ function decimalToBudgetInput(value: unknown): string {
     return "";
   }
   return Math.round(n).toLocaleString("hy-AM");
-}
-
-function durationDaysForEdit(
-  draftDurationDays: number | null,
-  endsAt: Date | null,
-): number {
-  if (
-    draftDurationDays != null &&
-    draftDurationDays >= 1 &&
-    draftDurationDays <= 90
-  ) {
-    return draftDurationDays;
-  }
-  if (!endsAt) {
-    return 7;
-  }
-  const ms = endsAt.getTime() - Date.now();
-  if (ms <= 0) {
-    return 7;
-  }
-  const d = Math.ceil(ms / (24 * 60 * 60 * 1000));
-  return Math.min(90, Math.max(1, d));
 }
 
 export default async function EditTenderPage({ params }: Props) {
@@ -213,7 +192,11 @@ export default async function EditTenderPage({ params }: Props) {
       ? (locationOptions.find((o) => o.id === tender.locationId)?.label ?? "")
       : "";
   const step = Math.min(Math.max(tender.draftWizardStep ?? 1, 1), 10);
-  const durationDays = durationDaysForEdit(tender.draftDurationDays, tender.endsAt);
+  const schedule = scheduleFromStored({
+    startsAt: tender.startsAt,
+    auctionDurationMinutes: tender.auctionDurationMinutes,
+    draftDurationDays: tender.draftDurationDays,
+  });
 
   const initialDraft: CreateTenderInitialDraft = {
     id: tender.id,
@@ -228,9 +211,11 @@ export default async function EditTenderPage({ params }: Props) {
     locationId: tender.locationId,
     locationLabel,
     address: tender.address ?? "",
-    durationDays,
+    auctionDate: schedule.date,
+    auctionTime: schedule.time,
+    auctionDurationHours: schedule.durationHours,
     wizardStep: step,
-    isBlindBidding: tender.isBlindBidding,
+    isBlindBidding: true,
     images: tender.images.map((im) => ({ id: im.id, url: im.url })),
     documents: tender.documents.map((d) => ({
       id: d.id,
