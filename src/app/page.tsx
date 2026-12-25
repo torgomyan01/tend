@@ -20,6 +20,7 @@ import {
   Zap,
 } from "lucide-react";
 import Link from "next/link";
+import { LiveActivityPanel } from "@/components/live-activity-panel";
 import { FeaturedTenderSlider } from "@/components/featured-tender-slider";
 import { HomeCategoriesMarquee } from "@/components/home-categories-marquee";
 import { HOME_FAQ_ITEMS, HomeFaq } from "@/components/home-faq";
@@ -28,6 +29,8 @@ import { SupportContactLinks } from "@/components/support-contact-links";
 import { HomeStatsCounter } from "@/components/home-stats-counter";
 import { ServiceSearch } from "@/components/service-search";
 import { SiteHeader } from "@/components/site-header";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import { getFeaturedHomeTenders } from "@/lib/home-featured-tenders";
 import { getHomeStats } from "@/lib/home-stats";
 import { ROUTES } from "@/lib/routes";
@@ -49,7 +52,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const heroBadges = [
-  { icon: ShieldCheck, label: "Փակ առաջարկներ" },
+  { icon: ShieldCheck, label: "Կենդանի մրցույթ" },
   { icon: Zap, label: "Արագ համեմատություն" },
   { icon: BadgeCheck, label: "Ստուգված մասնագետներ" },
 ];
@@ -57,7 +60,7 @@ const heroBadges = [
 const heroQuickStats = [
   { value: "0 ֏", label: "Մրցույթ տեղադրելը անվճար է" },
   { value: "24/7", label: "Հասանելի հարթակ" },
-  { value: "3", label: "Անվճար մասնակցություն մասնագետին" },
+  { value: "2", label: "Անվճար մասնակցություն ամսական" },
 ];
 
 const steps = [
@@ -92,7 +95,7 @@ const trustPoints = [
     icon: ShieldCheck,
     title: "Վստահելի զուգակցություն",
     description:
-      "Փակ առաջարկներ, իրական պրոֆիլներ և կարծիքներ՝ որոշում կայացնելիս ավելի քիչ ռիսկով։",
+      "Իրական պրոֆիլներ, կարծիքներ և հստակ կանոններ՝ որոշում կայացնելիս ավելի քիչ ռիսկով։",
   },
   {
     icon: Zap,
@@ -131,7 +134,7 @@ const features = [
 
 const oldWay = [
   "Ինստագրամում ու Ֆեյսբուքում որոնում, անձամբ զանգեր, անհայտ գներ։",
-  "Մասնագետները խոստանում են «ամեն ինչ կանենք», իրականում սպասում ես շաբաթներով։",
+  "Մասնագետները խոստանում են «ամեն ինչ կանենք», իրականում սպասում եք շաբաթներով։",
   "Չկա մեկ տեղ, որտեղ երևան մինչև վերջ ավարտված աշխատանքներն ու կարծիքները։",
   "Համեմատությունը անհարմար է՝ յուրաքանչյուր մասնագետի հետ առանձին նամակագրություն։",
 ];
@@ -139,16 +142,18 @@ const oldWay = [
 const tendWay = [
   "Մեկ կառուցվածքային մրցույթ՝ բյուջեով, ժամկետով և նկարներով։",
   "Մասնագետներն ավտոմատ տեսնում են առաջարկը և մրցում կենդանի մրցույթում։",
-  "Ամեն մասնագետի համար տեսնում ես վարկանիշ, ավարտված մրցույթներ և կարծիքներ։",
+  "Ամեն մասնագետի համար տեսնում եք վարկանիշ, ավարտված մրցույթներ և կարծիքներ։",
   "Բոլոր առաջարկները՝ մեկ պատկերում՝ գին, ժամկետ, փորձ, նամակ։",
 ];
 
 export default async function Home() {
-  const [categories, featuredTenders, stats] = await Promise.all([
+  const [categories, featuredTenders, stats, session] = await Promise.all([
     getServiceCategories(),
     getFeaturedHomeTenders(5),
     getHomeStats(),
+    getServerSession(authOptions),
   ]);
+  const userId = session?.user?.id ?? null;
 
   const hasStats =
     stats.activeTenders > 0 ||
@@ -168,6 +173,16 @@ export default async function Home() {
       <SiteHeader />
 
       <main>
+        {userId ? (
+          <div className="site-container pt-4 sm:pt-6">
+            <LiveActivityPanel
+              userId={userId}
+              heading="Ձեր ընթացիկ մրցույթները"
+              description="Եթե մրցույթ ունեք հայտարարած կամ մասնակցում եք, այստեղ երևում է ժամանակը և ընթացքը։"
+            />
+          </div>
+        ) : null}
+
         {/* HERO ------------------------------------------------------------ */}
         <section className="relative">
           <div
@@ -417,7 +432,7 @@ export default async function Home() {
                 id="trust-heading"
                 className="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-5xl"
               >
-                Մենք մոտ ենք քեզ՝ մատչելի, վստահելի և արագ։
+                Մենք մոտ ենք ձեզ՝ մատչելի, վստահելի և արագ։
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">
                 Tend.am-ը ցույց է տալիս, որ հարթակը կառուցված է մարդկանց միջև
@@ -649,7 +664,7 @@ export default async function Home() {
               <ul className="mt-7 space-y-3">
                 {[
                   "Բյուջեի վերահսկողություն և համեմատություն",
-                  "Անձնական դեպք-մենեջեր լուրջ պատվերների համար",
+                  "Աջակցություն՝ բողոքի և հարցերի դեպքում",
                   "Անվճար մրցույթ՝ առանց թաքնված միջնորդավճարների",
                 ].map((item) => (
                   <li
@@ -687,13 +702,13 @@ export default async function Home() {
                 Վճարեք միայն իրական հնարավորության համար։
               </h2>
               <p className="mt-5 text-lg leading-8 text-slate-800">
-                Յուրաքանչյուր առաջարկ արժե 1000 ֏ կամ օգտագործվում է
-                բաժանորդագրության ամսական սահմանաչափից։ Փակ առաջարկների
-                համակարգը պահում է մրցակցությունը արդար։
+                Մասնակցության վճարը կախված է մրցույթի բյուջեից, կամ օգտագործվում
+                է բաժանորդագրության ամսական սահմանաչափը։ Մրցույթի ընթացքում
+                երևում է միայն ընթացիկ նվազագույն գինը։
               </p>
               <ul className="mt-7 space-y-3">
                 {[
-                  "Առաջին 3 առաջարկն ամբողջությամբ անվճար են",
+                  "Ամեն ամիս առաջին 2 մասնակցությունն անվճար է",
                   "Ամսական փաթեթ՝ ակտիվ մասնագետների համար",
                   "Տեսանելի վարկանիշ և ավարտված մրցույթներ",
                 ].map((item) => (
@@ -747,8 +762,8 @@ export default async function Home() {
                   Տեղադրեք ձեր առաջին մրցույթը հենց հիմա։
                 </h2>
                 <p className="mt-5 max-w-xl text-base leading-7 text-slate-900 sm:text-lg">
-                  Ընդամենը մի քանի րոպե, և մասնագետները կուղարկեն փակ
-                  առաջարկներ՝ գին, ժամկետ ու ուղեկցող նամակ։ Ընտրեք լավագույնը։
+                  Ընդամենը մի քանի րոպե, և մասնագետները կհերթագրվեն ու կառաջարկեն
+                  գին, ժամկետ ու ուղեկցող նամակ։ Ընտրեք լավագույնը։
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
                   <Link

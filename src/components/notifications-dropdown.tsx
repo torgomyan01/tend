@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useUnreadCounts } from "@/components/unread-counts";
 import {
   NOTIFICATION_CATEGORY_LABELS,
   NOTIFICATION_FILTER_TABS,
@@ -70,10 +71,13 @@ export function NotificationsDropdown({ isLoggedIn, className = "" }: Props) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<NotificationFilterTab>("all");
   const [items, setItems] = useState<NotificationItem[]>([]);
-  const [unreadCount, setUnreadCount] = useState(0);
+  const {
+    notificationUnread: unreadCount,
+    setNotificationUnread,
+    refreshNotifications,
+  } = useUnreadCounts();
   const [loading, setLoading] = useState(false);
   const [markingAll, setMarkingAll] = useState(false);
-  const showDebug = process.env.NODE_ENV === "development";
 
   const fetchNotifications = useCallback(async () => {
     if (!isLoggedIn) return;
@@ -92,38 +96,19 @@ export function NotificationsDropdown({ isLoggedIn, className = "" }: Props) {
         unreadCount?: number;
       };
       setItems(data.items ?? []);
-      setUnreadCount(data.unreadCount ?? 0);
+      setNotificationUnread(data.unreadCount ?? 0);
     } catch {
       setItems([]);
     } finally {
       setLoading(false);
     }
-  }, [isLoggedIn, filter]);
-
-  const fetchUnreadCount = useCallback(async () => {
-    if (!isLoggedIn) return;
-    try {
-      const res = await fetch("/api/account/notifications/unread-count", {
-        cache: "no-store",
-      });
-      if (!res.ok) return;
-      const data = (await res.json()) as { unreadCount?: number };
-      setUnreadCount(data.unreadCount ?? 0);
-    } catch {
-      /* ignore */
-    }
-  }, [isLoggedIn]);
+  }, [isLoggedIn, filter, setNotificationUnread]);
 
   useEffect(() => {
     if (!isLoggedIn) {
-      setUnreadCount(0);
       setItems([]);
-      return;
     }
-    void fetchUnreadCount();
-    const id = window.setInterval(() => void fetchUnreadCount(), 30_000);
-    return () => window.clearInterval(id);
-  }, [isLoggedIn, fetchUnreadCount]);
+  }, [isLoggedIn]);
 
   useEffect(() => {
     if (!open || !isLoggedIn) return;
@@ -147,7 +132,7 @@ export function NotificationsDropdown({ isLoggedIn, className = "" }: Props) {
       body: JSON.stringify({ ids, read: true }),
     });
     await fetchNotifications();
-    void fetchUnreadCount();
+    void refreshNotifications();
   }
 
   async function markAllRead() {
@@ -159,7 +144,7 @@ export function NotificationsDropdown({ isLoggedIn, className = "" }: Props) {
         body: JSON.stringify({ markAll: true, read: true }),
       });
       await fetchNotifications();
-      setUnreadCount(0);
+      setNotificationUnread(0);
     } finally {
       setMarkingAll(false);
     }
@@ -224,7 +209,7 @@ export function NotificationsDropdown({ isLoggedIn, className = "" }: Props) {
                 ) : (
                   <CheckCheck className="size-3.5" />
                 )}
-                Բոլորը
+                Կարդալ բոլորը
               </button>
             ) : null}
           </div>
@@ -291,30 +276,18 @@ export function NotificationsDropdown({ isLoggedIn, className = "" }: Props) {
                         <p className="mt-0.5 line-clamp-3 text-xs font-semibold leading-relaxed text-slate-600">
                           {item.body}
                         </p>
-                        {showDebug ? (
-                          <p className="mt-2 font-mono text-[10px] leading-relaxed text-slate-400">
-                            id:{item.id.slice(-8)} · {item.kind}
-                            <br />
-                            TG:{item.sentTelegram ? "✓" : "—"} Email:
-                            {item.sentEmail ? "✓" : "—"}
-                            {item.tenderId
-                              ? ` · tender:${item.tenderId.slice(-6)}`
-                              : ""}
-                          </p>
-                        ) : (
-                          <div className="mt-2 flex items-center gap-2 text-[10px] font-semibold text-slate-400">
-                            {item.sentTelegram ? (
-                              <span className="inline-flex items-center gap-0.5">
-                                <Send className="size-3" /> Telegram
-                              </span>
-                            ) : null}
-                            {item.sentEmail ? (
-                              <span className="inline-flex items-center gap-0.5">
-                                <Mail className="size-3" /> Email
-                              </span>
-                            ) : null}
-                          </div>
-                        )}
+                        <div className="mt-2 flex items-center gap-2 text-[10px] font-semibold text-slate-400">
+                          {item.sentTelegram ? (
+                            <span className="inline-flex items-center gap-0.5">
+                              <Send className="size-3" /> Telegram
+                            </span>
+                          ) : null}
+                          {item.sentEmail ? (
+                            <span className="inline-flex items-center gap-0.5">
+                              <Mail className="size-3" /> Էլ․ փոստ
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
                     </div>
                   </button>
@@ -323,11 +296,6 @@ export function NotificationsDropdown({ isLoggedIn, className = "" }: Props) {
             )}
           </ul>
 
-          {showDebug ? (
-            <p className="border-t border-slate-100 bg-slate-50 px-3 py-2 text-center text-[10px] font-semibold text-slate-400">
-              Debug mode — ցուցադրվում են kind / id / ուղարկման ալիքները
-            </p>
-          ) : null}
         </div>
       ) : null}
     </div>

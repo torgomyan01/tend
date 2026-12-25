@@ -104,13 +104,13 @@ export function ResetPasswordForm({ initialToken }: Props) {
   return (
     <form className="space-y-5" onSubmit={(e) => void submit(e)}>
       <label className="block">
-        <span className="text-sm font-black text-slate-700">Վերականգնման token</span>
+        <span className="text-sm font-black text-slate-700">Վերականգնման կոդ</span>
         <span className="mt-2 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3">
           <LockKeyhole className="size-5 text-slate-400" />
           <input
             value={token}
             onChange={(e) => setToken(e.target.value)}
-            placeholder="token…"
+            placeholder="Կոդը նամակից կամ հղումից"
             disabled
             className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-slate-400 disabled:cursor-not-allowed disabled:opacity-60"
           />

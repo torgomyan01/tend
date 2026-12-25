@@ -5,6 +5,7 @@ import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { RegisteredTenderCard } from "@/components/registered-tender-card";
 import { SiteHeader } from "@/components/site-header";
+import { ensureUserAuctionNotifications } from "@/lib/auction-live-notify";
 import { authOptions } from "@/lib/auth";
 import { getAuctionPhase, type AuctionPhase } from "@/lib/auction-schedule";
 import { formatNumber } from "@/lib/format";
@@ -61,6 +62,7 @@ export default async function RegisteredTendersPage({ searchParams }: Props) {
   const params = await searchParams;
   const filter = parseFilter(params.phase);
   const userId = session.user.id;
+  await ensureUserAuctionNotifications(userId);
   const now = new Date();
   const bids = await prisma.bid.findMany({
     where: {

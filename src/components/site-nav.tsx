@@ -22,7 +22,10 @@ export function SiteNav() {
   const pathname = usePathname() ?? "/";
 
   return (
-    <nav className="hidden items-center gap-8 text-sm font-semibold lg:flex">
+    <nav
+      aria-label="Կայքի բաժիններ"
+      className="hidden items-center gap-4 text-sm font-semibold md:flex lg:gap-8"
+    >
       <Link
         className={navLinkClass(isActivePath(pathname, ROUTES.tenders))}
         href={ROUTES.tenders}

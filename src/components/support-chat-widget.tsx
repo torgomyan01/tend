@@ -55,7 +55,6 @@ export function SupportChatWidget() {
   const hideOnAdmin = pathname.startsWith("/admin");
   const hideOnMessages = pathname === "/messages" || pathname.startsWith("/messages/");
   const hideWidget = hideOnAdmin || hideOnMessages;
-  const showDebug = process.env.NODE_ENV === "development";
 
   useEffect(() => {
     lastMessageAtRef.current = messages.at(-1)?.createdAt ?? null;
@@ -260,27 +259,12 @@ export function SupportChatWidget() {
                     ? `📎 ${unreadPreview.attachments.length} ֆայլ`
                     : "Նոր հաղորդագրություն")}
               </p>
-              {showDebug ? (
-                <p className="mt-2 font-mono text-[10px] leading-relaxed text-slate-500">
-                  id:{unreadPreview.id.slice(-8)} · STAFF
-                  <br />
-                  {new Date(unreadPreview.createdAt).toLocaleString("hy-AM")}
-                  {unreadPreview.attachments.length > 0
-                    ? ` · files:${unreadPreview.attachments.length}`
-                    : ""}
-                </p>
-              ) : null}
             </>
           ) : (
             <p className="mt-1 text-sm font-semibold text-slate-700">
               Սեղմեք՝ զրույցը բացելու համար
             </p>
           )}
-          {showDebug ? (
-            <p className="mt-2 border-t border-amber-200/80 pt-2 text-center text-[10px] font-semibold text-amber-700/80">
-              Debug — support unread preview
-            </p>
-          ) : null}
         </button>
       ) : null}
 

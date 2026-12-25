@@ -63,11 +63,11 @@ export default async function AccountVerifyPage({ searchParams }: Props) {
             className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200"
           >
             <ArrowLeft className="size-4" />
-            Ելք
+            Վերադառնալ մուտքին
           </Link>
 
           <h1 className="mt-8 text-3xl font-black tracking-tight">
-            Ավարտեք հաշվի վերիֆիկացիան
+            Ավարտեք հաշվի հաստատումը
           </h1>
           <p className="mt-3 text-base leading-7 text-slate-600">
             Ընտրեք Telegram կամ էլ․ փոստ՝ հաշիվը ակտիվացնելու համար։

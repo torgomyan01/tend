@@ -17,7 +17,7 @@ export const ROUTES = {
   accountWallet: "/account/wallet",
   accountWalletReturn: (orderNumber: string | number) =>
     `/account/wallet/return/${orderNumber}`,
-  /** Կատարողի ընթացիկ պաշտպանված աշխատանքներ */
+  /** Ընտրված կատարողով ընթացիկ և ավարտված աշխատանքներ */
   accountMyWork: "/account/my-work",
   verifyEmail: "/verify-email",
   myTenders: "/tenders?scope=my",

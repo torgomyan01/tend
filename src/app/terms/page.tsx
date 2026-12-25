@@ -247,7 +247,7 @@ export default function TermsPage() {
                 Հաստատված հաշվի մրցույթը սովորաբար անմիջապես դառնում է{" "}
                 <strong className="text-slate-900">«Ակտիվ»</strong>։ Նոր կամ
                 ռիսկային պատվերները կարող են սկսել{" "}
-                <strong className="text-slate-900">«Քննարկում» (REVIEW)</strong>{" "}
+                <strong className="text-slate-900">«Ստուգման մեջ»</strong>{" "}
                 կարգավիճակից, մինչև ադմինիստրատորը ստուգի։
               </p>
               <p>

@@ -29,13 +29,14 @@ import {
   type MonthlyActivity,
 } from "@/components/account-analytics";
 import { AccountTypeBadge } from "@/components/account-type-badge";
+import { LiveActivityPanel } from "@/components/live-activity-panel";
 import { SiteHeader } from "@/components/site-header";
 import {
   type AccountTypeValue,
   isLegalEntity,
 } from "@/lib/account-type";
 import { tenderAwaitsPerformerChoice } from "@/lib/auction";
-import { ensureAuctionEndedNotifications } from "@/lib/auction-ended-notify";
+import { ensureUserAuctionNotifications } from "@/lib/auction-live-notify";
 import { authOptions } from "@/lib/auth";
 import { initialsFromName } from "@/lib/bid-teaser";
 import { formatAmd, formatDateTime } from "@/lib/format";
@@ -66,7 +67,7 @@ export default async function AccountPage() {
   }
 
   const userId = session.user.id;
-  await ensureAuctionEndedNotifications(userId);
+  await ensureUserAuctionNotifications(userId);
   const activitySince = new Date();
   activitySince.setHours(0, 0, 0, 0);
   activitySince.setMonth(activitySince.getMonth() - 5, 1);
@@ -239,9 +240,9 @@ export default async function AccountPage() {
   const tenderStatusSlices: AnalyticsSlice[] = (
     [
       ["DRAFT", "Սևագիր", "#94a3b8"],
-      ["REVIEW", "Դիտարկում", "#f59e0b"],
+      ["REVIEW", "Ստուգման մեջ", "#f59e0b"],
       ["ACTIVE", "Ակտիվ", "#10b981"],
-      ["AWARDED", "Հանձնված", "#0ea5e9"],
+      ["AWARDED", "Կատարողն ընտրված է", "#0ea5e9"],
       ["COMPLETED", "Ավարտված", "#6366f1"],
       ["CANCELLED", "Չեղարկված", "#f43f5e"],
       ["EXPIRED_UNAWARDED", "Ժամկ. անցած", "#a8a29e"],
@@ -257,7 +258,7 @@ export default async function AccountPage() {
   const bidStatusSlices: AnalyticsSlice[] = (
     [
       ["ACCEPTED", "Ընդունված", "#10b981"],
-      ["SHORTLISTED", "Կարճ ցուցակ", "#0ea5e9"],
+      ["SHORTLISTED", "Կարճ ցուցակում", "#0ea5e9"],
       ["PENDING", "Սպասման մեջ", "#f59e0b"],
       ["REJECTED", "Մերժված", "#f43f5e"],
       ["WITHDRAWN", "Հետ կանչված", "#94a3b8"],
@@ -285,6 +286,11 @@ export default async function AccountPage() {
 
       <main className="pb-16 pt-4 sm:pb-20">
         <div className="site-container flex flex-col gap-6">
+          <LiveActivityPanel
+            userId={userId}
+            heading="Ձեր ընթացիկ մրցույթները"
+            description="Մեկնարկ, մնացած ժամանակ և իրական մասնակիցների շարժը՝ մեկ հայացքով։"
+          />
           {/* HERO */}
           <section className="relative overflow-hidden rounded-4xl bg-white shadow-[0_8px_40px_-12px_rgba(15,23,42,0.18)] ring-1 ring-slate-200/80">
             <div className="relative h-32 overflow-hidden sm:h-40" aria-hidden>

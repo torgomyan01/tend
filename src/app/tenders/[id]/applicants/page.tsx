@@ -21,7 +21,7 @@ import {
   getAuctionLowestPrice,
   getRecentAuctionPriceEvents,
 } from "@/lib/auction";
-import { ensureAuctionEndedNotifications } from "@/lib/auction-ended-notify";
+import { ensureUserAuctionNotifications } from "@/lib/auction-live-notify";
 import { formatDateTime } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -144,7 +144,7 @@ export default async function TenderApplicantsPage({ params }: Props) {
     redirect(ROUTES.tenderDetail(tenderId));
   }
 
-  await ensureAuctionEndedNotifications(session.user.id);
+  await ensureUserAuctionNotifications(session.user.id);
 
   const reviewOpen =
     tender.status !== "ACTIVE" || auctionReviewOpen(tender);

@@ -98,26 +98,30 @@ export function LoginForm({ googleEnabled = false }: Props) {
       <form className="space-y-6" onSubmit={handleSubmit}>
         <label className="block">
           <span className="text-sm font-black text-slate-700">Հեռախոսահամար</span>
-          <span className="mt-2 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3">
+          <span className="mt-2 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-200">
             <Phone className="size-5 text-slate-400" />
             <PhoneInput value={phone} onValueChange={setPhone} required />
           </span>
         </label>
 
-        <label className="block">
-          <span className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <span className="text-sm font-black text-slate-700">Գաղտնաբառ</span>
+        <div className="block">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <label htmlFor="login-password" className="text-sm font-black text-slate-700">
+              Գաղտնաբառ
+            </label>
             <Link
               href={ROUTES.forgotPassword}
               className="text-sm font-black text-amber-700 transition hover:text-amber-800"
             >
               Մոռացե՞լ եք գաղտնաբառը
             </Link>
-          </span>
-          <span className="mt-2 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3">
+          </div>
+          <span className="mt-2 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-200">
             <LockKeyhole className="size-5 text-slate-400" />
             <input
+              id="login-password"
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Ձեր գաղտնաբառը"
@@ -125,10 +129,13 @@ export function LoginForm({ googleEnabled = false }: Props) {
               className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-slate-400"
             />
           </span>
-        </label>
+        </div>
 
         {error ? (
-          <div className="rounded-3xl bg-red-50 p-4 text-sm font-bold text-red-700 ring-1 ring-red-100">
+          <div
+            role="alert"
+            className="rounded-3xl bg-red-50 p-4 text-sm font-bold text-red-700 ring-1 ring-red-100"
+          >
             {error}
           </div>
         ) : null}

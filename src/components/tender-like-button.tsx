@@ -48,7 +48,7 @@ export function TenderLikeButton({
               void readApiError(res).then((detail) =>
                 toastError(
                   "Հավանումը չպահպանվեց",
-                  detail ?? `HTTP ${res.status}`,
+                  detail ?? "Փորձեք մի փոքր ուշ։",
                 ),
               );
               return;

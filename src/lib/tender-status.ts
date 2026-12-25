@@ -3,8 +3,8 @@ import type { BidStatus, TenderStatus } from "@/generated/prisma/client";
 export const TENDER_STATUS_LABEL: Record<TenderStatus, string> = {
   DRAFT: "Սևագիր",
   ACTIVE: "Ակտիվ",
-  REVIEW: "Քննարկում",
-  AWARDED: "Հանձնված",
+  REVIEW: "Ստուգման մեջ",
+  AWARDED: "Կատարողն ընտրված է",
   COMPLETED: "Ավարտված",
   CANCELLED: "Չեղարկված",
   EXPIRED_UNAWARDED: "Ժամկետանց · կատարող չընտրված",
@@ -22,7 +22,7 @@ export const TENDER_STATUS_BADGE: Record<TenderStatus, string> = {
 
 export const BID_STATUS_LABEL: Record<BidStatus, string> = {
   PENDING: "Սպասման մեջ",
-  SHORTLISTED: "Հաստատված",
+  SHORTLISTED: "Կարճ ցուցակում",
   ACCEPTED: "Ընդունված",
   REJECTED: "Մերժված",
   WITHDRAWN: "Հետ է կանչված",

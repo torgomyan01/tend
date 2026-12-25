@@ -2,10 +2,8 @@
 
 import { MessageSquare } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useUnreadCounts } from "@/components/unread-counts";
 import { ROUTES } from "@/lib/routes";
-
-const POLL_MS = 12_000;
 
 type Props = {
   isLoggedIn: boolean;
@@ -13,28 +11,7 @@ type Props = {
 };
 
 export function MessagesNavLink({ isLoggedIn, className }: Props) {
-  const [unread, setUnread] = useState(0);
-
-  const load = useCallback(async () => {
-    if (!isLoggedIn) return;
-    try {
-      const res = await fetch("/api/messages/unread-count", {
-        cache: "no-store",
-      });
-      if (!res.ok) return;
-      const data = (await res.json()) as { unreadCount?: number };
-      setUnread(typeof data.unreadCount === "number" ? data.unreadCount : 0);
-    } catch {
-      /* ignore */
-    }
-  }, [isLoggedIn]);
-
-  useEffect(() => {
-    void load();
-    if (!isLoggedIn) return;
-    const id = window.setInterval(() => void load(), POLL_MS);
-    return () => window.clearInterval(id);
-  }, [isLoggedIn, load]);
+  const { messageUnread: unread } = useUnreadCounts();
 
   if (!isLoggedIn) return null;
 

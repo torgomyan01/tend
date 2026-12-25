@@ -1290,14 +1290,17 @@ function StepTitleOnly({
         if (code === "UNAUTHENTICATED") {
           toastError("Չեղավ", "Անհրաժեշտ է մուտք գործել։");
         } else if (code === "AI_NOT_CONFIGURED") {
-          toastError("AI-ը անջատված է", "Կարգավորված չէ գեներացիան (DEEPSEEK_API_KEY)։");
+          toastError(
+            "Օգնականը ժամանակավորապես անջատված է",
+            "Կարող եք վերնագիրը գրել ինքներդ։",
+          );
         } else if (code === "AI_QUOTA_EXCEEDED") {
           toastError(
-            "AI լիմիտը սպառված է",
-            "DeepSeek credits-ը վերջացել է։ Լիցքավորեք platform.deepseek.com-ում։",
+            "Օգնականի սահմանաչափը սպառված է",
+            "Կարող եք վերնագիրը գրել ինքներդ կամ փորձել մի փոքր ուշ։",
           );
         } else if (code === "MALFORMED_AI_RESPONSE") {
-          toastError("Չհաջողվեց", "Մոդելը տվեց անսպասելի պատասխար։ Փորձեք կրկին։");
+          toastError("Չհաջողվեց", "Չհաջողվեց ստանալ առաջարկ։ Փորձեք կրկին։");
         } else {
           toastError("Չհաջողվեց", "Վերնագիրը չստացվեց։ Փորձեք կրկին։");
         }
@@ -1412,14 +1415,17 @@ function StepDescriptionOnly({
         if (code === "UNAUTHENTICATED") {
           toastError("Չեղավ", "Անհրաժեշտ է մուտք գործել։");
         } else if (code === "AI_NOT_CONFIGURED") {
-          toastError("AI-ը անջատված է", "Կարգավորված չէ գեներացիան (DEEPSEEK_API_KEY)։");
+          toastError(
+            "Օգնականը ժամանակավորապես անջատված է",
+            "Կարող եք նկարագրությունը գրել ինքներդ։",
+          );
         } else if (code === "AI_QUOTA_EXCEEDED") {
           toastError(
-            "AI լիմիտը սպառված է",
-            "DeepSeek credits-ը վերջացել է։ Լիցքավորեք platform.deepseek.com-ում։",
+            "Օգնականի սահմանաչափը սպառված է",
+            "Կարող եք նկարագրությունը գրել ինքներդ կամ փորձել մի փոքր ուշ։",
           );
         } else if (code === "MALFORMED_AI_RESPONSE") {
-          toastError("Չհաջողվեց", "Մոդելը տվեց անսպասելի պատասխար։ Փորձեք կրկին։");
+          toastError("Չհաջողվեց", "Չհաջողվեց ստանալ առաջարկ։ Փորձեք կրկին։");
         } else {
           toastError("Չհաջողվեց", "Նկարագրությունը չստացվեց։ Փորձեք կրկին։");
         }
@@ -1828,7 +1834,7 @@ function StepThree({
             />
           </div>
           <p className="text-sm font-medium text-slate-500 sm:text-base">
-            Ամբողջ Հայաստանի մարզերը, քաղաքները և գյուղերը՝ տվյալների բազայից։
+            Ընտրեք մարզը, քաղաքը կամ գյուղը ցանկից։
           </p>
         </section>
       ) : null}

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { ensureAuctionEndedNotifications } from "@/lib/auction-ended-notify";
+import { ensureUserAuctionNotifications } from "@/lib/auction-live-notify";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ export async function GET() {
     return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   }
 
-  await ensureAuctionEndedNotifications(session.user.id);
+  await ensureUserAuctionNotifications(session.user.id);
 
   const unreadCount = await prisma.userNotification.count({
     where: { userId: session.user.id, readAt: null },

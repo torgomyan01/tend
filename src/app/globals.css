@@ -39,6 +39,23 @@ html {
   scroll-behavior: smooth;
 }
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #fff;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 /* Shared page width: header, main content, and footer stay aligned. */
 @utility site-container {
   margin-inline: auto;
@@ -122,6 +139,21 @@ html {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+body.has-owner-live-bar {
+  padding-top: var(--owner-live-bar-height, 44px);
+}
+
+html:has(body.has-owner-live-bar) {
+  scroll-padding-top: calc(var(--owner-live-bar-height, 44px) + 12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.has-owner-live-bar .animate-ping,
+  body.has-owner-live-bar .animate-pulse {
+    animation: none;
   }
 }
 

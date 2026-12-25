@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, Flame, TrendingUp, Users } from "lucide-react";
+import { Flame, TrendingUp, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Props = {
@@ -48,7 +48,6 @@ export function TenderLiveStats({
   isActive,
   endsAtIso,
 }: Props) {
-  const [viewers, setViewers] = useState<number | null>(null);
   const [msLeft, setMsLeft] = useState<number | null>(null);
   const [bidCount, setBidCount] = useState(() => initialBidCount);
 
@@ -105,31 +104,6 @@ export function TenderLiveStats({
     setMsLeft(null);
   }, [endsAtIso]);
 
-  useEffect(() => {
-    if (!isActive) {
-      setViewers(null);
-      return;
-    }
-    const base = 3 + Math.floor(Math.random() * Math.max(3, bidCount + 4));
-    setViewers(base);
-
-    const id = window.setInterval(
-      () => {
-        setViewers((current) => {
-          if (current === null) return current;
-          const drift = Math.random();
-          let next = current;
-          if (drift < 0.45) next = current - 1;
-          else if (drift < 0.9) next = current + 1;
-          else next = current + (Math.random() < 0.5 ? -2 : 2);
-          return Math.max(2, Math.min(18, next));
-        });
-      },
-      4500 + Math.floor(Math.random() * 3500),
-    );
-    return () => window.clearInterval(id);
-  }, [isActive, bidCount]);
-
   const heat = computeHeat(bidCount, msLeft);
 
   return (
@@ -145,21 +119,9 @@ export function TenderLiveStats({
       ) : null}
 
       <span className="inline-flex items-center gap-1.5 text-xs font-black text-slate-700">
-        <Eye className="size-4 text-slate-500" />
-        {viewers !== null ? (
-          <>
-            <span className="tabular-nums">{viewers}</span> հոգի դիտում են հենց
-            հիմա
-          </>
-        ) : (
-          <span className="text-slate-400">Դիտումներ թարմացվում են…</span>
-        )}
-      </span>
-
-      <span className="inline-flex items-center gap-1.5 text-xs font-black text-slate-700">
         <Users className="size-4 text-slate-500" />
         <span className="tabular-nums">{bidCount}</span>{" "}
-        {bidCount === 1 ? "առաջարկ է ստացված" : "առաջարկներ են ստացված"}
+        {bidCount === 1 ? "մասնակից է հերթագրված" : "մասնակից է հերթագրված"}
       </span>
 
       <span

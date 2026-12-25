@@ -77,6 +77,7 @@ export function TenderDetailImageGallery({
             key={img.id}
             type="button"
             onClick={() => setOpenIndex(index)}
+            aria-label={`Բացել նկարը՝ ${img.alt?.trim() || fallbackAlt}`}
             className="group overflow-hidden rounded-2xl text-left ring-1 ring-slate-200 transition hover:ring-amber-300/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

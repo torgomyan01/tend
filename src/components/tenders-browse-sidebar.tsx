@@ -111,7 +111,7 @@ function BrowseFiltersForm({
             </span>
             <span className="min-w-0">
               <span className="block text-xs font-black text-amber-800">
-                Ընտրել ինչպես գրանցման էջում
+                Ընտրել ոլորտ կամ ծառայություն
               </span>
               <span className="mt-0.5 line-clamp-3 text-sm font-bold text-slate-800">
                 {sectorSummary}
@@ -192,8 +192,8 @@ function BrowseFiltersForm({
           </label>
         </div>
         <p className="text-[11px] font-semibold leading-relaxed text-slate-500">
-          Ցուցադրվում են մրցույթներ, որոնց բյուջեի միջակայքը հատում է ընտրած
-          սահմանները (եթե թողնեք դատարկ՝ չի զտվի)։
+          Ցույց կտրվեն այն մրցույթները, որոնց բյուջեն համընկնում է ձեր նշած
+          գումարի հետ։ Դատարկ թողնելու դեպքում բյուջեն չի զտվի։
         </p>
       </div>
 
@@ -223,8 +223,8 @@ function BrowseFiltersForm({
           className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-amber-700"
         >
           <option value="">Ամբողջը</option>
-          <option value="yes">Միայն փակ (blind)</option>
-          <option value="no">Միայն բաց</option>
+          <option value="yes">Միայն փակ գներով</option>
+          <option value="no">Միայն բաց գներով</option>
         </select>
       </label>
 

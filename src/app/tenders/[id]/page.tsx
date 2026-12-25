@@ -50,7 +50,7 @@ import {
   getRecentAuctionPriceEvents,
   tenderAwaitsPerformerChoice,
 } from "@/lib/auction";
-import { ensureAuctionEndedNotifications } from "@/lib/auction-ended-notify";
+import { ensureUserAuctionNotifications } from "@/lib/auction-live-notify";
 import { expireOverdueTenderContracts } from "@/lib/contract-expiry";
 
 export const dynamic = "force-dynamic";
@@ -85,6 +85,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const isPublic = tender.status === "ACTIVE";
+  if (!isPublic) {
+    return buildPageMetadata({
+      title: "Մրցույթ",
+      path: ROUTES.tenderDetail(id),
+      robots: NOINDEX_FOLLOW,
+    });
+  }
+
   const cityBit = tender.city ? ` · ${tender.city}` : "";
   const description = plainTextSnippet(
     `Մրցույթ՝ ${tender.title}. ${tender.category}${cityBit}. ${tender.description}`,
@@ -99,7 +107,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: seoTitle,
     description,
     path: ROUTES.tenderDetail(id),
-    robots: isPublic ? undefined : NOINDEX_FOLLOW,
     ogType: "article",
     images: imageUrl
       ? [{ url: imageUrl, alt: tender.title }]
@@ -153,8 +160,8 @@ export default async function TenderDetailPage({ params }: Props) {
   }
 
   const isOwner = session?.user?.id === tender.clientId;
-  if (isOwner && session?.user?.id) {
-    await ensureAuctionEndedNotifications(session.user.id);
+  if (session?.user?.id) {
+    await ensureUserAuctionNotifications(session.user.id);
   }
   const canEditTender =
     isOwner &&
@@ -167,11 +174,33 @@ export default async function TenderDetailPage({ params }: Props) {
     providerId && awardedProviderId !== null && awardedProviderId === providerId,
   );
 
+  const existingBid = providerId
+    ? await prisma.bid.findUnique({
+        where: {
+          tenderId_providerId: {
+            tenderId: tender.id,
+            providerId,
+          },
+        },
+        select: {
+          id: true,
+          ownerContactSharedAt: true,
+          bidFeeAmount: true,
+          bidFeeRefundedAt: true,
+          bidFeeRefundedAmount: true,
+          bidFeeRefundReason: true,
+          price: true,
+        },
+      })
+    : null;
+  const isParticipant = Boolean(existingBid);
+
   const canViewTender =
     tender.status === "ACTIVE" ||
     isOwner ||
-    ((tender.status === "AWARDED" || tender.status === "COMPLETED") &&
-      isWinner);
+    (isParticipant &&
+      tender.status !== "DRAFT" &&
+      tender.status !== "REVIEW");
 
   if (!canViewTender) {
     notFound();
@@ -185,31 +214,9 @@ export default async function TenderDetailPage({ params }: Props) {
           isWinner)),
   );
 
-  const [
-    existingBid,
-    tenderReviewsRaw,
-  ] = await Promise.all([
-    providerId
-      ? prisma.bid.findUnique({
-          where: {
-            tenderId_providerId: {
-              tenderId: tender.id,
-              providerId,
-            },
-          },
-          select: {
-            id: true,
-            ownerContactSharedAt: true,
-            bidFeeAmount: true,
-            bidFeeRefundedAt: true,
-            bidFeeRefundedAmount: true,
-            bidFeeRefundReason: true,
-            price: true,
-          },
-        })
-      : Promise.resolve(null),
+  const tenderReviewsRaw =
     tender.status === "COMPLETED"
-      ? prisma.review.findMany({
+      ? await prisma.review.findMany({
           where: { tenderId: tender.id },
           select: {
             reviewerId: true,
@@ -220,8 +227,7 @@ export default async function TenderDetailPage({ params }: Props) {
             moderationStatus: true,
           },
         })
-      : Promise.resolve([]),
-  ]);
+      : [];
 
   const pendingContractRow =
     tender.status === "ACTIVE" && !tender.awardedBidId
@@ -805,7 +811,7 @@ export default async function TenderDetailPage({ params }: Props) {
                   </div>
                   <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
                     <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-                      Ստացված առաջարկներ
+                      Հերթագրված մասնակիցներ
                     </p>
                     <p className="mt-1 text-lg font-black text-slate-900">
                       {tender._count.bids}
@@ -828,8 +834,9 @@ export default async function TenderDetailPage({ params }: Props) {
                 tender.status === "ACTIVE" &&
                 tender.isBlindBidding ? (
                   <p className="rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-slate-200">
-                    Այս մրցույթում առաջարկների գները և տեքստերը փակ են մինչև
-                    վերջնաժամկետը կամ պատվիրատուի քայլերը՝ ըստ հարթակի կանոնների։
+                    Մրցույթի ընթացքում երևում է միայն ընթացիկ նվազագույն գինը։
+                    Մյուս մասնակիցների նամակներն ու ֆայլերը բացվում են ավարտից
+                    հետո՝ պատվիրատուի համար։
                   </p>
                 ) : null}
 

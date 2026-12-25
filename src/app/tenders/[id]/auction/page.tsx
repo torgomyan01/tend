@@ -6,6 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { TenderAuctionRoom } from "@/components/tender-auction-room";
 import { TenderLikeButton } from "@/components/tender-like-button";
+import { ensureUserAuctionNotifications } from "@/lib/auction-live-notify";
 import { authOptions } from "@/lib/auth";
 import {
   getAuctionPhase,
@@ -34,10 +35,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const tender = await prisma.tender.findUnique({
     where: { id },
-    select: { title: true },
+    select: { title: true, status: true },
   });
+  const title =
+    tender?.status === "ACTIVE"
+      ? `Մրցույթի սենյակ՝ ${tender.title}`
+      : "Մրցույթի սենյակ";
   return {
-    title: tender ? `Մրցույթի սենյակ՝ ${tender.title}` : "Մրցույթի սենյակ",
+    title,
     robots: NOINDEX_NOFOLLOW,
   };
 }
@@ -67,6 +72,7 @@ export default async function TenderAuctionPage({ params }: Props) {
   if (!tender) notFound();
 
   const viewerId = session.user.id;
+  await ensureUserAuctionNotifications(viewerId);
   if (tender.clientId === viewerId) {
     redirect(ROUTES.tenderDetail(tender.id));
   }

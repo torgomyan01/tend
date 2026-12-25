@@ -44,6 +44,25 @@ export async function GET(
     return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
   }
 
+  const viewerId = session?.user?.id ?? null;
+  const isOwner = viewerId === tender.clientId;
+  const viewerBid = viewerId
+    ? await prisma.bid.findUnique({
+        where: {
+          tenderId_providerId: {
+            tenderId,
+            providerId: viewerId,
+          },
+        },
+        select: { id: true },
+      })
+    : null;
+  const canSeeAuction =
+    tender.status === "ACTIVE" || isOwner || Boolean(viewerBid);
+  if (!canSeeAuction) {
+    return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
+  }
+
   const blockingContract = await prisma.tenderContract.findFirst({
     where: {
       tenderId,

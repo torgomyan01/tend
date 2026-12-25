@@ -21,7 +21,7 @@ import {
   TendersBrowseSidebar,
 } from "@/components/tenders-browse-sidebar";
 import { tenderAwaitsPerformerChoice } from "@/lib/auction";
-import { ensureAuctionEndedNotifications } from "@/lib/auction-ended-notify";
+import { ensureUserAuctionNotifications } from "@/lib/auction-live-notify";
 import { authOptions } from "@/lib/auth";
 import { formatAmd, formatDateTime, formatNumber } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
@@ -377,7 +377,7 @@ export default async function TendersPage({
   }
 
   if (scope === "my" && userId) {
-    await ensureAuctionEndedNotifications(userId);
+    await ensureUserAuctionNotifications(userId);
   }
 
   const awaitingChoiceFilter =
@@ -1300,7 +1300,7 @@ function TenderCard({
               {isBlindBidding ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-slate-950 px-2.5 py-0.5 text-[11px] font-black text-amber-300">
                   <EyeOff className="size-3 shrink-0" />
-                  Փակ առաջարկներ
+                  Գները փակ են մինչև ավարտը
                 </span>
               ) : null}
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-black text-amber-800 ring-1 ring-amber-200">

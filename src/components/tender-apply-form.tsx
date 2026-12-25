@@ -82,6 +82,10 @@ export function TenderApplyForm({
   const router = useRouter();
   const imageInputId = useId();
   const documentInputId = useId();
+  const priceId = useId();
+  const daysId = useId();
+  const letterId = useId();
+  const submitHintId = useId();
   const imageInputRef = useRef<HTMLInputElement>(null);
   const documentInputRef = useRef<HTMLInputElement>(null);
   const submitLockRef = useRef(false);
@@ -257,18 +261,26 @@ export function TenderApplyForm({
         </p>
 
         {submitError ? (
-          <p className="mt-4 rounded-2xl bg-rose-50 px-4 py-3 text-xs font-bold text-rose-900 ring-1 ring-rose-200">
+          <p
+            role="alert"
+            className="mt-4 rounded-2xl bg-rose-50 px-4 py-3 text-xs font-bold text-rose-900 ring-1 ring-rose-200"
+          >
             {submitError}
           </p>
         ) : null}
 
         <div className="mt-5 space-y-5">
           <div className="space-y-2">
-            <label className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">
+            <label
+              htmlFor={priceId}
+              className="text-xs font-black uppercase tracking-[0.14em] text-slate-600"
+            >
               Սկզբնական գինը (֏)
             </label>
             <input
+              id={priceId}
               inputMode="numeric"
+              autoComplete="off"
               placeholder="օրինակ՝ 250,000"
               value={price}
               disabled={submitting}
@@ -290,11 +302,16 @@ export function TenderApplyForm({
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">
+            <label
+              htmlFor={daysId}
+              className="text-xs font-black uppercase tracking-[0.14em] text-slate-600"
+            >
               Կատարման ժամկետ (օր)
             </label>
             <input
+              id={daysId}
               inputMode="numeric"
+              autoComplete="off"
               placeholder="օրինակ՝ 14"
               value={days}
               disabled={submitting}
@@ -307,7 +324,10 @@ export function TenderApplyForm({
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">
+              <label
+                htmlFor={letterId}
+                className="text-xs font-black uppercase tracking-[0.14em] text-slate-600"
+              >
                 Հաղորդագրություն
               </label>
               <span
@@ -321,6 +341,7 @@ export function TenderApplyForm({
               </span>
             </div>
             <textarea
+              id={letterId}
               placeholder="Ներկայացրեք ձեր փորձը և մոտեցումը…"
               value={coverLetter}
               disabled={submitting}
@@ -426,9 +447,20 @@ export function TenderApplyForm({
             ) : null}
           </div>
 
+          {!detailsValid ? (
+            <p
+              id={submitHintId}
+              className="text-xs font-semibold leading-5 text-slate-600"
+            >
+              Շարունակելու համար գրեք գինը, կատարման օրերը և առնվազն 30 նիշ
+              հաղորդագրություն։
+            </p>
+          ) : null}
+
           <button
             type="button"
             disabled={!detailsValid || submitting}
+            aria-describedby={!detailsValid ? submitHintId : undefined}
             onClick={() => void submitBid()}
             className="flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-600 px-4 py-3.5 text-sm font-black text-white transition hover:bg-amber-700 disabled:opacity-50"
           >

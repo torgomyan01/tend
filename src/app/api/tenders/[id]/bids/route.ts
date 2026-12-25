@@ -24,6 +24,7 @@ import {
   getAuctionPhase,
   nextAntiSnipeEndsAt,
 } from "@/lib/auction-schedule";
+import { notifyOwnerAuctionPriceLoweredByProvider } from "@/lib/auction-rhythm-notify";
 
 export const dynamic = "force-dynamic";
 
@@ -520,6 +521,7 @@ export async function PATCH(
         where: { id: tenderId },
         select: {
           id: true,
+          title: true,
           status: true,
           clientId: true,
           startsAt: true,
@@ -628,10 +630,29 @@ export async function PATCH(
         price: nextPrice,
         lowestPrice: nextPrice,
         endsAt: endsAt?.toISOString() ?? null,
+        clientId: tender.clientId,
+        tenderTitle: tender.title,
       };
     });
 
-    return NextResponse.json({ ok: true, ...result });
+    try {
+      await notifyOwnerAuctionPriceLoweredByProvider({
+        clientId: result.clientId,
+        providerId,
+        tenderId,
+        tenderTitle: result.tenderTitle,
+        priceAmd: result.price,
+      });
+    } catch (notifyError) {
+      console.error("[PATCH /api/tenders/[id]/bids] notify", notifyError);
+    }
+
+    return NextResponse.json({
+      ok: true,
+      price: result.price,
+      lowestPrice: result.lowestPrice,
+      endsAt: result.endsAt,
+    });
   } catch (error: unknown) {
     const code =
       error &&

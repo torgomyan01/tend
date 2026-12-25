@@ -166,7 +166,7 @@ export function FeaturedTenderSlider({ tenders }: Props) {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-bold text-slate-500">
-                  Փակ առաջարկներ
+                  Հերթագրված մասնակիցներ
                 </p>
                 <p className="mt-1 text-2xl font-black sm:text-3xl">
                   {activeTender.bidCount} առաջարկ

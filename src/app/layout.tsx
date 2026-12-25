@@ -47,13 +47,21 @@ export default function RootLayout({
         <JsonLd data={siteGraph()} />
       </head>
       <body className="min-h-full">
+        <a
+          href="#main-content"
+          className="skip-link"
+        >
+          Անցնել բովանդակությանը
+        </a>
         <NextTopLoader
           color="#f59e0b"
           height={3}
           showSpinner={false}
           shadow="0 0 12px rgba(245, 158, 11, 0.45)"
         />
-        <Providers>{children}</Providers>
+        <Providers>
+          <div id="main-content">{children}</div>
+        </Providers>
       </body>
     </html>
   );

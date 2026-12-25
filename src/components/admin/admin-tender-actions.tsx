@@ -203,7 +203,7 @@ export function AdminTenderActions({
       } else if (data?.delivered === false) {
         toastError(
           "Telegram",
-          "Bot token-ը բացակայում է կամ ուղարկումը ձախողվեց։",
+          "Telegram ուղարկումը չհաջողվեց։ Ստուգեք կարգավորումները։",
         );
       } else {
         toastSuccess("Ուղարկվեց", "Հաղորդագրությունը Telegram-ով ուղարկվել է։");
